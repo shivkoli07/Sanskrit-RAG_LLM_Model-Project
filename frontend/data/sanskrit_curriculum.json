@@ -1,0 +1,542 @@
+{
+  "course_title": "GranthaSetu Sanskrit Path",
+  "sanskrit_subtitle": "प्रारम्भात् शास्त्रनिपुणतां यावत् • From Script Strokes to Shloka Mastery",
+  "pass_percentage": 80,
+  "phases": [
+    {
+      "phase": 1,
+      "sanskrit_title": "लिपिः एवं रेखाः",
+      "iast_title": "Lipi & Rekhāḥ",
+      "english_title": "Devanagari Strokes, Bars & Diacritics",
+      "badge_id": "lipi_initiate",
+      "badge_title": "Lipi Initiate",
+      "badge_sanskrit": "लिपिप्रारम्भः",
+      "description": "Master the architectural strokes of Devanagari script: the headline bar, vertical stems, vowel signs, nasal dots, and verse delimiters.",
+      "lessons": [
+        {
+          "symbol": "— (शिरोरेखा)",
+          "iast": "Śirorekhā (Top Headline Bar)",
+          "meaning": "The horizontal roof line connecting letters into a single word",
+          "explanation": "Every Devanagari word hangs from a continuous top horizontal bar called Śirorekhā (शिरोरेखा), uniting individual akṣaras into one cohesive word unit.",
+          "example": "रामः (Rāmaḥ) — Notice how रा, म, and ः are unified under one top bar."
+        },
+        {
+          "symbol": "ा (खड़ी पाई / आ-मात्रा)",
+          "iast": "Khaḍī Pāī (Vertical Stem)",
+          "meaning": "The vertical backbone stroke found in most consonants and long vowels",
+          "explanation": "Most Devanagari consonants (like क, ग, त, न, प, म) rely on a vertical stem. When consonants join together, this vertical bar is often dropped to form conjuncts.",
+          "example": "ग + आ = गा (gā) • म + आ = मा (mā)"
+        },
+        {
+          "symbol": "् (विरामः / हलन्तम्)",
+          "iast": "Virāma / Halantam",
+          "meaning": "Diagonal under-stroke that mutes the inherent 'a' vowel",
+          "explanation": "Every bare Devanagari consonant carries an inherent short 'a' sound (क = ka). Adding the diagonal Virāma stroke beneath it silences the vowel (क् = k).",
+          "example": "भगवद् (Bhagavad) — The final द् ends in a pure consonant without 'a'."
+        },
+        {
+          "symbol": "ं  &  ः",
+          "iast": "Anusvāra (ṃ) & Visarga (ḥ)",
+          "meaning": "Nasal dot above the line and aspirated breath double-dot after a vowel",
+          "explanation": "Anusvāra (ं) adds a nasal resonance (like 'm' or 'n'), while Visarga (ः) echoes the preceding vowel with a crisp 'h' breath (अः = aha, इः = ihi).",
+          "example": "संस्कृतम् (Saṃskṛtam) & धर्मः (Dharmaḥ)"
+        },
+        {
+          "symbol": "।   &   ॥",
+          "iast": "Pūrṇa Virāma (Daṇḍa)",
+          "meaning": "Single vertical bar (half-verse comma/period) and double bar (end of shloka)",
+          "explanation": "Classical Sanskrit prose and poetry use a single Daṇḍa (।) at the end of a half-verse or sentence, and a double Daṇḍa (॥) at the completion of a full shloka.",
+          "example": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ॥१.१॥"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What is the horizontal top line that connects letters in a Devanagari word called?",
+          "options": ["Virāma (विरामः)", "Śirorekhā (शिरोरेखा)", "Visarga (विसर्गः)", "Anusvāra (अनुस्वारः)"],
+          "correct_index": 1
+        },
+        {
+          "question": "What does the diagonal stroke beneath 'क्' (Virāma / Halantam) do?",
+          "options": ["Lengthens the 'a' sound", "Adds a nasal 'm' sound", "Mutes the inherent 'a' vowel", "Marks the end of a paragraph"],
+          "correct_index": 2
+        },
+        {
+          "question": "How is the Visarga symbol 'ः' in 'रामः' (Rāmaḥ) pronounced?",
+          "options": ["As a silent pause", "As an echoed 'h' breath (Rāmaha)", "As a rolling 'r' sound", "As a long 'oo' vowel"],
+          "correct_index": 1
+        },
+        {
+          "question": "Which punctuation mark indicates the complete end of a Sanskrit shloka?",
+          "options": ["Single Daṇḍa (।)", "Double Daṇḍa (॥)", "Anusvāra (ं)", "Avagraha (ऽ)"],
+          "correct_index": 1
+        },
+        {
+          "question": "Identify the symbol used for nasal resonance above the Śirorekhā:",
+          "options": ["Anusvāra (ं)", "Visarga (ः)", "Halantam (्)", "Daṇḍa (।)"],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "sanskrit_title": "वर्णमाला (स्वराः व्यञ्जनानि च)",
+      "iast_title": "Varṇamālā (Svara & Vyañjana)",
+      "english_title": "Sanskrit Alphabets, Vowels & Articulation",
+      "badge_id": "akshara_seeker",
+      "badge_title": "Akshara Seeker",
+      "badge_sanskrit": "अक्षरसाधकः",
+      "description": "Learn the scientific phonetic arrangement of Sanskrit vowels (Svara) and the five consonant groups (Vargas) organized by mouth position.",
+      "lessons": [
+        {
+          "symbol": "अ आ इ ई उ ऊ ऋ",
+          "iast": "Svaraḥ (Vowels — Short & Long)",
+          "meaning": "Pure vocalic sounds divided into Hrasva (1 beat) and Dīrgha (2 beats)",
+          "explanation": "Sanskrit vowels are paired by duration: short (अ a, इ i, उ u, ऋ ṛ) and long (आ ā, ई ī, ऊ ū, ॠ ṝ), followed by diphthongs (ए e, ऐ ai, ओ o, औ au).",
+          "example": "अग्निः (Agniḥ - fire) • ईश्वरः (Īśvaraḥ - Lord)"
+        },
+        {
+          "symbol": "क ख ग घ ङ  |  च छ ज झ ञ",
+          "iast": "Ka-Varga (Guttural) & Ca-Varga (Palatal)",
+          "meaning": "Consonants articulated from the throat and the hard palate",
+          "explanation": "Ka-varga sounds originate at the throat (Kaṇṭhya). Ca-varga sounds are produced by touching the tongue to the palate (Tālavya). Columns 2 and 4 are aspirated (with breath).",
+          "example": "कृष्णः (Kṛṣṇaḥ) • चन्द्रः (Candraḥ - moon)"
+        },
+        {
+          "symbol": "ट ठ ड ढ ण  |  त थ द ध न",
+          "iast": "Ṭa-Varga (Retroflex) & Ta-Varga (Dental)",
+          "meaning": "Curled-tongue sounds vs. soft tongue-against-teeth sounds",
+          "explanation": "Ṭa-varga (Mūrdhanya) curls the tongue tip back to the roof of the mouth. Ta-varga (Dantya) touches the tongue softly against the upper teeth—like 'त' in 'तत्त्वम्'.",
+          "example": "तत् त्वम् असि (Tat Tvam Asi — Dental 't')"
+        },
+        {
+          "symbol": "प फ ब भ म",
+          "iast": "Pa-Varga (Labial Consonants)",
+          "meaning": "Consonants produced using both lips (Oṣṭhya)",
+          "explanation": "All five letters in Pa-varga are formed by closing both lips, ending with the labial nasal 'म' (ma).",
+          "example": "भारतम् (Bhāratam) • माता (Mātā - mother)"
+        },
+        {
+          "symbol": "य र ल व  •  श ष स ह",
+          "iast": "Antaḥstha (Semivowels) & Ūṣman (Sibilants)",
+          "meaning": "Approximants (y, r, l, v) and breathy sibilants (ś, ṣ, s, h)",
+          "explanation": "Sanskrit distinguishes three 's' sounds: palatal श (śa as in Śiva), retroflex ष (ṣa as in Viṣṇu), and dental स (sa as in Sarasvatī).",
+          "example": "शिवः (Śivaḥ) • विष्णुः (Viṣṇuḥ) • सरस्वती (Sarasvatī)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How long is a Dīrgha (long) vowel like 'आ' or 'ई' held compared to a Hrasva (short) vowel?",
+          "options": ["Half as long", "Twice as long (2 mātrās)", "Same duration", "Four times as long"],
+          "correct_index": 1
+        },
+        {
+          "question": "Which consonant group is articulated from the throat (Kaṇṭhya)?",
+          "options": ["प फ ब भ म (Pa-varga)", "त थ द ध न (Ta-varga)", "क ख ग घ ङ (Ka-varga)", "य र ल व (Antaḥstha)"],
+          "correct_index": 2
+        },
+        {
+          "question": "In the word 'धर्मः' (Dharmaḥ), which group does the aspirated consonant 'ध' (dha) belong to?",
+          "options": ["Dental (Ta-varga)", "Labial (Pa-varga)", "Retroflex (Ṭa-varga)", "Palatal (Ca-varga)"],
+          "correct_index": 0
+        },
+        {
+          "question": "Which sibilant 's' letter is used in spelling 'विष्णुः' (Viṣṇuḥ)?",
+          "options": ["Dental स (sa)", "Palatal श (śa)", "Retroflex ष (ṣa)", "Aspirate ह (ha)"],
+          "correct_index": 2
+        },
+        {
+          "question": "Which group of letters is produced by bringing both lips together (Oṣṭhya)?",
+          "options": ["च छ ज झ ञ", "प फ ब भ म", "ट ठ ड ढ ण", "श ष स ह"],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "sanskrit_title": "संयुक्ताक्षराणि एवं लघुपदानि",
+      "iast_title": "Saṃyuktākṣara & Laghupadāni",
+      "english_title": "Conjunct Letters, Small Words & Genders",
+      "badge_id": "pada_builder",
+      "badge_title": "Pada Builder",
+      "badge_sanskrit": "पदनिर्माता",
+      "description": "Combine consonants into conjuncts (Samyuktakshara) and build essential Sanskrit nouns across Masculine, Feminine, and Neuter genders.",
+      "lessons": [
+        {
+          "symbol": "क्ष • त्र • ज्ञ • श्री",
+          "iast": "Saṃyuktākṣarāṇi (Special Conjuncts)",
+          "meaning": "Two consonants fused together without an intervening vowel",
+          "explanation": "क् + ष = क्ष (kṣa as in Kṣatriya), त् + र = त्र (tra as in Mitra), ज् + ञ = ज्ञ (jña as in Jñāna), and श् + र + ई = श्री (Śrī).",
+          "example": "ज्ञानम् (Jñānam - wisdom) • क्षेत्रम् (Kṣetram - field)"
+        },
+        {
+          "symbol": "रामः • सूर्यः • वृक्षः",
+          "iast": "Puṃliṅga (Masculine Nouns ending in -aḥ)",
+          "meaning": "Masculine singular nouns typically end in Visarga (-aḥ)",
+          "explanation": "In Sanskrit, grammatical gender is a property of the word itself. Most masculine nouns whose stem ends in 'a' take '-aḥ' in the nominative singular.",
+          "example": "सूर्यः (Sūryaḥ - sun) • गजः (Gajaḥ - elephant)"
+        },
+        {
+          "symbol": "सीता • विद्या • नदी",
+          "iast": "Strīliṅga (Feminine Nouns ending in -ā / -ī)",
+          "meaning": "Feminine singular nouns commonly end in long '-ā' or '-ī'",
+          "explanation": "Feminine words frequently end in long vowel sounds such as 'आ' (Vidya, Gita, Ganga) or 'ई' (Nadi, Devi, Janaki).",
+          "example": "विद्या (Vidyā - knowledge) • नदी (Nadī - river)"
+        },
+        {
+          "symbol": "फलम् • जलम् • सत्यम्",
+          "iast": "Napuṃsakaliṅga (Neuter Nouns ending in -am)",
+          "meaning": "Neuter singular nouns typically end in '-am' (म्)",
+          "explanation": "Neuter nouns whose stem ends in 'a' take '-am' in the nominative singular—one of the most recognizable patterns in Sanskrit.",
+          "example": "जलम् (Jalam - water) • सत्यम् (Satyam - truth)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which two consonants combine to form the conjunct 'क्ष' (kṣa)?",
+          "options": ["क् + श", "क् + ष", "ख् + स", "त् + र"],
+          "correct_index": 1
+        },
+        {
+          "question": "Based on its ending, what is the grammatical gender of 'फलम्' (Phalam - fruit)?",
+          "options": ["Masculine (Puṃliṅga)", "Feminine (Strīliṅga)", "Neuter (Napuṃsakaliṅga)", "Indeclinable (Avyaya)"],
+          "correct_index": 2
+        },
+        {
+          "question": "Which word means 'wisdom / knowledge' and begins with the conjunct 'ज्ञ'?",
+          "options": ["ज्ञानम् (Jñānam)", "जलम् (Jalam)", "जननी (Jananī)", "जयः (Jayaḥ)"],
+          "correct_index": 0
+        },
+        {
+          "question": "Identify the Feminine (Strīliṅga) noun from the options below:",
+          "options": ["वृक्षः (Vṛkṣaḥ)", "वनम् (Vanam)", "विद्या (Vidyā)", "नरः (Naraḥ)"],
+          "correct_index": 2
+        },
+        {
+          "question": "What does 'सत्यम्' (Satyam) mean in English?",
+          "options": ["Water", "Truth", "Forest", "Sun"],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "sanskrit_title": "सरलवाक्यानि (क्रियापदानि च)",
+      "iast_title": "Saralavākyāni & Laṭ Lakāra",
+      "english_title": "Pronouns, Greetings & Simple Sentences",
+      "badge_id": "vakya_speaker",
+      "badge_title": "Vākya Speaker",
+      "badge_sanskrit": "वाक्यवक्ता",
+      "description": "Form complete present-tense Sanskrit sentences using personal pronouns (Aham, Tvam, Sah, Sa) and verb roots (Dhatus).",
+      "lessons": [
+        {
+          "symbol": "हरिः ॐ • नमस्ते • सुप्रभातम्",
+          "iast": "Saṃbhāṣaṇam (Everyday Sanskrit Greetings)",
+          "meaning": "Polite greetings and expressions in spoken Sanskrit",
+          "explanation": "Use 'नमो नमः' (Namo Namaḥ) or 'नमस्ते' (Namaste) to greet anyone, 'सुप्रभातम्' (Suprabhātam) for good morning, and 'धन्यवादः' (Dhanyavādaḥ) for thank you.",
+          "example": "नमस्ते! भवान् कथम् अस्ति? (Hello! How are you?)"
+        },
+        {
+          "symbol": "अहम् • त्वम् • सः • सा",
+          "iast": "Sarvanāmapadāni (Personal Pronouns)",
+          "meaning": "I (Aham), You (Tvam), He (Saḥ), She (Sā)",
+          "explanation": "Unlike English, Sanskrit distinguishes gender in the third-person pronoun: 'सः' (Saḥ) for 'he' and 'सा' (Sā) for 'she', while 'अहम्' (I) and 'त्वम्' (you) stay the same.",
+          "example": "अहम् छात्रः अस्मि (I am a student) • सा बालिका अस्ति (She is a girl)"
+        },
+        {
+          "symbol": "पठति • पठसि • पठामि",
+          "iast": "Laṭ Lakāra (Present Tense Verb Endings)",
+          "meaning": "He/She reads (paṭhati), You read (paṭhasi), I read (paṭhāmi)",
+          "explanation": "Sanskrit verbs conjugate by person: 3rd person takes '-ति' (-ti), 2nd person takes '-सि' (-si), and 1st person takes '-आमि' (-āmi).",
+          "example": "सः पठति (He reads) • त्वम् पठसि (You read) • अहम् पठामि (I read)"
+        },
+        {
+          "symbol": "रामः वनम् गच्छति ।",
+          "iast": "Rāmaḥ vanam gacchati.",
+          "meaning": "Rama goes to the forest.",
+          "explanation": "In Sanskrit sentences, word order is flexible because endings carry meaning, though Subject–Object–Verb (SOV) is most common. Here 'गच्छति' comes from the root √गम् (to go).",
+          "example": "बालकः जलम् पिबति । (The boy drinks water.)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you say 'I read' in Sanskrit?",
+          "options": ["अहम् पठति (Aham paṭhati)", "अहम् पठामि (Aham paṭhāmi)", "त्वम् पठसि (Tvam paṭhasi)", "सः पठामि (Saḥ paṭhāmi)"],
+          "correct_index": 1
+        },
+        {
+          "question": "Which pronoun is used for 'She' in Sanskrit?",
+          "options": ["सः (Saḥ)", "सा (Sā)", "त्वम् (Tvam)", "अहम् (Aham)"],
+          "correct_index": 1
+        },
+        {
+          "question": "Translate: 'रामः वनम् गच्छति ।'",
+          "options": ["Rama sees the forest.", "Rama goes to the forest.", "Rama comes from the forest.", "Rama protects the forest."],
+          "correct_index": 1
+        },
+        {
+          "question": "Which verb ending matches 'त्वम्' (Tvam - You) in the present tense?",
+          "options": ["-ति (-ti)", "-सि (-si)", "-आमि (-āmi)", "-अन्ति (-anti)"],
+          "correct_index": 1
+        },
+        {
+          "question": "What does 'धन्यवादः' (Dhanyavādaḥ) mean?",
+          "options": ["Good morning", "Welcome", "Thank you", "Goodbye"],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "sanskrit_title": "विभक्तिः एवं कारकम्",
+      "iast_title": "Vibhakti & Kāraka",
+      "english_title": "The 7 Grammatical Cases (Noun Declensions)",
+      "badge_id": "vibhakti_navigator",
+      "badge_sanskrit": "विभक्तिज्ञः",
+      "description": "Unlock the secret to Sanskrit's flexible word order by learning how noun suffixes express 'to', 'by', 'for', 'from', 'of', and 'in'.",
+      "lessons": [
+        {
+          "symbol": "१. प्रथमा (रामः)  •  २. द्वितीया (रामम्)",
+          "iast": "Prathamā (Subject) & Dvitīyā (Object)",
+          "meaning": "Who performs the action (-aḥ) vs. Who receives the action (-am)",
+          "explanation": "Prathamā Vibhakti marks the subject (रामः = Rama). Dvitīyā Vibhakti marks the direct object (रामम् = to/towards Rama).",
+          "example": "हनुमान् रामम् पश्यति । (Hanuman sees Rama.)"
+        },
+        {
+          "symbol": "३. तृतीया (रामेण)  •  ४. चतुर्थी (रामाय)",
+          "iast": "Tṛtīyā (By/With) & Caturthī (For/To)",
+          "meaning": "Instrument ('by/with' = -eṇa/-ena) and Purpose/Recipient ('for' = -āya)",
+          "explanation": "Tṛtīyā expresses 'by means of' or 'together with' (रामेण सह = with Rama). Caturthī expresses 'for' or salutation (श्रीगणेशाय नमः = Salutations to Ganesha).",
+          "example": "सीता रामेण सह वनम् गच्छति । (Sita goes to the forest with Rama.)"
+        },
+        {
+          "symbol": "५. पञ्चमी (रामात्)  •  ६. षष्ठी (रामस्य)",
+          "iast": "Pañcamī (From) & Ṣaṣṭhī (Of / Possession)",
+          "meaning": "Source/Separation ('from' = -āt) and Genitive ('of' = -asya)",
+          "explanation": "Pañcamī indicates 'from' (वृक्षात् पत्रम् पतति = A leaf falls from the tree). Ṣaṣṭhī (-स्य / -asya) is ubiquitous in epics and means 'of' (रामस्य धनुः = Rama's bow).",
+          "example": "धर्मात् अर्थः प्रभवति । (From Dharma arises prosperity.)"
+        },
+        {
+          "symbol": "७. सप्तमी (रामे)  •  सम्बोधनम् (हे राम)",
+          "iast": "Saptamī (In / On / At) & Sambodhana (O!)",
+          "meaning": "Location ('in/on' = -e) and Direct Address ('O Arjuna!' = हे अर्जुन)",
+          "explanation": "Saptamī marks place or time (धर्मक्षेत्रे कुरुक्षेत्रे = in the field of Dharma, in Kurukshetra). Sambodhana is used when calling someone directly.",
+          "example": "अयोध्यायाम् दशरथः वसति । (Dasharatha lives in Ayodhya.)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What does the 6th case (Ṣaṣṭhī Vibhakti) ending '-स्य' in 'रामस्य' (Rāmasya) mean?",
+          "options": ["From Rama", "Of Rama / Rama's", "With Rama", "In Rama"],
+          "correct_index": 1
+        },
+        {
+          "question": "In 'धर्मक्षेत्रे कुरुक्षेत्रे', which Vibhakti case ending '-ए' means 'in / on'?",
+          "options": ["Prathamā (1st)", "Tṛtīyā (3rd)", "Pañcamī (5th)", "Saptamī (7th)"],
+          "correct_index": 3
+        },
+        {
+          "question": "Which case is used in 'श्रीरामाय नमः' to mean 'for / unto Sri Rama'?",
+          "options": ["Dvitīyā (2nd)", "Caturthī (4th)", "Ṣaṣṭhī (6th)", "Sambodhana"],
+          "correct_index": 1
+        },
+        {
+          "question": "Translate the Pañcamī (5th case) phrase: 'वृक्षात् फलम् पतति ।'",
+          "options": ["The fruit is on the tree.", "The fruit falls from the tree.", "He sees the fruit and tree.", "The tree's fruit is sweet."],
+          "correct_index": 1
+        },
+        {
+          "question": "What does 'सीता रामेण सह गच्छति' mean?",
+          "options": ["Sita goes with Rama.", "Sita speaks to Rama.", "Sita comes from Rama.", "Sita's brother is Rama."],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "sanskrit_title": "सन्धिः एवं समासः",
+      "iast_title": "Sandhi & Samāsa",
+      "english_title": "Euphonic Combinations & Long Compound Words",
+      "badge_id": "sandhi_breaker",
+      "badge_title": "Sandhi Breaker",
+      "badge_sanskrit": "सन्धिभेत्ता",
+      "description": "Learn how to split long multi-syllable Sanskrit words into simple individual words using Sandhi and Samasa rules.",
+      "lessons": [
+        {
+          "symbol": "विद्या + आलयः = विद्यालयः",
+          "iast": "Savarna Dīrgha Sandhi (a/ā + a/ā = ā)",
+          "meaning": "Two similar vowels merge into one long vowel",
+          "explanation": "When a word ending in 'a' or 'ā' meets another beginning with 'a' or 'ā', they fuse into long 'आ' (ā). Similarly, इ + इ = ई and उ + उ = ऊ.",
+          "example": "राम + अवतारः = रामावतारः • हिम + आलयः = हिमालयः"
+        },
+        {
+          "symbol": "महा + ईशः = महेशः  |  सूर्य + उदयः = सूर्योदयः",
+          "iast": "Guṇa Sandhi (a/ā + i = e  |  a/ā + u = o)",
+          "meaning": "'a' + 'i' becomes 'e' (ए), and 'a' + 'u' becomes 'o' (ओ)",
+          "explanation": "Guṇa Sandhi explains thousands of epic names: महा + इन्द्रः = महेन्द्रः (Mahendra), देव + ऋषिः = देवर्षिः (Devarṣi).",
+          "example": "परम + ईश्वरः = परमेश्वरः (Parameśvaraḥ - Supreme Lord)"
+        },
+        {
+          "symbol": "इति + आदि = इत्यादि",
+          "iast": "Yaṇ Sandhi (i + vowel = y  |  u + vowel = v)",
+          "meaning": "When 'i/ī' or 'u/ū' is followed by a different vowel, it turns into 'य्' or 'व्'",
+          "explanation": "Recognizing Yaṇ Sandhi lets you split compact words immediately: प्रति + एकम् = प्रत्येकम् (each one), सु + आगतम् = स्वागतम् (welcome).",
+          "example": "अति + उत्तमम् = अत्युत्तमम् (Atyuttamam - most excellent)"
+        },
+        {
+          "symbol": "दशरथपुत्रः • धर्मक्षेत्रम्",
+          "iast": "Samāsa (Compound Word Formation)",
+          "meaning": "Dropping middle case endings to fuse two or more nouns into one",
+          "explanation": "Instead of writing 'दशरथस्य पुत्रः' (Dasharatha's son), Sanskrit fuses them into a Tatpuruṣa compound 'दशरथपुत्रः'—keeping the case ending only at the very end.",
+          "example": "रघुकुलतिलकः = रघुकुलस्य तिलकः (Ornament of the Raghu dynasty)"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Split the compound word 'हिमालयः' (Himālayaḥ) using Savarṇa Dīrgha Sandhi:",
+          "options": ["हिम + आलयः", "हिमी + लयः", "हिम + इलयः", "हेम + आलयः"],
+          "correct_index": 0
+        },
+        {
+          "question": "What does 'सूर्य + उदयः' combine to form under Guṇa Sandhi?",
+          "options": ["सूर्यादयः", "सूर्योदयः (Sūryodayaḥ)", "सूर्यैदयः", "सूर्युदयः"],
+          "correct_index": 1
+        },
+        {
+          "question": "Split 'स्वागतम्' (Svāgatam - welcome) using Yaṇ Sandhi:",
+          "options": ["स्व + आगतम्", "सु + आगतम्", "स + वागतम्", "सो + आगतम्"],
+          "correct_index": 1
+        },
+        {
+          "question": "What is the expanded meaning of the Samāsa compound 'दशरथपुत्रः'?",
+          "options": ["Father of Dasharatha", "Son of Dasharatha (दशरथस्य पुत्रः)", "Brother of Dasharatha", "Kingdom of Dasharatha"],
+          "correct_index": 1
+        },
+        {
+          "question": "Which Sandhi rule turns 'महा + ईशः' into 'महेशः'?",
+          "options": ["Yaṇ Sandhi", "Guṇa Sandhi", "Visarga Sandhi", "Vṛddhi Sandhi"],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "phase": 7,
+      "sanskrit_title": "अनुच्छेदपठनम् (कथाप्रवाहः)",
+      "iast_title": "Anucchedapaṭhanam",
+      "english_title": "Reading & Comprehending Sanskrit Paragraphs",
+      "badge_id": "katha_reader",
+      "badge_title": "Katha Reader",
+      "badge_sanskrit": "कथापाठकः",
+      "description": "Bridge from isolated sentences to connected Sanskrit narrative paragraphs drawn from classical Panchatantra and epic storytelling.",
+      "lessons": [
+        {
+          "symbol": "कथा १ — अयोध्यायाः नृपः दशरथः",
+          "iast": "Ayodhyāyāḥ nṛpaḥ Daśarathaḥ",
+          "meaning": "Guided Paragraph Reading: The Righteous King of Ayodhya",
+          "explanation": "सरयूतीरे अयोध्या नाम नगरी आसीत्। तत्र दशरथः नाम धर्मात्मा नृपः राज्यम् अकरोत्। तस्य चत्वारः पुत्राः—रामः, भरतः, लक्ष्मणः, शत्रुघ्नश्च आसन्। सर्वे प्रजाजनाः सुखेन अवसन्।",
+          "example": "Translation: On the banks of the Sarayu stood the city of Ayodhya. There a righteous king named Dasharatha ruled. He had four sons—Rama, Bharata, Lakshmana, and Shatrughna. All citizens lived happily."
+        },
+        {
+          "symbol": "कथा २ — विद्यायाः महिमा (सुभाषितम्)",
+          "iast": "Vidyāyāḥ Mahimā",
+          "meaning": "Guided Paragraph Reading: The Glory of Knowledge",
+          "explanation": "विद्या ददाति विनयम्, विनयाद् याति पात्रताम्। पात्रत्वाद् धनम् आप्नोति, धनाद् धर्मम् ततः सुखम्॥",
+          "example": "Translation: Knowledge bestows humility; from humility comes worthiness; from worthiness one attains wealth; from wealth comes righteous duty (Dharma), and thereafter true happiness."
+        },
+        {
+          "symbol": "कथा ३ — सिंहासनम् एवं न्यायः",
+          "iast": "Buddhiḥ Yasya Balam Tasya",
+          "meaning": "Guided Paragraph Reading: Wisdom Over Brute Strength",
+          "explanation": "एकस्मिन् वने एकः महाबलः सिंहः अवसत्। सः प्रतिदिनम् पशून् अमारयत्। एकदा एकः चतुरः शशकः उपायेन सिंहम् कूपे अपातयत्। सत्यम् उक्तम्—बुद्धिः यस्य बलम् तस्य।",
+          "example": "Translation: In a forest lived a mighty lion who killed animals daily. Once a clever hare cleverly led the lion to fall into a well. Truly it is said: 'He who has wisdom possesses true strength.'"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In the first paragraph ('सरयूतीरे अयोध्या नाम नगरी आसीत्'), where was Ayodhya situated?",
+          "options": ["On the banks of the Ganga", "On the banks of the Sarayu river", "In the Dandaka forest", "On Mount Meru"],
+          "correct_index": 1
+        },
+        {
+          "question": "According to 'विद्या ददाति विनयम्...', what does knowledge directly bestow first?",
+          "options": ["Wealth (धनम्)", "Humility (विनयम्)", "Fame (कीर्तिः)", "Power (बलम्)"],
+          "correct_index": 1
+        },
+        {
+          "question": "What does the past-tense verb 'अवसत्' / 'अवसन्' (from √वस्) mean in narrative paragraphs?",
+          "options": ["Spoke", "Lived / Dwelt", "Conquered", "Departed"],
+          "correct_index": 1
+        },
+        {
+          "question": "Translate the moral proverb: 'बुद्धिः यस्य बलम् तस्य ।'",
+          "options": ["Strength is greater than wisdom.", "He who possesses wisdom possesses true strength.", "The lion is the king of the forest.", "Wisdom cannot be stolen."],
+          "correct_index": 1
+        },
+        {
+          "question": "In the Panchatantra paragraph, who outsmarted the mighty lion?",
+          "options": ["A clever crow (काकः)", "A clever hare (शशकः)", "A royal elephant (गजः)", "A sage (मुनिः)"],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "phase": 8,
+      "sanskrit_title": "श्लोकशास्त्रनिपुणता (अन्वयः छन्दश्च)",
+      "iast_title": "Ślokaśāstranipuṇatā",
+      "english_title": "Shloka Meter, Anvaya & Scripture Mastery",
+      "badge_id": "vibhakti_navigator",
+      "badge_title": "Vibhakti Navigator",
+      "badge_sanskrit": "विभक्तिज्ञः",
+      "description": "Master the art of decoding classical Sanskrit verses using Anvaya (prose word order), Padaccheda (word splitting), and Anushtubh meter.",
+      "lessons": [
+        {
+          "symbol": "अनुष्टुप् छन्दः (८ × ४ = ३२ अक्षराणि)",
+          "iast": "Anuṣṭubh Chandas (The Epic Meter)",
+          "meaning": "Four quarters (Pādas) of 8 syllables each — used across Gita, Ramayana & Mahabharata",
+          "explanation": "Over 90% of the Bhagavad Gita, Valmiki Ramayana, and Mahabharata is composed in Anuṣṭubh meter: 4 quarters of 8 syllables each (32 syllables total).",
+          "example": "धर्मक्षेत्रे कुरुक्षेत्रे (8) | समवेता युयुत्सवः (8) | मामकाः पाण्डवाश्चैव (8) | किमकुर्वत सञ्जय (8)"
+        },
+        {
+          "symbol": "अन्वयः (Prose Word Re-ordering)",
+          "iast": "Anvaya Method for Translating Shlokas",
+          "meaning": "Rearranging poetic verse words into Subject → Object → Verb order",
+          "explanation": "Because poets arrange words to fit meter, scholars apply Anvaya: first find the main verb (Kriyā), then the nominative subject (Kartā), then the object (Karma) and modifiers.",
+          "example": "Verse: 'तपःस्वाध्यायनिरतं नारदं परिपप्रच्छ वाल्मीकिः' → Anvaya: 'वाल्मीकिः तपःस्वाध्यायनिरतम् नारदम् परिपप्रच्छ' (Valmiki inquired of Narada, who was devoted to austerity and Vedic study)."
+        },
+        {
+          "symbol": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ॥२.४७॥",
+          "iast": "Bhagavad Gītā 2.47 — Complete Padaccheda & Meaning",
+          "meaning": "You have a right to action alone, never to its fruits.",
+          "explanation": "Padaccheda: कर्मणि + एव + अधिकारः + ते, मा + फलेषु + कदाचन। Even when Sandhi fuses words into 'कर्मण्येवाधिकारस्ते', splitting by Yaṇ and Savarṇa Sandhi reveals every root word.",
+          "example": "कर्मणि (in action) + एव (alone) + अधिकारः (right/authority) + ते (your)."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How many syllables are in each of the four quarters (Pādas) of the Anuṣṭubh meter?",
+          "options": ["6 syllables", "8 syllables (32 total)", "11 syllables", "16 syllables"],
+          "correct_index": 1
+        },
+        {
+          "question": "What is 'Anvaya' (अन्वयः) when studying a Sanskrit shloka?",
+          "options": ["Counting the total pages of a book", "Rearranging poetic verse words into natural prose grammatical order", "Chanting without understanding", "Translating into Hindi only"],
+          "correct_index": 1
+        },
+        {
+          "question": "Perform Padaccheda (word split) on 'कर्मण्येवाधिकारस्ते' (Gītā 2.47):",
+          "options": ["कर्मणि + एव + अधिकारः + ते", "कर्म + नेव + अधिकार + स्ते", "कर्मण्य + वाधि + कारस्ते", "कर्मणि + इव + धिकारः + ते"],
+          "correct_index": 0
+        },
+        {
+          "question": "In Valmiki Ramayana 1.1.1 ('नारदं परिपप्रच्छ वाल्मीकिः'), who is the subject (Kartā) asking the question?",
+          "options": ["Nārada (नारदम् - Dvitīyā object)", "Vālmīki (वाल्मीकिः - Prathamā subject)", "Śrī Rāma", "Brahmā"],
+          "correct_index": 1
+        },
+        {
+          "question": "Which step comes first when applying Anvaya to decode any unfamiliar Sanskrit verse?",
+          "options": ["Guessing from the first word", "Identifying the main verb (Kriyā) and nominative subject (Kartā)", "Ignoring all Vibhakti endings", "Reading the verse backwards"],
+          "correct_index": 1
+        }
+      ]
+    }
+  ]
+}

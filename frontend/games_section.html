@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanskrit Games Arena | GRANTHASETU</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coffee-dark: #3B2314;
+      --coffee-mid: #53331E;
+      --coffee-border: #6E472B;
+      --cream-bg: #EFE2CE;
+      --cream-card: #F8F0E3;
+      --cream-soft: #E3D1B5;
+      --maroon-accent: #5A1E32;
+      --maroon-hover: #732740;
+      --gold-light: #FFF3B0;
+      --gold-mid: #D8A948;
+      --gold-dark: #9E6F1E;
+      --text-dark: #2B180C;
+      --text-muted-brown: #5E4331;
+      --success-green: #1E6B43;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(circle at top center, #F9F1E4 0%, #EAD9BE 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ================= AMBIENT FLOATING SANSKRIT BACKGROUND ================= */
+    .floating-sanskrit-page-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sanskrit-glyph {
+      position: absolute;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-weight: 700;
+      color: var(--coffee-mid);
+      text-shadow: 0 2px 10px rgba(216, 169, 72, 0.35);
+      user-select: none;
+      opacity: 0;
+      animation: sanskritRoamFade var(--dur, 10s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes sanskritRoamFade {
+      0% { opacity: 0; transform: translate(0px, 14px) scale(0.92) rotate(-3deg); }
+      22% { opacity: var(--max-op, 0.22); }
+      50% { opacity: var(--max-op, 0.25); transform: translate(var(--dx, 14px), var(--dy, -18px)) scale(1.04) rotate(3deg); }
+      78% { opacity: var(--max-op, 0.21); }
+      100% { opacity: 0; transform: translate(calc(var(--dx, 14px) * -0.5), -34px) scale(0.95) rotate(-2deg); }
+    }
+
+    @media (max-width: 991px) {
+      .sanskrit-glyph { display: none; }
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
+    .top-navbar {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 55%, var(--coffee-mid) 100%);
+      border-bottom: 3px solid var(--gold-mid);
+      box-shadow: 0 6px 20px rgba(43, 24, 12, 0.22);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      line-height: 1.1;
+      background: linear-gradient(110deg, #b8862d 15%, #fff3b0 38%, #e2b24a 52%, #fff7cc 68%, #a8741e 88%);
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes goldShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .brand-tagline {
+      font-size: 0.76rem;
+      color: #EAD8BE;
+      margin: 2px 0 0 0;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-pill-custom {
+      color: #F4E8D6 !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.95rem !important;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pill-custom:hover,
+    .nav-pill-custom.active {
+      background-color: rgba(216, 169, 72, 0.16);
+      border-color: rgba(216, 169, 72, 0.5);
+      color: #FFF4CC !important;
+    }
+
+    .btn-login-gold {
+      background: linear-gradient(135deg, #E2B452, #BA8526);
+      color: #261408;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 1.25rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .user-profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 248, 235, 0.1);
+      border: 1px solid rgba(216, 169, 72, 0.55);
+      border-radius: 50px;
+      padding: 4px 14px 4px 5px;
+      color: #FFF6E5;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-mid);
+    }
+
+    /* ================= HERO & SCORE HUD ================= */
+    .page-foreground {
+      position: relative;
+      z-index: 2;
+    }
+
+    .games-hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      letter-spacing: 2px;
+      text-align: center;
+      margin: 1.5rem 0 0.2rem 0;
+      background: linear-gradient(110deg, #8a5a14 15%, #d8a948 35%, #fff0a6 50%, #b88224 68%, #7a4c0e 88%);
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4.5s linear infinite;
+    }
+
+    .games-sanskrit-sub {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--maroon-accent);
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .arena-hud-bar {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 100%);
+      border: 2px solid var(--gold-mid);
+      border-radius: 16px;
+      padding: 0.95rem 1.35rem;
+      color: #FFF6E5;
+      box-shadow: 0 8px 22px rgba(43, 24, 12, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 248, 235, 0.1);
+      border: 1px solid rgba(216, 169, 72, 0.45);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* ================= GAME SELECTOR CARDS ================= */
+    .game-selector-card {
+      background-color: #FFFBF4;
+      border: 2px solid #C6AC8F;
+      border-radius: 18px;
+      padding: 1.35rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.08);
+      cursor: pointer;
+    }
+
+    .game-selector-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--maroon-accent);
+      box-shadow: 0 12px 26px rgba(90, 30, 50, 0.18);
+    }
+
+    .game-selector-card.active-game {
+      border: 2.5px solid var(--maroon-accent);
+      background: linear-gradient(180deg, #FFFDF8 0%, #F7EBDA 100%);
+    }
+
+    .game-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--coffee-dark), var(--maroon-accent));
+      border: 2px solid var(--gold-mid);
+      color: #F7D488;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .game-sanskrit-tag {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--maroon-accent);
+    }
+
+    .game-card-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--coffee-dark);
+      margin: 2px 0 8px 0;
+    }
+
+    /* ================= ACTIVE GAME PLAY ARENA ================= */
+    .play-arena-box {
+      background-color: #FFFBF4;
+      border: 2px solid var(--coffee-border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 28px rgba(43, 24, 12, 0.12);
+      margin-top: 1.75rem;
+    }
+
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid #DFCBB0;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Game 1: Memory Match Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 767px) {
+      .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .memory-tile {
+      min-height: 98px;
+      border-radius: 14px;
+      border: 2px solid #C6AC8F;
+      background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-mid));
+      color: #F7D488;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(43, 24, 12, 0.14);
+    }
+
+    .memory-tile:hover:not(.flipped):not(.matched) {
+      transform: translateY(-3px);
+      border-color: var(--gold-mid);
+    }
+
+    .memory-tile.flipped {
+      background: #FFFDF8;
+      color: var(--coffee-dark);
+      border-color: var(--maroon-accent);
+    }
+
+    .memory-tile.matched {
+      background: #E2F4EA;
+      color: #145332;
+      border-color: var(--success-green);
+      cursor: default;
+    }
+
+    .tile-devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--maroon-accent);
+    }
+
+    /* Quiz & Shloka Option Cards */
+    .shloka-challenge-box {
+      background: linear-gradient(180deg, #FDF7EC 0%, #F4E6CF 100%);
+      border: 1.5px solid #C6AC8F;
+      border-left: 5px solid var(--maroon-accent);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .shloka-verse-display {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+      font-weight: 700;
+      color: var(--coffee-dark);
+      line-height: 1.75;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 110px;
+      padding: 0 10px;
+      border-bottom: 3px dashed var(--maroon-accent);
+      color: var(--maroon-accent);
+      text-align: center;
+    }
+
+    .arena-option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #FFFDF9;
+      border: 1.5px solid #C6AC8F;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .arena-option-btn:hover:not(:disabled) {
+      border-color: var(--maroon-accent);
+      background-color: #F7ECDA;
+      transform: translateX(3px);
+    }
+
+    .arena-option-btn.correct {
+      background-color: #DDF3E6;
+      border-color: var(--success-green);
+      color: #134A2E;
+    }
+
+    .arena-option-btn.wrong {
+      background-color: #F8D7DA;
+      border-color: #B02A37;
+      color: #842029;
+    }
+
+    .btn-maroon-solid {
+      background-color: var(--maroon-accent);
+      color: #FFF8EE;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.35rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-maroon-solid:hover {
+      background-color: var(--maroon-hover);
+      color: #FFFFFF;
+    }
+
+    /* ================= FOOTER & MODALS ================= */
+    .site-footer {
+      background-color: var(--coffee-dark);
+      color: #E7D5BC;
+      border-top: 3px solid var(--gold-mid);
+      padding: 2.5rem 1rem;
+      margin-top: auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #F6D383;
+      letter-spacing: 1.2px;
+      margin-bottom: 4px;
+    }
+
+    .modal-content-coffee {
+      background-color: var(--cream-card);
+      border: 2px solid var(--coffee-border);
+      border-radius: 16px;
+      color: var(--text-dark);
+    }
+
+    .modal-header-coffee {
+      background-color: var(--coffee-dark);
+      color: #F8E8C8;
+      border-bottom: 2px solid var(--gold-mid);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Sanskrit Aksharas -->
+  <div class="floating-sanskrit-page-field" id="floatingSanskritField" aria-hidden="true"></div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand text-decoration-none py-0" href="index.html">
+        <h1 class="brand-title">GRANTHASETU</h1>
+        <p class="brand-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</p>
+      </a>
+
+      <button class="navbar-toggler border-warning text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#granthasetuNav">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="granthasetuNav">
+        <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center gap-1 gap-lg-2 my-2 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="index.html">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="index.html#books-section">
+              <i class="bi bi-book-half"></i> Books Section
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" onclick="handleProtectedNavigation('ai_assistant.html', 'AI Assistant')">
+              <i class="bi bi-stars"></i> AI Assistant
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" onclick="handleProtectedNavigation('sanskrit_tutor.html', 'Sanskrit Tutor')">
+              <i class="bi bi-translate"></i> Learn Sanskrit
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom active" href="games_section.html">
+              <i class="bi bi-controller"></i> Kids / Games
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center" id="authHeaderSlot"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container page-foreground pb-5" style="max-width: 1080px;">
+
+    <h1 class="games-hero-title">Sanskrit Kridanganam</h1>
+    <div class="games-sanskrit-sub">क्रीडाङ्गणम् &bull; Play, Explore &amp; Master Sanskrit Wisdom</div>
+
+    <!-- Login Gate Banner if Not Signed In -->
+    <div id="loginRequiredGate" class="card p-4 text-center shadow-sm mb-4" style="display: none; background-color: #FFFBF4; border: 2px solid #6E472B; border-radius: 16px;">
+      <h4 class="fw-bold" style="font-family: 'Cinzel', serif; color: var(--maroon-accent);">Sign In to Save Your Arena Score &amp; Streak</h4>
+      <p class="text-muted mb-3">Track your Game XP, winning streaks, and Sanskrit mastery challenges across sessions.</p>
+      <div>
+        <button class="btn btn-maroon-solid px-4" onclick="openLoginModal()">
+          <i class="bi bi-person-circle me-1"></i> Sign In / Quick Demo Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Gamified Arena HUD -->
+    <section class="arena-hud-bar">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="stat-pill">
+          <i class="bi bi-trophy-fill text-warning"></i>
+          <span>Arena Score: <strong id="hudArenaScore">0</strong> Pts</span>
+        </div>
+        <div class="stat-pill">
+          <i class="bi bi-fire text-danger"></i>
+          <span>Win Streak: <strong id="hudWinStreak">0</strong></span>
+        </div>
+        <div class="stat-pill">
+          <i class="bi bi-check2-circle text-success"></i>
+          <span>Challenges Solved: <strong id="hudSolvedCount">0</strong></span>
+        </div>
+      </div>
+
+      <button class="btn btn-outline-warning btn-sm fw-semibold" onclick="resetArenaStats()">
+        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Score
+      </button>
+    </section>
+
+    <!-- 4 Interactive Game Modes Grid -->
+    <section class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="game-selector-card active-game" id="card-match" onclick="launchGame('match')">
+          <div class="game-icon-badge"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+          <div class="game-sanskrit-tag">पदार्थ-मेलः</div>
+          <h3 class="game-card-title">Padartha Match</h3>
+          <p class="small text-muted mb-3">Flip cards and pair Devanagari Sanskrit words with their exact English meanings.</p>
+          <span class="small fw-bold mt-auto" style="color: var(--maroon-accent);">Play Memory Grid &rarr;</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="game-selector-card" id="card-shloka" onclick="launchGame('shloka')">
+          <div class="game-icon-badge"><i class="bi bi-journal-text"></i></div>
+          <div class="game-sanskrit-tag">श्लोक-पूर्तिः</div>
+          <h3 class="game-card-title">Shloka Builder</h3>
+          <p class="small text-muted mb-3">Complete famous verses from the Bhagavad Gita and Ramayana by picking the missing word.</p>
+          <span class="small fw-bold mt-auto" style="color: var(--maroon-accent);">Complete Verses &rarr;</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="game-selector-card" id="card-speaker" onclick="launchGame('speaker')">
+          <div class="game-icon-badge"><i class="bi bi-chat-quote-fill"></i></div>
+          <div class="game-sanskrit-tag">कः अवदत्?</div>
+          <h3 class="game-card-title">Who Said This?</h3>
+          <p class="small text-muted mb-3">Read iconic Sanskrit dialogues from the epics and identify the speaker.</p>
+          <span class="small fw-bold mt-auto" style="color: var(--maroon-accent);">Guess Speaker &rarr;</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="game-selector-card" id="card-sandhi" onclick="launchGame('sandhi')">
+          <div class="game-icon-badge"><i class="bi bi-scissors"></i></div>
+          <div class="game-sanskrit-tag">सन्धि-विच्छेदः</div>
+          <h3 class="game-card-title">Sandhi Splitter</h3>
+          <p class="small text-muted mb-3">Break long compound Sanskrit words into their original root words.</p>
+          <span class="small fw-bold mt-auto" style="color: var(--maroon-accent);">Split Words &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Interactive Play Arena -->
+    <section class="play-arena-box" id="playArenaContainer"></section>
+
+  </main>
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-coffee">
+        <div class="modal-header modal-header-coffee">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-badge-fill text-warning me-2"></i>GranthaSetu Sign In
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="alert alert-warning py-2 small mb-3" id="loginContextAlert" style="display: none;">
+            Please sign in to continue to <strong id="requestedModuleName">this section</strong>.
+          </div>
+
+          <form id="loginForm" onsubmit="submitLogin(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Name</label>
+              <input type="text" class="form-control" id="loginName" placeholder="Enter your name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Password</label>
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-maroon-solid py-2">Sign In</button>
+              <button type="button" class="btn btn-outline-dark btn-sm fw-semibold" onclick="quickDemoLogin()">
+                <i class="bi bi-lightning-charge-fill text-warning"></i> Quick Demo Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">GRANTHASETU</div>
+      <div class="small text-warning mb-2">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</div>
+      <p class="small mx-auto mb-0" style="max-width: 680px; color: #DFCBB0;">
+        Bridging ancient Indian knowledge systems with verifiable AI retrieval, interactive scripture reading, and beginner-friendly Sanskrit pedagogy.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ================= CURATED GAME DATASETS ================= */
+    const MEMORY_VOCAB_POOL = [
+      { id: 1, sanskrit: "धर्मः", iast: "Dharmaḥ", english: "Righteous Duty" },
+      { id: 2, sanskrit: "सूर्यः", iast: "Sūryaḥ", english: "The Sun" },
+      { id: 3, sanskrit: "विद्या", iast: "Vidyā", english: "Knowledge / Wisdom" },
+      { id: 4, sanskrit: "वनम्", iast: "Vanam", english: "Forest" },
+      { id: 5, sanskrit: "धनुः", iast: "Dhanuḥ", english: "Bow" },
+      { id: 6, sanskrit: "शान्तिः", iast: "Śāntiḥ", english: "Peace" },
+      { id: 7, sanskrit: "जलम्", iast: "Jalam", english: "Water" },
+      { id: 8, sanskrit: "मित्रम्", iast: "Mitram", english: "Friend" },
+      { id: 9, sanskrit: "सत्यम्", iast: "Satyam", english: "Truth" },
+      { id: 10, sanskrit: "अग्निः", iast: "Agniḥ", english: "Sacred Fire" }
+    ];
+
+    const SHLOKA_CHALLENGES = [
+      {
+        source: "Bhagavad Gītā 2.47",
+        prefix: "कर्मण्येवाधिकारस्ते मा ",
+        blank: "फलेषु",
+        suffix: " कदाचन ।",
+        options: ["फलेषु (in the fruits)", "वनम् (to the forest)", "सूर्यः (the sun)", "जलम् (water)"],
+        correct: 0,
+        meaning: "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action."
+      },
+      {
+        source: "Bhagavad Gītā 1.1",
+        prefix: "धर्मक्षेत्रे ",
+        blank: "कुरुक्षेत्रे",
+        suffix: " समवेता युयुत्सवः ।",
+        options: ["अयोध्यायाम् (in Ayodhya)", "कुरुक्षेत्रे (in Kurukshetra)", "लङ्कायाम् (in Lanka)", "हिमालये (in Himalayas)"],
+        correct: 1,
+        meaning: "Assembled in the sacred field of Dharma, at Kurukshetra, eager to fight..."
+      },
+      {
+        source: "Subhāṣita Ratnabhāṇḍāgāra",
+        prefix: "विद्या ददाति ",
+        blank: "विनयम्",
+        suffix: " विनयाद् याति पात्रताम् ।",
+        options: ["क्रोधम् (anger)", "विनयम् (humility)", "भयम् (fear)", "निद्राम् (sleep)"],
+        correct: 1,
+        meaning: "True knowledge bestows humility, and from humility comes worthiness."
+      },
+      {
+        source: "Bhagavad Gītā 4.7",
+        prefix: "यदा यदा हि ",
+        blank: "धर्मस्य",
+        suffix: " ग्लानिर्भवति भारत ।",
+        options: ["धर्मस्य (of Dharma)", "वृक्षस्य (of the tree)", "नद्याः (of the river)", "गृहस्य (of the house)"],
+        correct: 0,
+        meaning: "Whenever there is a decline in righteousness (Dharma), O descendant of Bharata..."
+      },
+      {
+        source: "Hitopadeśa Subhāṣita",
+        prefix: "उद्यमेन हि सिध्यन्ति ",
+        blank: "कार्याणि",
+        suffix: " न मनोरथैः ।",
+        options: ["स्वप्नाः (dreams)", "कार्याणि (tasks / endeavors)", "मेघाः (clouds)", "पत्राणि (leaves)"],
+        correct: 1,
+        meaning: "Tasks are accomplished through diligent effort, never by mere wishful thinking."
+      }
+    ];
+
+    const SPEAKER_CHALLENGES = [
+      {
+        sanskrit: "तपःस्वाध्यायनिरतं तपस्वी वाग्विदां वरम् । नारदं परिपप्रच्छ ...",
+        iast: "Tapaḥ-svādhyāya-nirataṃ ... Nāradaṃ paripapraccha",
+        context: "Asked Sage Narada at the opening of the Ramayana: 'Who in this world today is virtuous, heroic, and steadfast in truth?'",
+        options: ["Maharshi Vālmīki", "Śrī Kṛṣṇa", "Arjuna", "Rāvaṇa"],
+        correct: 0
+      },
+      {
+        sanskrit: "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।",
+        iast: "Nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ",
+        context: "Spoken on the battlefield of Kurukshetra explaining the immortality of the Ātman (soul).",
+        options: ["Bhīṣma Pitāmaha", "Śrī Kṛṣṇa (Bhagavad Gītā 2.23)", "Hanumān", "Dhṛtarāṣṭra"],
+        correct: 1
+      },
+      {
+        sanskrit: "कार्पण्यदोषोपहतस्वभावः पृच्छामि त्वां धर्मसम्मूढचेताः ।",
+        iast: "Kārpaṇya-doṣopahata-svabhāvaḥ pṛcchāmi tvāṃ dharma-sammūḍha-cetāḥ",
+        context: "Spoken when surrendering as a disciple: 'My heart is bewildered about my duty; please instruct me.'",
+        options: ["Arjuna (Bhagavad Gītā 2.7)", "Lakṣmaṇa", "Yudhiṣṭhira", "Bharata"],
+        correct: 0
+      },
+      {
+        sanskrit: "रामो विग्रहवान् धर्मः साधुः सत्यपराक्रमः ।",
+        iast: "Rāmo vigrahavān dharmaḥ sādhuḥ satya-parākramaḥ",
+        context: "Declared in Aranya Kanda: 'Rama is Dharma personified, righteous and of unfailing valor.'",
+        options: ["Mārīca (Vālmīki Rāmāyaṇa 3.37.13)", "Kumbhakarṇa", "Śakuni", "Duryodhana"],
+        correct: 0
+      }
+    ];
+
+    const SANDHI_CHALLENGES = [
+      {
+        compound: "हिमालयः",
+        iast: "Himālayaḥ (Abode of Snow)",
+        rule: "Savarṇa Dīrgha Sandhi (a + ā = ā)",
+        options: ["हिम + आलयः", "हिमी + लयः", "हिम + इलयः", "हेम + आलयः"],
+        correct: 0
+      },
+      {
+        compound: "सूर्योदयः",
+        iast: "Sūryodayaḥ (Sunrise)",
+        rule: "Guṇa Sandhi (a + u = o)",
+        options: ["सूर्या + दयः", "सूर्य + उदयः", "सूर्यो + दयः", "सूर्य + आदयः"],
+        correct: 1
+      },
+      {
+        compound: "स्वागतम्",
+        iast: "Svāgatam (Welcome)",
+        rule: "Yaṇ Sandhi (u + ā = vā)",
+        options: ["स्व + आगतम्", "सु + आगतम्", "स + वागतम्", "सो + आगतम्"],
+        correct: 1
+      },
+      {
+        compound: "परमेश्वरः",
+        iast: "Parameśvaraḥ (Supreme Lord)",
+        rule: "Guṇa Sandhi (a + ī = e)",
+        options: ["परम + ईश्वरः", "परमे + श्वरः", "परम + अश्वरः", "परमा + इश्वरः"],
+        correct: 0
+      },
+      {
+        compound: "इत्यादि",
+        iast: "Ityādi (Et cetera / And so forth)",
+        rule: "Yaṇ Sandhi (i + ā = yā)",
+        options: ["इत्य + आदि", "इति + आदि", "इत + यादि", "ईति + आदि"],
+        correct: 1
+      }
+    ];
+
+    /* ================= STATE & STORAGE ================= */
+    let activeGame = "match";
+    let arenaStats = { score: 0, streak: 0, solved: 0 };
+
+    // Memory game state
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedPairIds = new Set();
+    let memoryMoves = 0;
+    let memoryLock = false;
+
+    // Quiz games state
+    let questionIndex = 0;
+    let answeredCurrent = false;
+    let chosenOptionIdx = null;
+
+    let loginModalInstance = null;
+    let pendingRedirectUrl = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loginModalInstance = new bootstrap.Modal(document.getElementById("loginModal"));
+      renderAuthState();
+      initFloatingSanskrit();
+      loadArenaStats();
+      launchGame("match");
+    });
+
+    function getStatsKey() {
+      const user = getLoggedInUser();
+      return user ? `granthasetu_games_${user.email}` : "granthasetu_games_guest";
+    }
+
+    function loadArenaStats() {
+      const user = getLoggedInUser();
+      document.getElementById("loginRequiredGate").style.display = user ? "none" : "block";
+      const raw = localStorage.getItem(getStatsKey());
+      arenaStats = raw ? JSON.parse(raw) : { score: 0, streak: 0, solved: 0 };
+      updateArenaHud();
+    }
+
+    function saveArenaStats() {
+      localStorage.setItem(getStatsKey(), JSON.stringify(arenaStats));
+      updateArenaHud();
+    }
+
+    function updateArenaHud() {
+      document.getElementById("hudArenaScore").textContent = arenaStats.score;
+      document.getElementById("hudWinStreak").textContent = arenaStats.streak;
+      document.getElementById("hudSolvedCount").textContent = arenaStats.solved;
+    }
+
+    function resetArenaStats() {
+      arenaStats = { score: 0, streak: 0, solved: 0 };
+      saveArenaStats();
+    }
+
+    /* ================= GAME ROUTER ================= */
+    function launchGame(mode) {
+      activeGame = mode;
+      ["match", "shloka", "speaker", "sandhi"].forEach(id => {
+        const el = document.getElementById(`card-${id}`);
+        if (el) el.classList.toggle("active-game", id === mode);
+      });
+
+      if (mode === "match") {
+        initMemoryMatchGame();
+      } else {
+        questionIndex = 0;
+        answeredCurrent = false;
+        chosenOptionIdx = null;
+        renderQuizArena();
+      }
+    }
+
+    /* ================= GAME 1: PADARTHA MEMORY MATCH ================= */
+    function initMemoryMatchGame() {
+      const chosenPairs = [...MEMORY_VOCAB_POOL].sort(() => Math.random() - 0.5).slice(0, 6);
+      const deck = [];
+      chosenPairs.forEach(pair => {
+        deck.push({ pairId: pair.id, type: "sa", main: pair.sanskrit, sub: pair.iast });
+        deck.push({ pairId: pair.id, type: "en", main: pair.english, sub: "English Meaning" });
+      });
+
+      memoryCards = deck.sort(() => Math.random() - 0.5);
+      flippedIndices = [];
+      matchedPairIds = new Set();
+      memoryMoves = 0;
+      memoryLock = false;
+      renderMemoryMatchArena();
+    }
+
+    function renderMemoryMatchArena() {
+      const container = document.getElementById("playArenaContainer");
+      const allMatched = matchedPairIds.size === 6;
+
+      container.innerHTML = `
+        <div class="arena-header">
+          <div>
+            <span class="badge" style="background-color: var(--maroon-accent);">पदार्थ-मेलः</span>
+            <h4 class="fw-bold mb-0 mt-1" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">Padartha Word-Meaning Match</h4>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="small fw-bold">Pairs: ${matchedPairIds.size} / 6 &bull; Moves: ${memoryMoves}</span>
+            <button class="btn btn-outline-dark btn-sm fw-semibold" onclick="initMemoryMatchGame()">
+              <i class="bi bi-shuffle me-1"></i> New Board
+            </button>
+          </div>
+        </div>
+
+        ${allMatched ? `
+          <div class="alert alert-success text-center mb-3">
+            <strong>अद्भुतम्! (Wonderful!)</strong> You matched all 6 Sanskrit pairs in ${memoryMoves} moves (+50 Bonus Pts)!
+          </div>
+        ` : ""}
+
+        <div class="memory-grid">
+          ${memoryCards
+            .map((card, idx) => {
+              const isFlipped = flippedIndices.includes(idx);
+              const isMatched = matchedPairIds.has(card.pairId);
+              let cls = "memory-tile";
+              if (isMatched) cls += " matched";
+              else if (isFlipped) cls += " flipped";
+
+              if (isFlipped || isMatched) {
+                return `
+                  <div class="${cls}">
+                    <div class="${card.type === "sa" ? "tile-devanagari" : "fw-bold"}">${escapeHtml(card.main)}</div>
+                    <div class="small text-muted mt-1">${escapeHtml(card.sub)}</div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="${cls}" onclick="flipMemoryTile(${idx})">
+                  <span style="font-family: 'Noto Serif Devanagari', serif; font-size: 1.5rem;">ॐ</span>
+                  <span class="small mt-1 opacity-75">Tap to Reveal</span>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function flipMemoryTile(index) {
+      if (memoryLock) return;
+      if (flippedIndices.includes(index)) return;
+      if (matchedPairIds.has(memoryCards[index].pairId)) return;
+
+      flippedIndices.push(index);
+      renderMemoryMatchArena();
+
+      if (flippedIndices.length === 2) {
+        memoryMoves++;
+        memoryLock = true;
+        const [firstIdx, secondIdx] = flippedIndices;
+        const firstCard = memoryCards[firstIdx];
+        const secondCard = memoryCards[secondIdx];
+
+        if (firstCard.pairId === secondCard.pairId && firstCard.type !== secondCard.type) {
+          matchedPairIds.add(firstCard.pairId);
+          arenaStats.score += 15;
+          arenaStats.streak += 1;
+          arenaStats.solved += 1;
+          if (matchedPairIds.size === 6) {
+            arenaStats.score += 50;
+          }
+          saveArenaStats();
+          flippedIndices = [];
+          memoryLock = false;
+          renderMemoryMatchArena();
+        } else {
+          setTimeout(() => {
+            flippedIndices = [];
+            memoryLock = false;
+            renderMemoryMatchArena();
+          }, 800);
+        }
+      }
+    }
+
+    /* ================= GAMES 2, 3 & 4: INTERACTIVE CHALLENGES ================= */
+    function renderQuizArena() {
+      const container = document.getElementById("playArenaContainer");
+
+      if (activeGame === "shloka") {
+        const item = SHLOKA_CHALLENGES[questionIndex % SHLOKA_CHALLENGES.length];
+        container.innerHTML = `
+          <div class="arena-header">
+            <div>
+              <span class="badge" style="background-color: var(--maroon-accent);">श्लोक-पूर्तिः &bull; ${escapeHtml(item.source)}</span>
+              <h4 class="fw-bold mb-0 mt-1" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">Complete the Sanskrit Shloka</h4>
+            </div>
+            <span class="small fw-bold">Challenge ${(questionIndex % SHLOKA_CHALLENGES.length) + 1} of ${SHLOKA_CHALLENGES.length}</span>
+          </div>
+
+          <div class="shloka-challenge-box">
+            <div class="shloka-verse-display">
+              ${escapeHtml(item.prefix)}<span class="blank-slot">${answeredCurrent ? escapeHtml(item.blank) : "______"}</span>${escapeHtml(item.suffix)}
+            </div>
+            ${answeredCurrent ? `<div class="small text-muted mt-2"><strong>Meaning:</strong> ${escapeHtml(item.meaning)}</div>` : ""}
+          </div>
+
+          <div class="row g-2">
+            ${item.options
+              .map((opt, idx) => renderOptionButton(opt, idx, item.correct))
+              .join("")}
+          </div>
+
+          ${answeredCurrent ? `
+            <div class="d-flex justify-content-end mt-3">
+              <button class="btn btn-maroon-solid" onclick="nextArenaChallenge()">Next Shloka &rarr;</button>
+            </div>
+          ` : ""}
+        `;
+      } else if (activeGame === "speaker") {
+        const item = SPEAKER_CHALLENGES[questionIndex % SPEAKER_CHALLENGES.length];
+        container.innerHTML = `
+          <div class="arena-header">
+            <div>
+              <span class="badge" style="background-color: var(--maroon-accent);">कः अवदत्?</span>
+              <h4 class="fw-bold mb-0 mt-1" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">Who Spoke This Sacred Verse?</h4>
+            </div>
+            <span class="small fw-bold">Dialogue ${(questionIndex % SPEAKER_CHALLENGES.length) + 1} of ${SPEAKER_CHALLENGES.length}</span>
+          </div>
+
+          <div class="shloka-challenge-box">
+            <div class="shloka-verse-display">${escapeHtml(item.sanskrit)}</div>
+            <div class="small fst-italic text-muted mt-1">${escapeHtml(item.iast)}</div>
+            <div class="small mt-2"><strong>Context:</strong> ${escapeHtml(item.context)}</div>
+          </div>
+
+          <div class="row g-2">
+            ${item.options
+              .map((opt, idx) => renderOptionButton(opt, idx, item.correct))
+              .join("")}
+          </div>
+
+          ${answeredCurrent ? `
+            <div class="d-flex justify-content-end mt-3">
+              <button class="btn btn-maroon-solid" onclick="nextArenaChallenge()">Next Dialogue &rarr;</button>
+            </div>
+          ` : ""}
+        `;
+      } else if (activeGame === "sandhi") {
+        const item = SANDHI_CHALLENGES[questionIndex % SANDHI_CHALLENGES.length];
+        container.innerHTML = `
+          <div class="arena-header">
+            <div>
+              <span class="badge" style="background-color: var(--maroon-accent);">सन्धि-विच्छेदः</span>
+              <h4 class="fw-bold mb-0 mt-1" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">Split the Compound Sanskrit Word</h4>
+            </div>
+            <span class="small fw-bold">Word ${(questionIndex % SANDHI_CHALLENGES.length) + 1} of ${SANDHI_CHALLENGES.length}</span>
+          </div>
+
+          <div class="shloka-challenge-box text-center">
+            <div class="shloka-verse-display" style="font-size: 2rem; color: var(--maroon-accent);">${escapeHtml(item.compound)}</div>
+            <div class="small fw-semibold text-muted mt-1">${escapeHtml(item.iast)}</div>
+            ${answeredCurrent ? `<div class="badge bg-dark text-warning mt-2">${escapeHtml(item.rule)}</div>` : ""}
+          </div>
+
+          <div class="row g-2">
+            ${item.options
+              .map((opt, idx) => renderOptionButton(opt, idx, item.correct))
+              .join("")}
+          </div>
+
+          ${answeredCurrent ? `
+            <div class="d-flex justify-content-end mt-3">
+              <button class="btn btn-maroon-solid" onclick="nextArenaChallenge()">Next Word &rarr;</button>
+            </div>
+          ` : ""}
+        `;
+      }
+    }
+
+    function renderOptionButton(label, idx, correctIdx) {
+      let cls = "arena-option-btn";
+      if (answeredCurrent) {
+        if (idx === correctIdx) cls += " correct";
+        else if (idx === chosenOptionIdx) cls += " wrong";
+      }
+
+      return `
+        <div class="col-md-6">
+          <button
+            type="button"
+            class="${cls}"
+            onclick="submitArenaOption(${idx}, ${correctIdx})"
+            ${answeredCurrent ? "disabled" : ""}
+          >
+            <span class="me-2 fw-bold">${String.fromCharCode(65 + idx)}.</span> ${escapeHtml(label)}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitArenaOption(idx, correctIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      chosenOptionIdx = idx;
+
+      if (idx === correctIdx) {
+        arenaStats.score += 25;
+        arenaStats.streak += 1;
+        arenaStats.solved += 1;
+      } else {
+        arenaStats.streak = 0;
+      }
+      saveArenaStats();
+      renderQuizArena();
+    }
+
+    function nextArenaChallenge() {
+      questionIndex++;
+      answeredCurrent = false;
+      chosenOptionIdx = null;
+      renderQuizArena();
+    }
+
+    /* ================= UTILITIES & AUTH ================= */
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function initFloatingSanskrit() {
+      const container = document.getElementById("floatingSanskritField");
+      if (!container) return;
+
+      const glyphs = [
+        { text: "ॐ",       x: "2.2%",  y: "14%", size: "2.2rem",  dur: "9s",    delay: "0s",   dx: "12px",  dy: "-20px", op: 0.24 },
+        { text: "क्रीडा",   x: "3.5%",  y: "34%", size: "1.35rem", dur: "10.5s", delay: "1.6s", dx: "-10px", dy: "-18px", op: 0.21 },
+        { text: "विद्या",    x: "2.5%",  y: "54%", size: "1.4rem",  dur: "9.4s",  delay: "3.1s", dx: "14px",  dy: "-16px", op: 0.22 },
+        { text: "सन्धिः",    x: "3.8%",  y: "74%", size: "1.35rem", dur: "11s",   delay: "0.8s", dx: "-12px", dy: "-22px", op: 0.20 },
+        { text: "संस्कृतम्", x: "91.2%", y: "16%", size: "1.25rem", dur: "9.6s",  delay: "1.1s", dx: "-12px", dy: "-20px", op: 0.23 },
+        { text: "सुभाषितम्", x: "91.4%", y: "38%", size: "1.25rem", dur: "10.8s", delay: "2.7s", dx: "10px",  dy: "-22px", op: 0.21 },
+        { text: "ज्ञ",       x: "94.0%", y: "62%", size: "1.9rem",  dur: "8.9s",  delay: "1.9s", dx: "-12px", dy: "-18px", op: 0.22 },
+        { text: "श्लोकः",   x: "91.8%", y: "84%", size: "1.35rem", dur: "10.4s", delay: "4.3s", dx: "10px",  dy: "-18px", op: 0.20 }
+      ];
+
+      glyphs.forEach(item => {
+        const span = document.createElement("span");
+        span.className = "sanskrit-glyph";
+        span.textContent = item.text;
+        span.style.left = item.x;
+        span.style.top = item.y;
+        span.style.fontSize = item.size;
+        span.style.setProperty("--dur", item.dur);
+        span.style.setProperty("--delay", item.delay);
+        span.style.setProperty("--dx", item.dx);
+        span.style.setProperty("--dy", item.dy);
+        span.style.setProperty("--max-op", item.op);
+        container.appendChild(span);
+      });
+    }
+
+    function getLoggedInUser() {
+      const raw = localStorage.getItem("granthasetu_user");
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function renderAuthState() {
+      const user = getLoggedInUser();
+      const authSlot = document.getElementById("authHeaderSlot");
+
+      if (user) {
+        authSlot.innerHTML = `
+          <div class="dropdown">
+            <div class="user-profile-trigger dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="${user.avatar}" alt="Profile" class="profile-avatar" />
+              <span class="small fw-semibold d-none d-sm-inline">${user.name}</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end shadow" style="background-color: #FFFBF4; border: 1.5px solid #6E472B;">
+              <li><span class="dropdown-item-text small text-muted">${user.email}</span></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item small fw-semibold" href="ai_assistant.html">AI Assistant</a></li>
+              <li><a class="dropdown-item small fw-semibold" href="sanskrit_tutor.html">Learn Sanskrit</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item small text-danger fw-bold" onclick="logoutUser()">Logout</button></li>
+            </ul>
+          </div>
+        `;
+      } else {
+        authSlot.innerHTML = `
+          <button class="btn btn-login-gold" onclick="openLoginModal()">
+            <i class="bi bi-person-circle me-1"></i> Login
+          </button>
+        `;
+      }
+    }
+
+    function handleProtectedNavigation(targetUrl, moduleLabel) {
+      const user = getLoggedInUser();
+      if (user) {
+        window.location.href = targetUrl;
+      } else {
+        pendingRedirectUrl = targetUrl;
+        document.getElementById("requestedModuleName").textContent = moduleLabel;
+        document.getElementById("loginContextAlert").style.display = "block";
+        loginModalInstance.show();
+      }
+    }
+
+    function openLoginModal() {
+      pendingRedirectUrl = null;
+      document.getElementById("loginContextAlert").style.display = "none";
+      loginModalInstance.show();
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim();
+      saveUserAndProceed(name, email);
+    }
+
+    function quickDemoLogin() {
+      saveUserAndProceed("Shiv Koli", "scholar@granthasetu.in");
+    }
+
+    function saveUserAndProceed(name, email) {
+      const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=5A1E32&color=F7D488&bold=true`;
+      localStorage.setItem("granthasetu_user", JSON.stringify({ name, email, avatar: avatarUrl }));
+      loginModalInstance.hide();
+      renderAuthState();
+      loadArenaStats();
+
+      if (pendingRedirectUrl) {
+        const dest = pendingRedirectUrl;
+        pendingRedirectUrl = null;
+        window.location.href = dest;
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("granthasetu_user");
+      renderAuthState();
+      loadArenaStats();
+    }
+  </script>
+</body>
+</html>

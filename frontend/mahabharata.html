@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahabharata | GRANTHASETU</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coffee-dark: #3B2314;
+      --coffee-mid: #53331E;
+      --coffee-border: #6E472B;
+      --cream-bg: #EFE2CE;
+      --cream-card: #F8F0E3;
+      --cream-soft: #E3D1B5;
+      --maroon-accent: #5A1E32;
+      --maroon-hover: #732740;
+      --gold-light: #FFF3B0;
+      --gold-mid: #D8A948;
+      --gold-dark: #9E6F1E;
+      --text-dark: #2B180C;
+      --text-muted-brown: #5E4331;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(circle at top center, #F9F1E4 0%, #EAD9BE 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ================= AMBIENT FLOATING SANSKRIT BACKGROUND ================= */
+    .floating-sanskrit-page-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sanskrit-glyph {
+      position: absolute;
+      font-family: 'Noto Serif Devanagari', serif;
+      font-weight: 700;
+      color: var(--coffee-mid);
+      text-shadow: 0 2px 10px rgba(216, 169, 72, 0.35);
+      user-select: none;
+      opacity: 0;
+      animation: sanskritRoamFade var(--dur, 10s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes sanskritRoamFade {
+      0% {
+        opacity: 0;
+        transform: translate(0px, 14px) scale(0.92) rotate(-3deg);
+      }
+      22% {
+        opacity: var(--max-op, 0.22);
+      }
+      50% {
+        opacity: var(--max-op, 0.25);
+        transform: translate(var(--dx, 14px), var(--dy, -18px)) scale(1.04) rotate(3deg);
+      }
+      78% {
+        opacity: var(--max-op, 0.21);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx, 14px) * -0.5), -34px) scale(0.95) rotate(-2deg);
+      }
+    }
+
+    @media (max-width: 991px) {
+      .sanskrit-glyph {
+        display: none;
+      }
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
+    .top-navbar {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 55%, var(--coffee-mid) 100%);
+      border-bottom: 3px solid var(--gold-mid);
+      box-shadow: 0 6px 20px rgba(43, 24, 12, 0.22);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      line-height: 1.1;
+      background: linear-gradient(
+        110deg,
+        #b8862d 15%,
+        #fff3b0 38%,
+        #e2b24a 52%,
+        #fff7cc 68%,
+        #a8741e 88%
+      );
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes goldShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .brand-tagline {
+      font-size: 0.76rem;
+      color: #EAD8BE;
+      margin: 2px 0 0 0;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-pill-custom {
+      color: #F4E8D6 !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.95rem !important;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pill-custom:hover,
+    .nav-pill-custom.active {
+      background-color: rgba(216, 169, 72, 0.16);
+      border-color: rgba(216, 169, 72, 0.5);
+      color: #FFF4CC !important;
+    }
+
+    .btn-login-gold {
+      background: linear-gradient(135deg, #E2B452, #BA8526);
+      color: #261408;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 1.25rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .user-profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 248, 235, 0.1);
+      border: 1px solid rgba(216, 169, 72, 0.55);
+      border-radius: 50px;
+      padding: 4px 14px 4px 5px;
+      color: #FFF6E5;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-mid);
+    }
+
+    /* ================= PAGE CONTENT CONTAINER ================= */
+    .page-foreground {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Broad Centered Gold-Shine Book Title */
+    .epic-hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      letter-spacing: 2.5px;
+      text-align: center;
+      margin: 1.75rem 0 0.25rem 0;
+      background: linear-gradient(
+        110deg,
+        #8a5a14 15%,
+        #d8a948 35%,
+        #fff0a6 50%,
+        #b88224 68%,
+        #7a4c0e 88%
+      );
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4.5s linear infinite;
+      filter: drop-shadow(0 2px 3px rgba(43, 24, 12, 0.25));
+    }
+
+    .epic-sanskrit-subtitle {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--maroon-accent);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Landscape Main Image */
+    .epic-landscape-banner {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid var(--coffee-border);
+      box-shadow: 0 12px 30px rgba(59, 35, 20, 0.16);
+      background-color: var(--coffee-dark);
+      margin-bottom: 1.75rem;
+    }
+
+    .epic-landscape-banner img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Book Overview Text */
+    .epic-overview-text {
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: var(--text-dark);
+      text-align: justify;
+    }
+
+    .epic-overview-text p {
+      margin-bottom: 1.1rem;
+    }
+
+    /* ================= PARVA QUICK JUMP SELECTOR ================= */
+    .parva-nav-strip {
+      background-color: var(--cream-card);
+      border: 1.5px solid #C6AC8F;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin: 2rem 0 2.5rem 0;
+      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.08);
+    }
+
+    .parva-nav-heading {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--coffee-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .parva-sanskrit-intro {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--maroon-accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .parva-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 8px;
+    }
+
+    .btn-parva-jump {
+      display: block;
+      text-align: left;
+      text-decoration: none;
+      background-color: #FFFBF4;
+      border: 1.5px solid #C8B094;
+      color: var(--coffee-dark);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-parva-jump:hover {
+      background: linear-gradient(135deg, var(--maroon-accent), var(--coffee-dark));
+      color: #FFF4DC;
+      border-color: var(--gold-mid);
+      transform: translateY(-2px);
+    }
+
+    /* ================= PARVA BLOCKS (SINGLE FLOATED IMAGE + WRAPPED TEXT) ================= */
+    .parva-section-block {
+      scroll-margin-top: 95px;
+      padding-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1.5px solid rgba(110, 71, 43, 0.28);
+    }
+
+    .parva-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 1.15rem;
+    }
+
+    .parva-heading-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.48rem;
+      color: var(--maroon-accent);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .parva-devanagari-tag {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      background: rgba(216, 169, 72, 0.25);
+      border: 1px solid var(--gold-mid);
+      border-radius: 8px;
+      padding: 2px 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .btn-ask-rag-parva {
+      background-color: var(--coffee-dark);
+      color: #F7D488;
+      border: 1px solid var(--gold-mid);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ask-rag-parva:hover {
+      background-color: var(--maroon-accent);
+      color: #FFF8EE;
+    }
+
+    /* Single Floated Parva Image + Full Text Wrap (Exact Geeta Layout) */
+    .parva-wrap-body {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text-dark);
+      text-align: justify;
+    }
+
+    .parva-wrap-body::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .parva-float-img-box {
+      float: left;
+      width: 340px;
+      max-width: 100%;
+      margin: 0 1.65rem 1rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #C6AC8F;
+      background-color: var(--coffee-dark);
+      box-shadow: 0 8px 20px rgba(59, 35, 20, 0.14);
+    }
+
+    .parva-float-img-box img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 767px) {
+      .parva-float-img-box {
+        float: none;
+        width: 100%;
+        margin: 0 0 1.1rem 0;
+      }
+    }
+
+    /* Gita Cross-Link Callout inside Bhishma Parva */
+    .gita-crosslink-banner {
+      background: linear-gradient(135deg, #3B2314 0%, #5A1E32 100%);
+      border: 2px solid var(--gold-mid);
+      border-radius: 14px;
+      padding: 1rem 1.35rem;
+      margin-top: 1.25rem;
+      color: #FFF6E5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      clear: both;
+    }
+
+    /* Sanskrit Summary + English Translation Box */
+    .sanskrit-summary-card {
+      background-color: #FFFBF4;
+      border-left: 4px solid var(--gold-dark);
+      border-top: 1px solid #DFCBB0;
+      border-right: 1px solid #DFCBB0;
+      border-bottom: 1px solid #DFCBB0;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+      box-shadow: 0 3px 10px rgba(59, 35, 20, 0.05);
+      clear: both;
+    }
+
+    .sanskrit-summary-badge {
+      display: inline-block;
+      background-color: var(--coffee-dark);
+      color: #F7D488;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.55rem;
+    }
+
+    .sanskrit-summary-devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      line-height: 1.8;
+      margin-bottom: 0.6rem;
+      text-align: justify;
+    }
+
+    .sanskrit-summary-iast {
+      font-style: italic;
+      color: var(--maroon-accent);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 0.6rem;
+      text-align: justify;
+    }
+
+    .sanskrit-summary-translation {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      line-height: 1.65;
+      margin-bottom: 0;
+      text-align: justify;
+    }
+
+    /* ================= PARALLEL SHLOKAS EXPLORER (mahabharata_shlokas.json) ================= */
+    .shlokas-explorer-box {
+      background-color: var(--cream-card);
+      border: 1.5px solid #C6AC8F;
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.08);
+    }
+
+    .shloka-entry {
+      background-color: #FFFBF4;
+      border-left: 4px solid var(--maroon-accent);
+      border-top: 1px solid #DFCBB0;
+      border-right: 1px solid #DFCBB0;
+      border-bottom: 1px solid #DFCBB0;
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 0.95rem;
+      box-shadow: 0 3px 10px rgba(59, 35, 20, 0.05);
+    }
+
+    .shloka-num-badge {
+      display: inline-block;
+      background-color: var(--coffee-dark);
+      color: #F7D488;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.55rem;
+    }
+
+    .shloka-devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      line-height: 1.75;
+      margin-bottom: 0.55rem;
+    }
+
+    .shloka-translation {
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    .btn-load-more-verses {
+      background-color: #FFFBF4;
+      color: var(--coffee-dark);
+      border: 1.5px solid var(--coffee-border);
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .btn-load-more-verses:hover {
+      background-color: var(--maroon-accent);
+      color: #FFF8EE;
+      border-color: var(--maroon-accent);
+    }
+
+    .btn-back-top {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1020;
+      background: linear-gradient(135deg, var(--maroon-accent), var(--coffee-dark));
+      color: #FFF4DC;
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 50px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(43, 24, 12, 0.25);
+      text-decoration: none;
+    }
+
+    .btn-back-top:hover {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background-color: var(--coffee-dark);
+      color: #E7D5BC;
+      border-top: 3px solid var(--gold-mid);
+      padding: 2.5rem 1rem;
+      margin-top: auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #F6D383;
+      letter-spacing: 1.2px;
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      color: #F3DFC1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .footer-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #DFCBB0;
+    }
+
+    .modal-content-coffee {
+      background-color: var(--cream-card);
+      border: 2px solid var(--coffee-border);
+      border-radius: 16px;
+      color: var(--text-dark);
+    }
+
+    .modal-header-coffee {
+      background-color: var(--coffee-dark);
+      color: #F8E8C8;
+      border-bottom: 2px solid var(--gold-mid);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .btn-maroon-solid {
+      background-color: var(--maroon-accent);
+      color: #FFF8EE;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Ambient Floating Sanskrit Aksharas & Words in Page Margins -->
+  <div class="floating-sanskrit-page-field" id="floatingSanskritField" aria-hidden="true"></div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand text-decoration-none py-0" href="index.html">
+        <h1 class="brand-title">GRANTHASETU</h1>
+        <p class="brand-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</p>
+      </a>
+
+      <button class="navbar-toggler border-warning text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#granthasetuNav">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="granthasetuNav">
+        <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center gap-1 gap-lg-2 my-2 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="index.html">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom active" href="index.html#books-section">
+              <i class="bi bi-book-half"></i> Books Section
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" onclick="handleProtectedNavigation('ai_assistant.html', 'AI Assistant')">
+              <i class="bi bi-stars"></i> AI Assistant
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" onclick="handleProtectedNavigation('sanskrit_tutor.html', 'Sanskrit Tutor')">
+              <i class="bi bi-translate"></i> Learn Sanskrit
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" onclick="handleProtectedNavigation('games_section.html', 'Kids & Games Section')">
+              <i class="bi bi-controller"></i> Kids / Games
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center" id="authHeaderSlot"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container page-foreground pb-5" style="max-width: 1040px;">
+
+    <!-- Centered Broad Gold-Shine Title -->
+    <h1 class="epic-hero-title" id="bookHeroTitle">Mahabharata</h1>
+    <div class="epic-sanskrit-subtitle" id="bookSanskritSub">श्रीमन्महाभारतम् &bull; The Fifth Veda (Panchama Veda)</div>
+
+    <!-- Landscape Banner Image -->
+    <div class="epic-landscape-banner" id="bookBannerWrap">
+      <img
+        src="assets/books/mahabharata/main_image.jpg"
+        alt="Mahabharata - Kurukshetra & The Pandavas"
+        onerror="handleBannerFallback(this)"
+      />
+    </div>
+
+    <!-- Book Overview Narrative -->
+    <div class="epic-overview-text" id="bookOverviewContainer">
+      <div class="text-center py-3 text-muted">
+        <div class="spinner-border spinner-border-sm text-warning me-2" role="status"></div>
+        Loading Mahabharata from <code>data/mahabharata.json</code>...
+      </div>
+    </div>
+
+    <!-- Quick-Jump 18 Parva Selector Bar -->
+    <section class="parva-nav-strip" id="parva-index">
+      <div class="parva-nav-heading">
+        <i class="bi bi-list-ol text-danger"></i> Jump Directly to Any Parva (अष्टादश पर्वाणि)
+      </div>
+      <div class="parva-sanskrit-intro" id="parvaSanskritIntro"></div>
+      <div class="parva-btn-grid" id="parvaJumpGrid"></div>
+    </section>
+
+    <!-- Dynamic 18 Parvas Container -->
+    <div id="allParvasContainer"></div>
+
+    <!-- Merged Parallel Sanskrit + English Verses Explorer -->
+    <section class="shlokas-explorer-box" id="mahabharataVersesSection">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <h3 class="mb-0" style="font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.25rem; color: var(--coffee-dark);">
+            <i class="bi bi-journal-richtext text-danger me-1"></i> Original Sanskrit Verses &amp; English Translation
+          </h3>
+          <p class="small text-muted mb-0" id="versesDatasetStatus">Loading paired verses from <code>data/mahabharata_shlokas.json</code>...</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2" style="min-width: 260px;">
+          <input
+            type="text"
+            id="verseSearchInput"
+            class="form-control form-control-sm"
+            style="border-color: #6E472B; background-color: #FFFBF4;"
+            placeholder="Search Sanskrit or English..."
+            oninput="onVerseSearchChange()"
+          />
+        </div>
+      </div>
+
+      <div id="mahabharataVersesList"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Back-to-Parvas Button -->
+  <a href="#parva-index" class="btn-back-top">
+    <i class="bi bi-arrow-up-circle me-1"></i> Parvas
+  </a>
+
+  <!-- ==================== CENTERED FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">GRANTHASETU</div>
+      <div class="footer-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</div>
+      <p class="footer-desc">
+        Bridging ancient Indian knowledge systems with verifiable AI retrieval, interactive scripture reading, and beginner-friendly Sanskrit pedagogy.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-coffee">
+        <div class="modal-header modal-header-coffee">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-badge-fill text-warning me-2"></i>GranthaSetu Sign In
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="alert alert-warning py-2 small mb-3" id="loginContextAlert" style="display: none;">
+            Please sign in to continue to <strong id="requestedModuleName">this section</strong>.
+          </div>
+
+          <form id="loginForm" onsubmit="submitLogin(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Name</label>
+              <input type="text" class="form-control" id="loginName" placeholder="Enter your name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Password</label>
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-maroon-solid py-2">Sign In</button>
+              <button type="button" class="btn btn-outline-dark btn-sm fw-semibold" onclick="quickDemoLogin()">
+                <i class="bi bi-lightning-charge-fill text-warning"></i> Quick Demo Login
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const MAHABHARATA_JSON_PATH = "data/mahabharata.json";
+    const DEFAULT_SHLOKAS_DATASET = "data/mahabharata_shlokas.json";
+    const VERSES_PAGE_SIZE = 15;
+
+    let allPairedVerses = [];
+    let filteredVerses = [];
+    let visibleVerseCount = VERSES_PAGE_SIZE;
+
+    let pendingRedirectUrl = null;
+    let loginModalInstance = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loginModalInstance = new bootstrap.Modal(document.getElementById("loginModal"));
+      renderAuthState();
+      initFloatingSanskrit();
+      initMahabharataPage();
+    });
+
+    /* ================= LOAD MAHABHARATA METADATA + MERGED VERSES ================= */
+    async function initMahabharataPage() {
+      const overviewEl = document.getElementById("bookOverviewContainer");
+      const jumpGridEl = document.getElementById("parvaJumpGrid");
+      const parvasContainerEl = document.getElementById("allParvasContainer");
+      const introEl = document.getElementById("parvaSanskritIntro");
+
+      try {
+        const metaRes = await fetch(MAHABHARATA_JSON_PATH);
+        if (!metaRes.ok) {
+          throw new Error(`HTTP ${metaRes.status} while loading ${MAHABHARATA_JSON_PATH}`);
+        }
+        const data = await metaRes.json();
+
+        if (data.title) document.getElementById("bookHeroTitle").textContent = data.title;
+        if (data.sanskrit_subtitle) document.getElementById("bookSanskritSub").textContent = data.sanskrit_subtitle;
+        if (data.sanskrit_intro && introEl) introEl.textContent = data.sanskrit_intro;
+
+        if (data.banner_image) {
+          document.getElementById("bookBannerWrap").innerHTML = `
+            <img
+              src="${escapeAttr(data.banner_image)}"
+              alt="${escapeAttr(data.title || 'Mahabharata')}"
+              onerror="handleBannerFallback(this)"
+            />
+          `;
+        }
+
+        // Render Overview
+        if (Array.isArray(data.overview) && data.overview.length > 0) {
+          overviewEl.innerHTML = data.overview.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+        }
+
+        // Render Quick-Jump Parva Buttons
+        const parvas = Array.isArray(data.parvas) ? data.parvas : [];
+        jumpGridEl.innerHTML = parvas
+          .map(p => `
+            <a href="#parva-${p.number}" class="btn-parva-jump" title="Parva ${p.number}: ${escapeAttr(p.sanskrit_name)} - ${escapeAttr(p.english_name)}">
+              ${p.number}. ${escapeHtml(p.devanagari_name || '')} (${escapeHtml(p.sanskrit_name)})
+            </a>
+          `)
+          .join("");
+
+        // Render All 18 Parvas (Single Floated Image + Wrapped Summary + Sanskrit Summary)
+        parvasContainerEl.innerHTML = parvas
+          .map(p => {
+            const detailedSummaryHtml = (Array.isArray(p.summary) ? p.summary : [p.summary])
+              .filter(Boolean)
+              .map(para => `<p>${escapeHtml(para)}</p>`)
+              .join("");
+
+            // Special Bhagavad Gita Link inside Parva 6 (Bhishma Parva)
+            const gitaCalloutHtml = p.number === 6
+              ? `
+                <div class="gita-crosslink-banner">
+                  <div>
+                    <div class="fw-bold text-warning small text-uppercase">Sacred Scripture Within Bhishma Parva</div>
+                    <div class="fw-semibold">Explore all 18 Chapters &amp; 700 Shlokas of the Śrīmad Bhagavad Gītā</div>
+                  </div>
+                  <a href="bhagavad_geeta.html" class="btn btn-login-gold btn-sm">
+                    <i class="bi bi-book-half me-1"></i> Read Bhagavad Gita
+                  </a>
+                </div>
+              `
+              : "";
+
+            const sanskritSummaryBoxHtml = p.sanskrit_summary
+              ? `
+                <div class="sanskrit-summary-card">
+                  <span class="sanskrit-summary-badge">संक्षिप्तः संस्कृतसारः • Sanskrit Summary &amp; English Translation</span>
+                  <div class="sanskrit-summary-devanagari">${escapeHtml(p.sanskrit_summary)}</div>
+                  ${p.iast_summary ? `<div class="sanskrit-summary-iast">${escapeHtml(p.iast_summary)}</div>` : ""}
+                  <p class="sanskrit-summary-translation">
+                    <strong>English Translation:</strong> ${escapeHtml(p.english_summary || "")}
+                  </p>
+                </div>
+              `
+              : "";
+
+            return `
+              <article class="parva-section-block" id="parva-${p.number}">
+                <div class="parva-header-row">
+                  <h2 class="parva-heading-title">
+                    Parva ${p.number} ] ${escapeHtml(p.sanskrit_name)} - ${escapeHtml(p.english_name)}
+                    ${p.devanagari_name ? `<span class="parva-devanagari-tag">${escapeHtml(p.devanagari_name)}</span>` : ""}
+                  </h2>
+
+                  <button
+                    type="button"
+                    class="btn-ask-rag-parva"
+                    onclick="handleProtectedNavigation('ai_assistant.html?book=mahabharata&parva=${p.number}', 'AI Assistant (${escapeAttr(p.sanskrit_name)})')"
+                  >
+                    <i class="bi bi-stars me-1"></i> Ask Sanskrit RAG
+                  </button>
+                </div>
+
+                <!-- Single Floated Parva Image + Wrapped English Summary (Same as Geeta) -->
+                <div class="parva-wrap-body">
+                  <div class="parva-float-img-box">
+                    <img
+                      src="${escapeAttr(p.image || `assets/books/mahabharata/parva_${p.number}.jpg`)}"
+                      alt="Parva ${p.number} - ${escapeAttr(p.sanskrit_name)}"
+                      onerror="handleParvaImgFallback(this, 'Parva ${p.number} • ${escapeAttr(p.devanagari_name || p.sanskrit_name)}')"
+                    />
+                  </div>
+                  ${detailedSummaryHtml}
+                </div>
+
+                ${gitaCalloutHtml}
+
+                <!-- Sanskrit Summary & English Translation -->
+                ${sanskritSummaryBoxHtml}
+              </article>
+            `;
+          })
+          .join("");
+
+        // Load Merged Paired Verses Dataset
+        await loadMergedVersesDataset(data.shlokas_dataset_path || DEFAULT_SHLOKAS_DATASET);
+
+      } catch (err) {
+        console.error("Failed to load mahabharata.json:", err);
+        overviewEl.innerHTML = `
+          <div class="alert alert-warning border-warning">
+            <strong>Unable to load <code>${MAHABHARATA_JSON_PATH}</code>:</strong> ${escapeHtml(err.message)}<br />
+            <span class="small">Make sure <code>frontend/data/mahabharata.json</code> exists and open the page via a local HTTP server (such as VS Code Live Server).</span>
+          </div>
+        `;
+      }
+    }
+
+    async function loadMergedVersesDataset(datasetPath) {
+      const statusEl = document.getElementById("versesDatasetStatus");
+      const listEl = document.getElementById("mahabharataVersesList");
+
+      try {
+        const res = await fetch(datasetPath);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const raw = await res.json();
+        allPairedVerses = Array.isArray(raw) ? raw : [];
+        filteredVerses = allPairedVerses;
+        visibleVerseCount = VERSES_PAGE_SIZE;
+
+        statusEl.textContent = `Showing ${allPairedVerses.length.toLocaleString()} paired Sanskrit & English verses`;
+        renderVersesList();
+      } catch (err) {
+        statusEl.innerHTML = `Ensure <code>${escapeHtml(datasetPath)}</code> is inside <code>frontend/data/</code>.`;
+        listEl.innerHTML = `
+          <div class="alert alert-light border small text-muted mb-0">
+            Could not load <code>${escapeHtml(datasetPath)}</code>. Make sure you open the page via a local HTTP server (such as VS Code Live Server).
+          </div>
+        `;
+      }
+    }
+
+    function onVerseSearchChange() {
+      const q = document.getElementById("verseSearchInput").value.trim().toLowerCase();
+      if (!q) {
+        filteredVerses = allPairedVerses;
+      } else {
+        filteredVerses = allPairedVerses.filter(v =>
+          (v.sanskrit && v.sanskrit.toLowerCase().includes(q)) ||
+          (v.english && v.english.toLowerCase().includes(q))
+        );
+      }
+      visibleVerseCount = VERSES_PAGE_SIZE;
+      renderVersesList();
+    }
+
+    function renderVersesList() {
+      const listEl = document.getElementById("mahabharataVersesList");
+      if (!filteredVerses.length) {
+        listEl.innerHTML = `<div class="text-muted small py-2">No matching verses found.</div>`;
+        return;
+      }
+
+      const slice = filteredVerses.slice(0, visibleVerseCount);
+      const remaining = filteredVerses.length - slice.length;
+
+      const cardsHtml = slice
+        .map((v, idx) => {
+          const verseNum = v.verse_id || idx + 1;
+          const parvaTag = v.parva ? ` • Parva ${v.parva}` : "";
+          return `
+            <div class="shloka-entry">
+              <span class="shloka-num-badge">Verse #${verseNum}${parvaTag}</span>
+              <div class="shloka-devanagari">${formatMultiline(v.sanskrit)}</div>
+              <p class="shloka-translation">
+                <strong>English Translation:</strong> ${escapeHtml(v.english)}
+              </p>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.innerHTML = `
+        ${cardsHtml}
+        ${remaining > 0
+          ? `
+            <div class="text-center mt-2">
+              <button type="button" class="btn-load-more-verses" onclick="loadMoreVerses()">
+                <i class="bi bi-plus-circle me-1"></i> Load More Verses (${remaining.toLocaleString()} remaining)
+              </button>
+            </div>
+          `
+          : ""}
+      `;
+    }
+
+    function loadMoreVerses() {
+      visibleVerseCount += VERSES_PAGE_SIZE;
+      renderVersesList();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    function formatMultiline(value) {
+      return escapeHtml(value).replace(/\n/g, "<br />");
+    }
+
+    /* ================= AMBIENT FLOATING SANSKRIT MARGINS ================= */
+    function initFloatingSanskrit() {
+      const container = document.getElementById("floatingSanskritField");
+      if (!container) return;
+
+      const glyphs = [
+        { text: "ॐ",          x: "2.2%",  y: "12%", size: "2.2rem",  dur: "9s",    delay: "0s",   dx: "12px",  dy: "-20px", op: 0.24 },
+        { text: "धर्मः",       x: "4.5%",  y: "26%", size: "1.35rem", dur: "10.5s", delay: "1.6s", dx: "-10px", dy: "-18px", op: 0.21 },
+        { text: "कृष्णः",      x: "2.0%",  y: "42%", size: "1.4rem",  dur: "9.4s",  delay: "3.1s", dx: "14px",  dy: "-16px", op: 0.22 },
+        { text: "अर्जुनः",     x: "5.0%",  y: "58%", size: "1.35rem", dur: "11s",   delay: "0.8s", dx: "-12px", dy: "-22px", op: 0.20 },
+        { text: "कुरुक्षेत्रम्",  x: "2.0%",  y: "74%", size: "1.2rem",  dur: "9.8s",  delay: "2.4s", dx: "12px",  dy: "-18px", op: 0.22 },
+        { text: "श्री",         x: "4.2%",  y: "88%", size: "1.7rem",  dur: "10.2s", delay: "4.0s", dx: "10px",  dy: "-16px", op: 0.20 },
+
+        { text: "महाभारतम्",   x: "91.2%", y: "14%", size: "1.25rem", dur: "9.6s",  delay: "1.1s", dx: "-12px", dy: "-20px", op: 0.23 },
+        { text: "सत्यम्",      x: "91.8%", y: "30%", size: "1.3rem",  dur: "10.8s", delay: "2.7s", dx: "10px",  dy: "-22px", op: 0.21 },
+        { text: "व्यासः",      x: "91.8%", y: "46%", size: "1.35rem", dur: "9.2s",  delay: "0.5s", dx: "-14px", dy: "-16px", op: 0.22 },
+        { text: "योगः",       x: "91.8%", y: "62%", size: "1.35rem", dur: "11.2s", delay: "3.5s", dx: "-10px", dy: "-24px", op: 0.20 },
+        { text: "ज्ञ",         x: "94.0%", y: "77%", size: "1.9rem",  dur: "8.9s",  delay: "1.9s", dx: "-12px", dy: "-18px", op: 0.22 },
+        { text: "जयः",        x: "92.0%", y: "90%", size: "1.35rem", dur: "10.4s", delay: "4.3s", dx: "10px",  dy: "-18px", op: 0.20 }
+      ];
+
+      glyphs.forEach(item => {
+        const span = document.createElement("span");
+        span.className = "sanskrit-glyph";
+        span.textContent = item.text;
+        span.style.left = item.x;
+        span.style.top = item.y;
+        span.style.fontSize = item.size;
+        span.style.setProperty("--dur", item.dur);
+        span.style.setProperty("--delay", item.delay);
+        span.style.setProperty("--dx", item.dx);
+        span.style.setProperty("--dy", item.dy);
+        span.style.setProperty("--max-op", item.op);
+        container.appendChild(span);
+      });
+    }
+
+    /* ================= AUTHENTICATION HEADER ================= */
+    function getLoggedInUser() {
+      const raw = localStorage.getItem("granthasetu_user");
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function renderAuthState() {
+      const user = getLoggedInUser();
+      const authSlot = document.getElementById("authHeaderSlot");
+
+      if (user) {
+        authSlot.innerHTML = `
+          <div class="dropdown">
+            <div class="user-profile-trigger dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="${user.avatar}" alt="Profile" class="profile-avatar" />
+              <span class="small fw-semibold d-none d-sm-inline">${user.name}</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-end shadow" style="background-color: #FFFBF4; border: 1.5px solid #6E472B;">
+              <li><span class="dropdown-item-text small text-muted">${user.email}</span></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item small fw-semibold" href="ai_assistant.html">AI Assistant</a></li>
+              <li><a class="dropdown-item small fw-semibold" href="sanskrit_tutor.html">Learn Sanskrit</a></li>
+              <li><a class="dropdown-item small fw-semibold" href="games_section.html">Kids / Games</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item small text-danger fw-bold" onclick="logoutUser()">Logout</button></li>
+            </ul>
+          </div>
+        `;
+      } else {
+        authSlot.innerHTML = `
+          <button class="btn btn-login-gold" onclick="openLoginModal()">
+            <i class="bi bi-person-circle me-1"></i> Login
+          </button>
+        `;
+      }
+    }
+
+    function handleProtectedNavigation(targetUrl, moduleLabel) {
+      const user = getLoggedInUser();
+      if (user) {
+        window.location.href = targetUrl;
+      } else {
+        pendingRedirectUrl = targetUrl;
+        document.getElementById("requestedModuleName").textContent = moduleLabel;
+        document.getElementById("loginContextAlert").style.display = "block";
+        loginModalInstance.show();
+      }
+    }
+
+    function openLoginModal() {
+      pendingRedirectUrl = null;
+      document.getElementById("loginContextAlert").style.display = "none";
+      loginModalInstance.show();
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim();
+      saveUserAndProceed(name, email);
+    }
+
+    function quickDemoLogin() {
+      saveUserAndProceed("Shiv Koli", "scholar@granthasetu.in");
+    }
+
+    function saveUserAndProceed(name, email) {
+      const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=5A1E32&color=F7D488&bold=true`;
+      localStorage.setItem("granthasetu_user", JSON.stringify({ name, email, avatar: avatarUrl }));
+      loginModalInstance.hide();
+      renderAuthState();
+      if (pendingRedirectUrl) {
+        const dest = pendingRedirectUrl;
+        pendingRedirectUrl = null;
+        window.location.href = dest;
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("granthasetu_user");
+      renderAuthState();
+    }
+
+    /* ================= IMAGE FALLBACKS ================= */
+    function handleBannerFallback(imgEl) {
+      const fallback = document.createElement("div");
+      fallback.style.cssText = "height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#3B2314,#5A1E32);color:#F7D488;font-family:'Noto Serif Devanagari',serif;padding:1.5rem;text-align:center;";
+      fallback.innerHTML = "<div style='font-size:2rem;font-weight:700;'>श्रीमन्महाभारतम्</div><div style='font-family:Inter,sans-serif;font-size:0.9rem;color:#EAD8BE;margin-top:6px;'>Place landscape banner at assets/books/mahabharata/main_image.jpg</div>";
+      imgEl.replaceWith(fallback);
+    }
+
+    function handleParvaImgFallback(imgEl, label) {
+      const fallback = document.createElement("div");
+      fallback.style.cssText = "height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3B2314,#5A1E32);color:#F7D488;font-family:'Noto Serif Devanagari',serif;font-size:1.1rem;font-weight:700;padding:1rem;text-align:center;";
+      fallback.textContent = label;
+      imgEl.replaceWith(fallback);
+    }
+  </script>
+</body>
+</html>

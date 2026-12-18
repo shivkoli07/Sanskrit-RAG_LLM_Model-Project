@@ -1,0 +1,50 @@
+{
+    "book": "Bhagavad Gita",
+    "language": "Sanskrit",
+    "dataset_type": "Padaccheda",
+    "description": "Separately maintained Sanskrit word-separation dataset. Entries require linguistic review before being treated as verified.",
+    "records": [
+        {
+            "chapter_number": 1,
+            "verse_number": 1,
+            "speaker": "धृतराष्ट्र",
+            "original_joined_text": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥",
+            "padaccheda": [
+                "धर्मक्षेत्रे",
+                "कुरुक्षेत्रे",
+                "समवेताः",
+                "युयुत्सवः",
+                "मामकाः",
+                "पाण्डवाः",
+                "च",
+                "एव",
+                "किम्",
+                "अकुर्वत",
+                "सञ्जय"
+            ],
+            "sandhi_separations": [
+                {
+                    "joined_form": "पाण्डवाश्चैव",
+                    "separated_form": [
+                        "पाण्डवाः",
+                        "च",
+                        "एव"
+                    ]
+                },
+                {
+                    "joined_form": "किमकुर्वत",
+                    "separated_form": [
+                        "किम्",
+                        "अकुर्वत"
+                    ]
+                }
+            ],
+            "review_status": "draft_needs_linguistic_review",
+            "verified": false,
+            "source": {
+                "file": "data/raw/bhagavad_gita_verses.json",
+                "verse_id": 1
+            }
+        }
+    ]
+}

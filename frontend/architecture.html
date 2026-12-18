@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture & Project Report | GRANTHASETU</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coffee-dark: #3B2314;
+      --coffee-mid: #53331E;
+      --coffee-border: #6E472B;
+      --cream-bg: #EFE2CE;
+      --cream-card: #F8F0E3;
+      --cream-soft: #E3D1B5;
+      --maroon-accent: #5A1E32;
+      --maroon-hover: #732740;
+      --gold-light: #FFF3B0;
+      --gold-mid: #D8A948;
+      --gold-dark: #9E6F1E;
+      --text-dark: #2B180C;
+      --text-muted-brown: #5E4331;
+      --success-green: #1E6B43;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(circle at top center, #F9F1E4 0%, #EAD9BE 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= NAVBAR ================= */
+    .top-navbar {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 55%, var(--coffee-mid) 100%);
+      border-bottom: 3px solid var(--gold-mid);
+      box-shadow: 0 6px 20px rgba(43, 24, 12, 0.22);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      line-height: 1.1;
+      background: linear-gradient(110deg, #b8862d 15%, #fff3b0 38%, #e2b24a 52%, #fff7cc 68%, #a8741e 88%);
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+    }
+
+    @keyframes goldShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .brand-tagline {
+      font-size: 0.76rem;
+      color: #EAD8BE;
+      margin: 2px 0 0 0;
+    }
+
+    .nav-pill-custom {
+      color: #F4E8D6 !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.95rem !important;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .nav-pill-custom:hover {
+      background-color: rgba(216, 169, 72, 0.16);
+      border-color: rgba(216, 169, 72, 0.5);
+      color: #FFF4CC !important;
+    }
+
+    /* ================= HERO & SNAPSHOT METRICS ================= */
+    .page-hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      color: var(--coffee-dark);
+      text-align: center;
+      margin: 1.75rem 0 0.35rem 0;
+    }
+
+    .page-sanskrit-sub {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--maroon-accent);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .snapshot-metric-card {
+      background-color: #FFFBF4;
+      border: 1.5px solid #C6AC8F;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(59, 35, 20, 0.07);
+      height: 100%;
+    }
+
+    .snapshot-num {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      color: var(--maroon-accent);
+      line-height: 1.2;
+    }
+
+    .snapshot-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      margin-top: 4px;
+    }
+
+    .pipeline-banner {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 100%);
+      border: 2px solid var(--gold-mid);
+      border-radius: 18px;
+      padding: 1.65rem;
+      color: #FFF6E5;
+      box-shadow: 0 10px 26px rgba(43, 24, 12, 0.18);
+      margin-bottom: 2.25rem;
+    }
+
+    .pipeline-step-box {
+      background: rgba(255, 248, 235, 0.08);
+      border: 1px solid rgba(216, 169, 72, 0.45);
+      border-radius: 14px;
+      padding: 1rem;
+      height: 100%;
+    }
+
+    .step-badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--gold-mid);
+      color: #261408;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    /* ================= FILTER TABS ================= */
+    .filter-pill-btn {
+      background-color: #FFFBF4;
+      border: 1.5px solid #C6AC8F;
+      color: var(--coffee-dark);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border-radius: 50px;
+      padding: 6px 16px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .filter-pill-btn:hover,
+    .filter-pill-btn.active {
+      background-color: var(--maroon-accent);
+      border-color: var(--maroon-accent);
+      color: #FFF8EE;
+    }
+
+    /* ================= TECHNOLOGY DEEP-DIVE CARDS ================= */
+    .tech-detail-card {
+      background-color: #FFFBF4;
+      border: 2px solid #C6AC8F;
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 18px rgba(59, 35, 20, 0.08);
+      scroll-margin-top: 95px;
+      transition: all 0.35s ease;
+    }
+
+    .tech-detail-card.highlighted-target {
+      border: 2.5px solid var(--maroon-accent);
+      box-shadow: 0 0 0 6px rgba(216, 169, 72, 0.35), 0 14px 30px rgba(90, 30, 50, 0.2);
+      background: linear-gradient(180deg, #FFFDF8 0%, #F9EFE0 100%);
+    }
+
+    .tech-card-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #C8B094;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .tech-card-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tech-fallback-pill {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background-color: var(--coffee-dark);
+      color: #F7D488;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .detail-subbox {
+      background-color: var(--cream-card);
+      border-left: 4px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      height: 100%;
+    }
+
+    .detail-subbox-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--maroon-accent);
+      margin-bottom: 4px;
+    }
+
+    /* ================= FORMAL PROJECT REPORT SECTION ================= */
+    .report-document-sheet {
+      background-color: #FFFDF9;
+      border: 2px solid var(--coffee-border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: 0 10px 30px rgba(43, 24, 12, 0.12);
+      margin-top: 3rem;
+      scroll-margin-top: 90px;
+    }
+
+    .report-header-bar {
+      border-bottom: 2px solid var(--gold-mid);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .report-section-heading {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--maroon-accent);
+      border-left: 4px solid var(--gold-dark);
+      padding-left: 12px;
+      margin: 1.75rem 0 0.85rem 0;
+    }
+
+    .timeline-phase-item {
+      border-left: 3px solid var(--gold-mid);
+      padding-left: 1.15rem;
+      padding-bottom: 1.1rem;
+      position: relative;
+    }
+
+    .timeline-phase-item::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: var(--maroon-accent);
+      border: 2px solid var(--gold-mid);
+    }
+
+    .table-report {
+      font-size: 0.88rem;
+      border-color: #D7C2A5;
+    }
+
+    .table-report thead {
+      background-color: var(--coffee-dark);
+      color: #FFF6E5;
+    }
+
+    .btn-maroon-solid {
+      background-color: var(--maroon-accent);
+      color: #FFF8EE;
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1.25rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-maroon-solid:hover {
+      background-color: var(--maroon-hover);
+      color: #FFFFFF;
+    }
+
+    .site-footer {
+      background-color: var(--coffee-dark);
+      color: #E7D5BC;
+      border-top: 3px solid var(--gold-mid);
+      padding: 2.25rem 1rem;
+      margin-top: auto;
+      text-align: center;
+    }
+
+    @media print {
+      .top-navbar, .pipeline-banner, .filter-bar-wrap, #techCatalogContainer, .site-footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .report-document-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand text-decoration-none py-0" href="index.html">
+        <h1 class="brand-title">GRANTHASETU</h1>
+        <p class="brand-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</p>
+      </a>
+
+      <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+        <a href="index.html" class="nav-pill-custom">
+          <i class="bi bi-arrow-left-circle"></i> Dashboard
+        </a>
+        <a href="#project-report" class="nav-pill-custom">
+          <i class="bi bi-file-earmark-text-fill text-warning"></i> Project Report
+        </a>
+        <a href="ai_assistant.html" class="nav-pill-custom">
+          <i class="bi bi-stars"></i> AI Assistant
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container pb-5" style="max-width: 1140px;">
+
+    <h1 class="page-hero-title">System Architecture &amp; Technology Blueprint</h1>
+    <div class="page-sanskrit-sub">प्रणाली-संरचना एवं तन्त्रज्ञानम् &bull; Complete RAG, NLP, LLM &amp; Full-Stack Implementation</div>
+
+    <!-- SYSTEM SNAPSHOT METRICS -->
+    <section class="row g-3 mb-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">5,608</div>
+          <div class="snapshot-label">Indexed RAG Chunks</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">768-D</div>
+          <div class="snapshot-label">Dual LaBSE Vectors</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">85 / 15</div>
+          <div class="snapshot-label">Semantic / Keyword %</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">1.5B</div>
+          <div class="snapshot-label">Local Qwen 2.5 LLM</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">11,721</div>
+          <div class="snapshot-label">Mahabharata Pairs</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="snapshot-metric-card">
+          <div class="snapshot-num">8 Phases</div>
+          <div class="snapshot-label">MongoDB Tutor Path</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-STAGE END-TO-END PROJECT DEVELOPMENT WORKFLOW -->
+    <section class="pipeline-banner">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h4 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #F7D488;">
+          <i class="bi bi-diagram-3-fill me-2"></i>End-to-End GranthaSetu Engineering Pipeline
+        </h4>
+        <span class="badge bg-warning text-dark fw-bold">100% Local-Data Grounded RAG</span>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg">
+          <div class="pipeline-step-box">
+            <div class="step-badge-num">1</div>
+            <div class="fw-bold text-warning small mb-1">Multilingual Corpus</div>
+            <p class="small mb-0 text-light opacity-75">
+              Standardized <strong>5,608 Bhagavad Gita chunks</strong> (4,206 En/Sa + 1,402 Hindi) with chapter, verse, and translator metadata, plus <strong>11,721 Mahabharata verse pairs</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="pipeline-step-box">
+            <div class="step-badge-num">2</div>
+            <div class="fw-bold text-warning small mb-1">Dual 768-D Embeddings</div>
+            <p class="small mb-0 text-light opacity-75">
+              Encoded English/Sanskrit via <code>Bheri/ithasa-labse-en-sa</code> and Hindi via <code>sentence-transformers/LaBSE</code> into dense vector matrices.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="pipeline-step-box">
+            <div class="step-badge-num">3</div>
+            <div class="fw-bold text-warning small mb-1">Hybrid Search &amp; Expansion</div>
+            <p class="small mb-0 text-light opacity-75">
+              Combined <strong>85% semantic + 15% keyword</strong> scoring in <code>unified_multilingual_search.py</code> with concept query expansion &amp; chapter filtering.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="pipeline-step-box">
+            <div class="step-badge-num">4</div>
+            <div class="fw-bold text-warning small mb-1">Local Qwen 2.5 Grounding</div>
+            <p class="small mb-0 text-light opacity-75">
+              <code>rag_generation.py</code> feeds retrieved evidence to local <strong>Ollama (qwen2.5:1.5b)</strong> with threshold-based abstention against hallucination.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="pipeline-step-box">
+            <div class="step-badge-num">5</div>
+            <div class="fw-bold text-warning small mb-1">Full-Stack Web &amp; Atlas</div>
+            <p class="small mb-0 text-light opacity-75">
+              Served via <strong>FastAPI + Uvicorn</strong>, persisting 8-phase Tutor XP, badges, and certificates in <strong>MongoDB Atlas</strong> across the multi-page UI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTER BAR -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 filter-bar-wrap">
+      <button class="filter-pill-btn active" onclick="filterTechCards('all', this)">All 16 Technologies</button>
+      <button class="filter-pill-btn" onclick="filterTechCards('ai', this)">AI, NLP &amp; RAG Pipeline</button>
+      <button class="filter-pill-btn" onclick="filterTechCards('backend', this)">Backend &amp; Cloud Database</button>
+      <button class="filter-pill-btn" onclick="filterTechCards('frontend', this)">Frontend &amp; Tooling</button>
+      <a href="#project-report" class="filter-pill-btn text-decoration-none" style="border-color: var(--maroon-accent);">
+        <i class="bi bi-journal-bookmark-fill me-1"></i> Jump to Formal Report &darr;
+      </a>
+    </div>
+
+    <!-- ALL 16 TECHNOLOGY DEEP-DIVE CARDS -->
+    <section class="d-flex flex-column gap-4" id="techCatalogContainer"></section>
+
+    <!-- ==================== FORMAL PROJECT DOCUMENTATION REPORT ==================== -->
+    <section class="report-document-sheet" id="project-report">
+      <div class="report-header-bar d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="text-uppercase small fw-bold" style="letter-spacing: 1.5px; color: var(--maroon-accent);">
+            Technical Documentation &amp; Development Record
+          </div>
+          <h2 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">
+            A Retrieval-Augmented Generation Model for Sanskrit Language and Literature using Large Language Models
+          </h2>
+          <div class="small text-muted">
+            System Name: <strong>GRANTHASETU (श्रीमद्ग्रन्थसेतुः)</strong> &bull; Architecture: Local-Data-Grounded Hybrid RAG + Full-Stack Pedagogy Platform
+          </div>
+        </div>
+        <button type="button" class="btn btn-maroon-solid btn-sm no-print" onclick="window.print()">
+          <i class="bi bi-printer-fill me-1"></i> Print / Save Report PDF
+        </button>
+      </div>
+
+      <!-- 1. EXECUTIVE SUMMARY & ARCHITECTURAL CONSTRAINTS -->
+      <h3 class="report-section-heading">1. Executive Summary &amp; Core Architectural Constraints</h3>
+      <p style="line-height: 1.75;">
+        <strong>GranthaSetu</strong> was engineered to solve a fundamental limitation of general-purpose Large Language Models when applied to classical Indian scriptures: ungrounded LLMs frequently misquote Sanskrit verses, fabricate chapter-verse citations, or blend commentaries indiscriminately. To guarantee scholarly fidelity, the system was built under five strict architectural constraints:
+      </p>
+      <ul style="line-height: 1.75;">
+        <li><strong>Zero External Generative APIs:</strong> All retrieval and natural language generation execute locally without relying on commercial third-party LLM APIs.</li>
+        <li><strong>Strict Corpus Grounding:</strong> Every response must be synthesized exclusively from curated, metadata-verified scripture records collected in the project dataset.</li>
+        <li><strong>Controlled Abstention Mechanism:</strong> Out-of-scope or unsupported queries below the retrieval confidence threshold are explicitly rejected rather than hallucinated.</li>
+        <li><strong>Hardware-Optimized Local Inference:</strong> Engineered to run efficiently on a standard Windows workstation (8 GB RAM, Intel UHD integrated graphics) using <code>Ollama</code> and <code>Qwen 2.5 1.5B</code>.</li>
+        <li><strong>Unified Literature + Language Ecosystem:</strong> Extends beyond Q&amp;A into interactive scripture readers (<em>Bhagavad Gita</em>, <em>Ramayana</em>, <em>Mahabharata</em>), an 8-phase Duolingo-style Sanskrit Tutor backed by MongoDB Atlas, and gamified learning exercises.</li>
+      </ul>
+
+      <!-- 2. CHRONOLOGICAL DEVELOPMENT PROCEDURE (PHASES 1 - 12) -->
+      <h3 class="report-section-heading">2. Step-by-Step Development Procedure (Phases 1 to 12)</h3>
+
+      <div class="mt-3">
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 1 &amp; 2 — Corpus Collection, UTF-8 Verification &amp; Standardization</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Collected primary Bhagavad Gita records across Sanskrit, English, and Hindi, verifying UTF-8 Devanagari integrity and translator attributions. Standardized heterogeneous source files into a unified schema containing <code>chunk_id</code>, <code>chapter</code>, <code>verse</code>, <code>language</code>, <code>translator</code>, <code>content</code>, and <code>metadata</code>—yielding <strong>1,402 Hindi records</strong> and <strong>4,206 English/Sanskrit records</strong> (<strong>5,608 total searchable chunks</strong>). Subsequently aligned <strong>11,721 parallel Sanskrit–English verse pairs</strong> across 18 Parvas of the Mahabharata via <code>merge_mahabharata.py</code>.
+          </p>
+        </div>
+
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 3 &amp; 4 — Multilingual NLP &amp; 768-Dimensional Dense Embeddings</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            To support conceptual semantic search across languages (e.g., matching <em>"selfless action"</em> or <em>"detachment from rewards"</em> to relevant shlokas), two specialized Sentence-Transformer models were deployed: <code>Bheri/ithasa-labse-en-sa</code> for English/Sanskrit (producing a <code>(4206, 768)</code> vector matrix) and <code>sentence-transformers/LaBSE</code> for Hindi (producing a <code>(1402, 768)</code> vector matrix).
+          </p>
+        </div>
+
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 5 &amp; 6 — Hybrid Retrieval Engine &amp; Concept-Based Query Expansion</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Implemented <code>scripts/unified_multilingual_search.py</code> combining <strong>85% dense semantic cosine similarity</strong> with <strong>15% lexical keyword matching</strong>, augmented with exact chapter/verse regex parsing, duplicate removal, and top-$k$ limits (8 passages for chapter summaries, 5 for conceptual queries). When testing revealed that queries like <em>"importance of selfless action"</em> initially ranked <strong>BG 18.23</strong> at Rank 3 behind less relevant verses, <strong>concept-based query expansion</strong> was added inside <code>retrieve()</code> (expanding phrases for <em>Karma Yoga</em>, <em>selfless action</em>, <em>detachment from results</em>, and <em>obligatory duty</em>), elevating <strong>BG 18.23 to Rank 1 (score: 0.5833)</strong> while preserving language-independent scoring.
+          </p>
+        </div>
+
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 7, 8 &amp; 9 — Local LLM Grounding (Ollama + Qwen 2.5 1.5B) &amp; RAG Evaluation</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Standalone testing of <code>qwen2.5:1.5b</code> on <code>Ollama v0.40.21</code> demonstrated factual inaccuracies when queried on BG 2.47 without context. In <code>scripts/rag_generation.py</code>, we engineered <code>prepare_evidence()</code>, <code>build_prompt()</code>, and <code>generate_with_ollama()</code> (<code>http://localhost:11434/api/generate</code>, 4,096-token context window, 750-token max output, low temperature) alongside minimum confidence thresholds and reference validation so unsupported questions trigger clean abstentions.
+          </p>
+        </div>
+
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 10 — FastAPI Backend Service &amp; CORS Resolution</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Wrapped the RAG pipeline inside <code>backend/main.py</code> using <strong>FastAPI</strong> and <strong>Uvicorn</strong>, exposing <code>GET /</code>, <code>GET /health</code>, and <code>POST /ask</code> validated by Pydantic models. Configured <code>CORSMiddleware</code> for ports <code>5500</code> (Live Server) and <code>5173</code> (Vite) to enable seamless browser-to-API communication.
+          </p>
+        </div>
+
+        <div class="timeline-phase-item pb-0">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 11 &amp; 12 — Full-Stack Heritage UI, MongoDB Atlas Tutor &amp; Certification System</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Designed a classical manuscript-inspired frontend (<code>index.html</code>, <code>ai_assistant.html</code>, <code>bhagavad_geeta.html</code>, <code>ramayana.html</code>, <code>mahabharata.html</code>, <code>games_section.html</code>, and <code>sanskrit_tutor.html</code>). Integrated <strong>MongoDB Atlas</strong> (<code>granthasetu_db.tutor_progress</code> via asynchronous <code>PyMongo</code> in <code>backend/database.py</code> and <code>backend/tutor_routes.py</code>) to persist learner progress across an 8-phase Sanskrit curriculum, award badges, and issue verifiable completion certificates (<code>GS-SKT-2026-XXXXXX</code>) with print-ready PDF export.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. EXPERIMENTAL EVALUATION & BENCHMARKS -->
+      <h3 class="report-section-heading">3. Experimental Evaluation &amp; Retrieval Benchmarks</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered table-report align-middle">
+          <thead>
+            <tr>
+              <th>Evaluation Category</th>
+              <th>Test Query / Benchmark</th>
+              <th>Observed System Output</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Exact Verse Retrieval</strong></td>
+              <td><em>"What does Chapter 2 Verse 47 say?"</em></td>
+              <td>Retrieved <strong>BG 2.47</strong> at Rank 1 with hybrid similarity score <strong>0.9680</strong>.</td>
+              <td><span class="badge bg-success">Passed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Conceptual Query Expansion</strong></td>
+              <td><em>"What is the importance of selfless action?"</em></td>
+              <td>Improved <strong>BG 18.23</strong> from Rank 3 (pre-expansion) to <strong>Rank 1 (score: 0.5833)</strong>, followed by BG 18.9, 4.17, 2.47.</td>
+              <td><span class="badge bg-success">Passed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Chapter-Level Filtering</strong></td>
+              <td><em>"Summarize Bhagavad Gita Chapter 2"</em></td>
+              <td>Filtered strictly to Chapter 2 and returned 8 grounded verses (chapter summarization prompt refinement ongoing).</td>
+              <td><span class="badge bg-success">Passed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Phase-2 English RAG Suite</strong></td>
+              <td>6 benchmark queries (4 in-domain + 2 out-of-domain)</td>
+              <td>4 grounded answers generated + <strong>2 accurate abstentions</strong> on unsupported topics; <strong>0 execution errors</strong>.</td>
+              <td><span class="badge bg-success">Passed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. CHALLENGES FACED & ENGINEERING SOLUTIONS -->
+      <h3 class="report-section-heading">4. Key Engineering Challenges &amp; Solutions</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered table-report align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="width: 6%;">#</th>
+              <th style="width: 42%;">Technical Challenge Encountered</th>
+              <th style="width: 52%;">Implemented Engineering Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Heterogeneous structure &amp; Devanagari encoding across Sanskrit, English, and Hindi sources</td>
+              <td>Normalized all records into a unified UTF-8 JSON schema with consistent <code>chunk_id</code>, chapter, verse, and translator metadata.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Semantic retrieval missed conceptual phrasing (e.g., <em>"selfless action"</em> vs. <em>"Karma Yoga"</em>)</td>
+              <td>Built hybrid retrieval (85% dense cosine + 15% keyword) with domain-specific concept query expansion inside <code>retrieve()</code>.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Python scope/indentation bug nesting scoring inside an English-only branch</td>
+              <td>Refactored <code>unified_multilingual_search.py</code> so hybrid scoring, filtering, and deduplication run uniformly across English, Hindi, and Sanskrit.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Standalone LLM hallucinated verse meanings; resource limits on 8 GB RAM hardware</td>
+              <td>Deployed quantized <code>Qwen 2.5 1.5B</code> via local <code>Ollama</code> constrained by structured evidence prompts and minimum retrieval confidence abstention.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Browser CORS blocks &amp; cloud persistence for gamified Sanskrit learning</td>
+              <td>Configured FastAPI <code>CORSMiddleware</code> and connected asynchronous <code>PyMongo</code> to MongoDB Atlas for XP, badges, and certificate issuance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="fw-bold fs-5" style="font-family: 'Cinzel', serif; color: #F6D383;">GRANTHASETU</div>
+      <div class="small text-warning">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</div>
+    </div>
+  </footer>
+
+  <script>
+    const TECH_BLUEPRINT = [
+      {
+        id: "tech-python",
+        category: "backend",
+        name: "Python 3.11",
+        badge: "Core Runtime & Data Engineering",
+        icon: "assets/technologies/python.jpg",
+        shortCode: "PY",
+        meaning: "The primary programming language used for NLP preprocessing, dense vector retrieval, local LLM orchestration, and asynchronous web APIs.",
+        whereUsed: "Used across scripts/unified_multilingual_search.py, scripts/rag_generation.py, backend/main.py, backend/tutor_routes.py, and merge_mahabharata.py.",
+        howUsed: "Runs inside an isolated virtual environment (.venv311) to normalize UTF-8 Devanagari records, compute 768-D embeddings, serve FastAPI endpoints, and align 11,721 Mahabharata shloka pairs."
+      },
+      {
+        id: "tech-nlp",
+        category: "ai",
+        name: "Natural Language Processing (NLP)",
+        badge: "Multilingual Text & Concept Expansion",
+        icon: "assets/technologies/nlp.jpg",
+        shortCode: "NLP",
+        meaning: "Computational linguistics techniques enabling tokenization, cross-lingual semantic matching, concept query expansion, and Sanskrit morphological study.",
+        whereUsed: "Implemented in scripts/unified_multilingual_search.py (concept expansion & keyword matching) and structured into the 8-phase Sanskrit Tutor syllabus.",
+        howUsed: "Expands conceptual queries (such as 'selfless action' or 'detachment from results') with domain synonyms and combines 85% semantic similarity with 15% lexical keyword overlap across Sanskrit, Hindi, and English."
+      },
+      {
+        id: "tech-rag",
+        category: "ai",
+        name: "Retrieval-Augmented Generation (RAG)",
+        badge: "Core System Architecture",
+        icon: "assets/technologies/rag.jpg",
+        shortCode: "RAG",
+        meaning: "An AI architecture that retrieves verified domain passages from a curated knowledge base and supplies them as grounding evidence before generating an answer.",
+        whereUsed: "Engineered in scripts/rag_generation.py (prepare_evidence, build_prompt, answer_question) and exposed via POST /ask.",
+        howUsed: "Searches 5,608 Bhagavad Gita chunks, enforces chapter/verse filters and confidence thresholds, injects top-ranked citations into the LLM prompt, and abstains on unsupported queries to prevent hallucination."
+      },
+      {
+        id: "tech-llm",
+        category: "ai",
+        name: "Large Language Models (Qwen 2.5 1.5B)",
+        badge: "Evidence-Constrained Generation",
+        icon: "assets/technologies/llm.jpg",
+        shortCode: "LLM",
+        meaning: "A transformer-based generative language model capable of synthesizing readable explanations and translations from retrieved scripture passages.",
+        whereUsed: "Integrated in scripts/rag_generation.py using the Qwen 2.5 1.5B model configured with a 4,096-token context window and 750-token max generation limit.",
+        howUsed: "Operates at low temperature under strict evidence-grounding instructions so every philosophical explanation or verse summary remains faithful to retrieved Sanskrit/English/Hindi texts."
+      },
+      {
+        id: "tech-ollama",
+        category: "ai",
+        name: "Ollama (v0.40.21)",
+        badge: "Local LLM Inference Server",
+        icon: "assets/technologies/ollama.jpg",
+        shortCode: "OLL",
+        meaning: "A local LLM runtime engine that executes open-weight models offline on local hardware via a lightweight REST interface.",
+        whereUsed: "Connected inside generate_with_ollama() in scripts/rag_generation.py targeting http://localhost:11434/api/generate.",
+        howUsed: "Enables zero-cloud-API, privacy-preserving inference on an 8 GB RAM Windows workstation without external API rate limits or network dependency."
+      },
+      {
+        id: "tech-transformers",
+        category: "ai",
+        name: "Sentence Transformers (LaBSE)",
+        badge: "Dual 768-D Embedding Models",
+        icon: "assets/technologies/huggingface.jpg",
+        shortCode: "HF",
+        meaning: "Pretrained multilingual transformer encoders that map sentences across languages into a shared 768-dimensional semantic vector space.",
+        whereUsed: "Loaded in scripts/unified_multilingual_search.py using Bheri/ithasa-labse-en-sa (English/Sanskrit) and sentence-transformers/LaBSE (Hindi).",
+        howUsed: "Generates 4,206 × 768 English/Sanskrit embeddings and 1,402 × 768 Hindi embeddings (5,608 total), enabling meaning-based retrieval even when queries use different phrasing."
+      },
+      {
+        id: "tech-numpy",
+        category: "ai",
+        name: "NumPy",
+        badge: "Vector Matrix & Similarity Scoring",
+        icon: "assets/technologies/numpy.jpg",
+        shortCode: "NP",
+        meaning: "High-performance numerical array library used for storing dense embedding matrices and executing fast vector similarity calculations.",
+        whereUsed: "Used in scripts/unified_multilingual_search.py to hold precomputed (4206, 768) and (1402, 768) embedding arrays in memory.",
+        howUsed: "Computes semantic similarity scores between the incoming query vector and all 5,608 scripture vectors in milliseconds for top-k ranking."
+      },
+      {
+        id: "tech-fastapi",
+        category: "backend",
+        name: "FastAPI (v0.166.0)",
+        badge: "Asynchronous REST API Layer",
+        icon: "assets/technologies/fastapi.jpg",
+        shortCode: "API",
+        meaning: "A modern Python web framework for building fast, type-safe REST APIs with built-in Swagger UI testing.",
+        whereUsed: "Implemented in backend/main.py (/, /health, /ask) and backend/tutor_routes.py (/tutor/progress, /tutor/complete-phase, /tutor/verify-certificate).",
+        howUsed: "Bridges the frontend UI with both the local RAG generation pipeline and MongoDB Atlas, complete with CORSMiddleware configuration."
+      },
+      {
+        id: "tech-uvicorn",
+        category: "backend",
+        name: "Uvicorn (v0.56.0)",
+        badge: "ASGI Application Server",
+        icon: "assets/technologies/uvicorn.jpg",
+        shortCode: "ASGI",
+        meaning: "A high-speed ASGI server for running asynchronous Python web services.",
+        whereUsed: "Runs the FastAPI service via python -m uvicorn backend.main:app --reload on http://127.0.0.1:8000.",
+        howUsed: "Keeps both 768-dimensional Sentence-Transformer models loaded in RAM across requests while serving concurrent async MongoDB Atlas queries."
+      },
+      {
+        id: "tech-pydantic",
+        category: "backend",
+        name: "Pydantic",
+        badge: "Request & Response Schema Validation",
+        icon: "assets/technologies/pydantic.jpg",
+        shortCode: "PYD",
+        meaning: "Runtime data validation library ensuring clean, structured JSON inputs and outputs across API boundaries.",
+        whereUsed: "Defines AskRequest in backend/main.py and QuizCompletionPayload in backend/tutor_routes.py.",
+        howUsed: "Validates non-empty user questions, target languages, phase numbers (1–8), and quiz scores before invoking RAG inference or database writes."
+      },
+      {
+        id: "tech-mongodb",
+        category: "backend",
+        name: "MongoDB Atlas",
+        badge: "Cloud NoSQL Database & Certification Ledger",
+        icon: "assets/technologies/mongodb.jpg",
+        shortCode: "MDB",
+        meaning: "Managed cloud document database providing persistent storage for learner progress, badges, and verifiable credentials.",
+        whereUsed: "Connected in backend/database.py (granthasetu_db.tutor_progress) via PyMongo AsyncMongoClient and consumed by sanskrit_tutor.html.",
+        howUsed: "Stores current phase, completed phases, XP, streaks, earned badges, and unique certificate IDs (GS-SKT-2026-XXXXXX) across sessions."
+      },
+      {
+        id: "tech-html",
+        category: "frontend",
+        name: "HTML5",
+        badge: "Multi-Page Platform Structure",
+        icon: "assets/technologies/html.jpg",
+        shortCode: "HTML",
+        meaning: "Semantic web markup organizing the dashboard, scripture readers, AI assistant, Sanskrit Tutor, games arena, and technical documentation.",
+        whereUsed: "Used across index.html, ai_assistant.html, bhagavad_geeta.html, ramayana.html, mahabharata.html, sanskrit_tutor.html, games_section.html, and architecture.html.",
+        howUsed: "Structures interactive modals, flashcard decks, printable mastery certificates, and filterable architecture blueprints."
+      },
+      {
+        id: "tech-css",
+        category: "frontend",
+        name: "CSS3",
+        badge: "Heritage Visual Identity & Print Styling",
+        icon: "assets/technologies/css.jpg",
+        shortCode: "CSS",
+        meaning: "Custom styling system delivering GranthaSetu's warm manuscript palette, animations, and print-ready document layouts.",
+        whereUsed: "Embedded across all frontend pages using cohesive design variables (--coffee-dark, --cream-bg, --maroon-accent, --gold-mid).",
+        howUsed: "Powers gold-shine branding, ambient floating Devanagari glyphs, responsive card grids, and @media print rules for certificate and report PDFs."
+      },
+      {
+        id: "tech-js",
+        category: "frontend",
+        name: "JavaScript (ES6+)",
+        badge: "Interactive Client Logic & API Calls",
+        icon: "assets/technologies/js.jpg",
+        shortCode: "JS",
+        meaning: "Client-side scripting engine driving asynchronous API communication, quiz grading, game mechanics, and session state.",
+        whereUsed: "Implemented across all frontend pages to communicate with FastAPI endpoints and manage localStorage user sessions.",
+        howUsed: "Executes async fetch() calls to /ask and /tutor/* endpoints, powers the 4 Sanskrit learning games, and renders dynamic DOM views."
+      },
+      {
+        id: "tech-bootstrap",
+        category: "frontend",
+        name: "Bootstrap 5",
+        badge: "Responsive Grid & UI Components",
+        icon: "assets/technologies/bootstrap.jpg",
+        shortCode: "BS5",
+        meaning: "Responsive front-end framework providing mobile-first layouts, navigation bars, modals, and progress components.",
+        whereUsed: "Loaded across all GranthaSetu web pages alongside Bootstrap Icons.",
+        howUsed: "Delivers responsive desktop-to-mobile layouts for the Lesson & Quiz Studio, Profile & Badges modal, and Certificate viewer."
+      },
+      {
+        id: "tech-git",
+        category: "frontend",
+        name: "Git & GitHub",
+        badge: "Version Control & Repository Tracking",
+        icon: "assets/technologies/git.jpg",
+        shortCode: "GIT",
+        meaning: "Distributed version control system managing incremental code milestones across backend, scripts, and frontend modules.",
+        whereUsed: "Tracks the Sanskrit-RAG-Project workspace across all development phases.",
+        howUsed: "Maintains clean commit history from initial RAG retrieval experiments to full-stack FastAPI + MongoDB Atlas integration while keeping .env secrets private."
+      }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTechCatalog("all");
+      highlightHashTarget();
+    });
+
+    window.addEventListener("hashchange", highlightHashTarget);
+
+    function renderTechCatalog(filterCategory) {
+      const container = document.getElementById("techCatalogContainer");
+      const items = filterCategory === "all"
+        ? TECH_BLUEPRINT
+        : TECH_BLUEPRINT.filter(t => t.category === filterCategory);
+
+      container.innerHTML = items
+        .map(tech => `
+          <article class="tech-detail-card" id="${tech.id}">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="tech-card-icon-wrap">
+                  <img
+                    src="${tech.icon}"
+                    alt="${tech.name}"
+                    onerror="this.replaceWith(createFallbackPill('${tech.shortCode}'))"
+                  />
+                </div>
+                <div>
+                  <span class="badge mb-1" style="background-color: var(--maroon-accent);">${tech.badge}</span>
+                  <h3 class="fw-bold mb-0" style="font-family: 'Cinzel', serif; color: var(--coffee-dark);">${tech.name}</h3>
+                </div>
+              </div>
+              <a href="index.html" class="btn btn-outline-dark btn-sm fw-semibold">
+                <i class="bi bi-arrow-up-left me-1"></i> Dashboard
+              </a>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="detail-subbox">
+                  <div class="detail-subbox-title"><i class="bi bi-info-circle-fill me-1"></i> What It Means</div>
+                  <p class="small mb-0" style="line-height: 1.65;">${tech.meaning}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="detail-subbox">
+                  <div class="detail-subbox-title"><i class="bi bi-folder2-open me-1"></i> Where Used in GranthaSetu</div>
+                  <p class="small mb-0" style="line-height: 1.65;">${tech.whereUsed}</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="detail-subbox">
+                  <div class="detail-subbox-title"><i class="bi bi-gear-wide-connected me-1"></i> How We Used It</div>
+                  <p class="small mb-0" style="line-height: 1.65;">${tech.howUsed}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `)
+        .join("");
+    }
+
+    function filterTechCards(category, btnEl) {
+      document.querySelectorAll(".filter-pill-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderTechCatalog(category);
+    }
+
+    function highlightHashTarget() {
+      const hash = window.location.hash;
+      if (!hash || hash === "#project-report") return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      document.querySelectorAll(".tech-detail-card").forEach(c => c.classList.remove("highlighted-target"));
+      target.classList.add("highlighted-target");
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+    }
+
+    function createFallbackPill(code) {
+      const div = document.createElement("div");
+      div.className = "tech-fallback-pill";
+      div.textContent = code;
+      return div;
+    }
+  </script>
+</body>
+</html>

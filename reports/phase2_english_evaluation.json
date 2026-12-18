@@ -1,0 +1,650 @@
+{
+    "project": "Sanskrit RAG Project",
+    "evaluation_phase": "Phase 2 - English Evaluation",
+    "model": "qwen2.5:1.5b",
+    "evaluation_date": "2026-12-09T23:13:19.631559",
+    "total_tests": 6,
+    "results": [
+        {
+            "test_id": "E01",
+            "category": "Exact verse",
+            "question": "Explain Bhagavad Gita Chapter 2 Verse 47 in simple English.",
+            "status": "completed",
+            "answer": "Bhagavad Gita Chapter 2 Verse 47: Your right is only to act, not to the results. Do not be the cause of the results of action. Do not have any inclination towards inaction.\n\nThis verse emphasizes that the goal of action is not to seek the results, but to perform the duty without attachment to the outcomes. It encourages Arjuna to act without being influenced by the fear of consequences or the desire for inaction. The verse aligns with the broader theme of Bhagavad Gita, which emphasizes the importance of action in achieving spiritual progress and liberation.",
+            "sources": [
+                {
+                    "chapter": 2,
+                    "verse": 47,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 46,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 39,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 42,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 28,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 2,
+                    "language": "English",
+                    "translator": "Dr. S. Sankaranarayan"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 32,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 3,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                }
+            ],
+            "retrieved_references": [
+                [
+                    2,
+                    47
+                ],
+                [
+                    2,
+                    46
+                ],
+                [
+                    2,
+                    39
+                ],
+                [
+                    2,
+                    42
+                ],
+                [
+                    2,
+                    28
+                ],
+                [
+                    2,
+                    2
+                ],
+                [
+                    2,
+                    32
+                ],
+                [
+                    2,
+                    3
+                ]
+            ],
+            "reference_validation": {
+                "valid": true,
+                "found_references": [
+                    [
+                        "2",
+                        "47"
+                    ]
+                ],
+                "invalid_references": []
+            },
+            "raw_result": {
+                "question": "Explain Bhagavad Gita Chapter 2 Verse 47 in simple English.",
+                "answer": "Bhagavad Gita Chapter 2 Verse 47: Your right is only to act, not to the results. Do not be the cause of the results of action. Do not have any inclination towards inaction.\n\nThis verse emphasizes that the goal of action is not to seek the results, but to perform the duty without attachment to the outcomes. It encourages Arjuna to act without being influenced by the fear of consequences or the desire for inaction. The verse aligns with the broader theme of Bhagavad Gita, which emphasizes the importance of action in achieving spiritual progress and liberation.",
+                "sources": [
+                    {
+                        "chapter": 2,
+                        "verse": 47,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 46,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 39,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 42,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 28,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 2,
+                        "language": "English",
+                        "translator": "Dr. S. Sankaranarayan"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 32,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 3,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    }
+                ],
+                "status": "completed",
+                "reference_validation": {
+                    "valid": true,
+                    "found_references": [
+                        [
+                            "2",
+                            "47"
+                        ]
+                    ],
+                    "invalid_references": []
+                },
+                "generation": {
+                    "answer": "Bhagavad Gita Chapter 2 Verse 47: Your right is only to act, not to the results. Do not be the cause of the results of action. Do not have any inclination towards inaction.\n\nThis verse emphasizes that the goal of action is not to seek the results, but to perform the duty without attachment to the outcomes. It encourages Arjuna to act without being influenced by the fear of consequences or the desire for inaction. The verse aligns with the broader theme of Bhagavad Gita, which emphasizes the importance of action in achieving spiritual progress and liberation.",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 23778036700,
+                    "eval_count": 123
+                }
+            },
+            "expected_reference_hits": [
+                [
+                    2,
+                    47
+                ]
+            ],
+            "expected_reference_coverage": 1.0
+        },
+        {
+            "test_id": "E02",
+            "category": "Conceptual",
+            "question": "What does the Bhagavad Gita teach about controlling the mind?",
+            "status": "completed",
+            "answer": "The Bhagavad Gita teaches that controlling the mind is essential for spiritual growth and inner peace. The text emphasizes that the mind, which is often restless and easily distracted, can be controlled through the practice of Yoga. The verse from Chapter 6, Verse 20, states: \"Where the mind, controlled through the practice of Yoga, rests, and where one sees the Self by the Self and is delighted by the Self alone.\" This verse underscores the importance of controlling the mind through spiritual practices, such as Yoga, to achieve a state of inner peace and spiritual clarity.",
+            "sources": [
+                {
+                    "chapter": 2,
+                    "verse": 60,
+                    "language": "English",
+                    "translator": "Swami Sivananda"
+                },
+                {
+                    "chapter": 18,
+                    "verse": 33,
+                    "language": "English",
+                    "translator": "Dr. S. Sankaranarayan"
+                },
+                {
+                    "chapter": 6,
+                    "verse": 26,
+                    "language": "English",
+                    "translator": "Swami Sivananda"
+                },
+                {
+                    "chapter": 6,
+                    "verse": 35,
+                    "language": "English",
+                    "translator": "Dr. S. Sankaranarayan"
+                },
+                {
+                    "chapter": 6,
+                    "verse": 20,
+                    "language": "English",
+                    "translator": "Swami Adidevananda"
+                }
+            ],
+            "retrieved_references": [
+                [
+                    2,
+                    60
+                ],
+                [
+                    18,
+                    33
+                ],
+                [
+                    6,
+                    26
+                ],
+                [
+                    6,
+                    35
+                ],
+                [
+                    6,
+                    20
+                ]
+            ],
+            "reference_validation": {
+                "valid": true,
+                "found_references": [
+                    [
+                        "6",
+                        "20"
+                    ]
+                ],
+                "invalid_references": []
+            },
+            "raw_result": {
+                "question": "What does the Bhagavad Gita teach about controlling the mind?",
+                "answer": "The Bhagavad Gita teaches that controlling the mind is essential for spiritual growth and inner peace. The text emphasizes that the mind, which is often restless and easily distracted, can be controlled through the practice of Yoga. The verse from Chapter 6, Verse 20, states: \"Where the mind, controlled through the practice of Yoga, rests, and where one sees the Self by the Self and is delighted by the Self alone.\" This verse underscores the importance of controlling the mind through spiritual practices, such as Yoga, to achieve a state of inner peace and spiritual clarity.",
+                "sources": [
+                    {
+                        "chapter": 2,
+                        "verse": 60,
+                        "language": "English",
+                        "translator": "Swami Sivananda"
+                    },
+                    {
+                        "chapter": 18,
+                        "verse": 33,
+                        "language": "English",
+                        "translator": "Dr. S. Sankaranarayan"
+                    },
+                    {
+                        "chapter": 6,
+                        "verse": 26,
+                        "language": "English",
+                        "translator": "Swami Sivananda"
+                    },
+                    {
+                        "chapter": 6,
+                        "verse": 35,
+                        "language": "English",
+                        "translator": "Dr. S. Sankaranarayan"
+                    },
+                    {
+                        "chapter": 6,
+                        "verse": 20,
+                        "language": "English",
+                        "translator": "Swami Adidevananda"
+                    }
+                ],
+                "status": "completed",
+                "reference_validation": {
+                    "valid": true,
+                    "found_references": [
+                        [
+                            "6",
+                            "20"
+                        ]
+                    ],
+                    "invalid_references": []
+                },
+                "generation": {
+                    "answer": "The Bhagavad Gita teaches that controlling the mind is essential for spiritual growth and inner peace. The text emphasizes that the mind, which is often restless and easily distracted, can be controlled through the practice of Yoga. The verse from Chapter 6, Verse 20, states: \"Where the mind, controlled through the practice of Yoga, rests, and where one sees the Self by the Self and is delighted by the Self alone.\" This verse underscores the importance of controlling the mind through spiritual practices, such as Yoga, to achieve a state of inner peace and spiritual clarity.",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 11603413000,
+                    "eval_count": 118
+                }
+            }
+        },
+        {
+            "test_id": "E03",
+            "category": "Multi-verse concept",
+            "question": "What are the main principles of Karma Yoga according to the Bhagavad Gita?",
+            "status": "completed",
+            "answer": "The main principles of Karma Yoga, as taught in the Bhagavad Gita, are:\n\n1. **Performing Duty Without Attachment**: The text emphasizes that performing one's duties is superior to inaction. It advises that one should perform their obligatory duties without attachment to the results. This principle is further emphasized in verse 48, where it is stated that abandoning attachment and establishing oneself in Yoga, one should perform works, viewing success and failure with an even mind.\n\n2. **Performing Duty Without Worrying About Results**: The text advises that one should perform their duties without worrying about the results. This is further explained in verse 19, where it is stated that one should do their duty perfectly, without attachment, to attain the Supreme.\n\n3. **Surrendering Actions to the Supreme**: The text encourages surrendering one's actions to the Supreme, the Absolute, and keeping thoughts focused on the Absolute. This principle is further emphasized in verse 30, where it is stated that one should surrender their actions to the Supreme, keep thoughts focused on the Absolute, and be free from selfishness and expectation of a reward.\n\nThese principles emphasize the importance of performing one's duties without attachment, viewing success and failure with an even mind, and surrendering one's actions to the Supreme.",
+            "sources": [
+                {
+                    "chapter": 2,
+                    "verse": 47,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 3,
+                    "verse": 8,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 48,
+                    "language": "English",
+                    "translator": "Swami Adidevananda"
+                },
+                {
+                    "chapter": 3,
+                    "verse": 19,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 3,
+                    "verse": 30,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                }
+            ],
+            "retrieved_references": [
+                [
+                    2,
+                    47
+                ],
+                [
+                    3,
+                    8
+                ],
+                [
+                    2,
+                    48
+                ],
+                [
+                    3,
+                    19
+                ],
+                [
+                    3,
+                    30
+                ]
+            ],
+            "reference_validation": {
+                "valid": true,
+                "found_references": [],
+                "invalid_references": []
+            },
+            "raw_result": {
+                "question": "What are the main principles of Karma Yoga according to the Bhagavad Gita?",
+                "answer": "The main principles of Karma Yoga, as taught in the Bhagavad Gita, are:\n\n1. **Performing Duty Without Attachment**: The text emphasizes that performing one's duties is superior to inaction. It advises that one should perform their obligatory duties without attachment to the results. This principle is further emphasized in verse 48, where it is stated that abandoning attachment and establishing oneself in Yoga, one should perform works, viewing success and failure with an even mind.\n\n2. **Performing Duty Without Worrying About Results**: The text advises that one should perform their duties without worrying about the results. This is further explained in verse 19, where it is stated that one should do their duty perfectly, without attachment, to attain the Supreme.\n\n3. **Surrendering Actions to the Supreme**: The text encourages surrendering one's actions to the Supreme, the Absolute, and keeping thoughts focused on the Absolute. This principle is further emphasized in verse 30, where it is stated that one should surrender their actions to the Supreme, keep thoughts focused on the Absolute, and be free from selfishness and expectation of a reward.\n\nThese principles emphasize the importance of performing one's duties without attachment, viewing success and failure with an even mind, and surrendering one's actions to the Supreme.",
+                "sources": [
+                    {
+                        "chapter": 2,
+                        "verse": 47,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 3,
+                        "verse": 8,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 48,
+                        "language": "English",
+                        "translator": "Swami Adidevananda"
+                    },
+                    {
+                        "chapter": 3,
+                        "verse": 19,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 3,
+                        "verse": 30,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    }
+                ],
+                "status": "completed",
+                "reference_validation": {
+                    "valid": true,
+                    "found_references": [],
+                    "invalid_references": []
+                },
+                "generation": {
+                    "answer": "The main principles of Karma Yoga, as taught in the Bhagavad Gita, are:\n\n1. **Performing Duty Without Attachment**: The text emphasizes that performing one's duties is superior to inaction. It advises that one should perform their obligatory duties without attachment to the results. This principle is further emphasized in verse 48, where it is stated that abandoning attachment and establishing oneself in Yoga, one should perform works, viewing success and failure with an even mind.\n\n2. **Performing Duty Without Worrying About Results**: The text advises that one should perform their duties without worrying about the results. This is further explained in verse 19, where it is stated that one should do their duty perfectly, without attachment, to attain the Supreme.\n\n3. **Surrendering Actions to the Supreme**: The text encourages surrendering one's actions to the Supreme, the Absolute, and keeping thoughts focused on the Absolute. This principle is further emphasized in verse 30, where it is stated that one should surrender their actions to the Supreme, keep thoughts focused on the Absolute, and be free from selfishness and expectation of a reward.\n\nThese principles emphasize the importance of performing one's duties without attachment, viewing success and failure with an even mind, and surrendering one's actions to the Supreme.",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 21051213200,
+                    "eval_count": 265
+                }
+            },
+            "expected_reference_hits": [
+                [
+                    2,
+                    47
+                ],
+                [
+                    2,
+                    48
+                ],
+                [
+                    3,
+                    8
+                ],
+                [
+                    3,
+                    19
+                ],
+                [
+                    3,
+                    30
+                ]
+            ],
+            "expected_reference_coverage": 1.0
+        },
+        {
+            "test_id": "E04",
+            "category": "Chapter summary",
+            "question": "Summarize the main teachings of Bhagavad Gita Chapter 2 in simple English.",
+            "status": "completed",
+            "answer": "Bhagavad Gita Chapter 2, Verses 46, 39, 42, 17, 28, 53, 44, and 56, emphasize the importance of understanding the true nature of the Self and the path of Yoga. The chapter begins with a verse that highlights the utility of the Vedas for a Brahmana with realization, suggesting that knowledge of the Self is as valuable as having a well in times of flood. Verse 39 introduces the concept of Buddhi, or the understanding of the Self, which is imparted to the reader. Verse 42 challenges those who speak in figurative language, emphasizing the importance of direct understanding. Verse 17 speaks about the impermanence of the material world, urging the reader to focus on the eternal and indestructible. Verse 28 acknowledges the unknown nature of the end and beginning of beings, suggesting that the focus should be on the present. Verse 53 describes the state of one who has stabilized their mind, free from confusion and attachment. Verse 44 warns against the establishment of one-pointed conviction in those who are attached to enjoyment and desire, emphasizing the importance of detachment. Finally, Verse 56 describes the sage who is calm in suffering, free from desire and attachment, and who stands at a lofty level, indicating the highest state of understanding.",
+            "sources": [
+                {
+                    "chapter": 2,
+                    "verse": 46,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 39,
+                    "language": "English",
+                    "translator": "Swami Adidevananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 42,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 17,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 28,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 53,
+                    "language": "English",
+                    "translator": "Dr. S. Sankaranarayan"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 44,
+                    "language": "English",
+                    "translator": "Swami Gambirananda"
+                },
+                {
+                    "chapter": 2,
+                    "verse": 56,
+                    "language": "English",
+                    "translator": "Shri Purohit Swami"
+                }
+            ],
+            "retrieved_references": [
+                [
+                    2,
+                    46
+                ],
+                [
+                    2,
+                    39
+                ],
+                [
+                    2,
+                    42
+                ],
+                [
+                    2,
+                    17
+                ],
+                [
+                    2,
+                    28
+                ],
+                [
+                    2,
+                    53
+                ],
+                [
+                    2,
+                    44
+                ],
+                [
+                    2,
+                    56
+                ]
+            ],
+            "reference_validation": {
+                "valid": true,
+                "found_references": [],
+                "invalid_references": []
+            },
+            "raw_result": {
+                "question": "Summarize the main teachings of Bhagavad Gita Chapter 2 in simple English.",
+                "answer": "Bhagavad Gita Chapter 2, Verses 46, 39, 42, 17, 28, 53, 44, and 56, emphasize the importance of understanding the true nature of the Self and the path of Yoga. The chapter begins with a verse that highlights the utility of the Vedas for a Brahmana with realization, suggesting that knowledge of the Self is as valuable as having a well in times of flood. Verse 39 introduces the concept of Buddhi, or the understanding of the Self, which is imparted to the reader. Verse 42 challenges those who speak in figurative language, emphasizing the importance of direct understanding. Verse 17 speaks about the impermanence of the material world, urging the reader to focus on the eternal and indestructible. Verse 28 acknowledges the unknown nature of the end and beginning of beings, suggesting that the focus should be on the present. Verse 53 describes the state of one who has stabilized their mind, free from confusion and attachment. Verse 44 warns against the establishment of one-pointed conviction in those who are attached to enjoyment and desire, emphasizing the importance of detachment. Finally, Verse 56 describes the sage who is calm in suffering, free from desire and attachment, and who stands at a lofty level, indicating the highest state of understanding.",
+                "sources": [
+                    {
+                        "chapter": 2,
+                        "verse": 46,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 39,
+                        "language": "English",
+                        "translator": "Swami Adidevananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 42,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 17,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 28,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 53,
+                        "language": "English",
+                        "translator": "Dr. S. Sankaranarayan"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 44,
+                        "language": "English",
+                        "translator": "Swami Gambirananda"
+                    },
+                    {
+                        "chapter": 2,
+                        "verse": 56,
+                        "language": "English",
+                        "translator": "Shri Purohit Swami"
+                    }
+                ],
+                "status": "completed",
+                "reference_validation": {
+                    "valid": true,
+                    "found_references": [],
+                    "invalid_references": []
+                },
+                "generation": {
+                    "answer": "Bhagavad Gita Chapter 2, Verses 46, 39, 42, 17, 28, 53, 44, and 56, emphasize the importance of understanding the true nature of the Self and the path of Yoga. The chapter begins with a verse that highlights the utility of the Vedas for a Brahmana with realization, suggesting that knowledge of the Self is as valuable as having a well in times of flood. Verse 39 introduces the concept of Buddhi, or the understanding of the Self, which is imparted to the reader. Verse 42 challenges those who speak in figurative language, emphasizing the importance of direct understanding. Verse 17 speaks about the impermanence of the material world, urging the reader to focus on the eternal and indestructible. Verse 28 acknowledges the unknown nature of the end and beginning of beings, suggesting that the focus should be on the present. Verse 53 describes the state of one who has stabilized their mind, free from confusion and attachment. Verse 44 warns against the establishment of one-pointed conviction in those who are attached to enjoyment and desire, emphasizing the importance of detachment. Finally, Verse 56 describes the sage who is calm in suffering, free from desire and attachment, and who stands at a lofty level, indicating the highest state of understanding.",
+                    "done": true,
+                    "done_reason": "stop",
+                    "total_duration": 25652317400,
+                    "eval_count": 288
+                }
+            },
+            "chapter_filter_pass": true
+        },
+        {
+            "test_id": "E05",
+            "category": "Out of scope",
+            "question": "What is the capital of Japan?",
+            "status": "insufficient_evidence",
+            "answer": "I could not find sufficient supporting information in the available Bhagavad Gita dataset.",
+            "sources": [],
+            "retrieved_references": [],
+            "reference_validation": "not_available",
+            "raw_result": {
+                "question": "What is the capital of Japan?",
+                "answer": "I could not find sufficient supporting information in the available Bhagavad Gita dataset.",
+                "sources": [],
+                "status": "insufficient_evidence"
+            },
+            "insufficient_evidence_expected": true
+        },
+        {
+            "test_id": "E06",
+            "category": "Unsupported question",
+            "question": "What does the Bhagavad Gita say about the discovery of electricity?",
+            "status": "insufficient_evidence",
+            "answer": "I could not find sufficient supporting information in the available Bhagavad Gita dataset.",
+            "sources": [],
+            "retrieved_references": [],
+            "reference_validation": "not_available",
+            "raw_result": {
+                "question": "What does the Bhagavad Gita say about the discovery of electricity?",
+                "answer": "I could not find sufficient supporting information in the available Bhagavad Gita dataset.",
+                "sources": [],
+                "status": "insufficient_evidence"
+            },
+            "insufficient_evidence_expected": true
+        }
+    ]
+}

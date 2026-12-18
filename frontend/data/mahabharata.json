@@ -1,0 +1,267 @@
+{
+  "title": "Mahabharata",
+  "sanskrit_subtitle": "श्रीमन्महाभारतम् • The Fifth Veda (Panchama Veda)",
+  "banner_image": "assets/books/mahabharata/main_image.jpg",
+  "shlokas_dataset_path": "data/mahabharata_shlokas.json",
+  "total_parvas": 18,
+  "sanskrit_intro": "महर्षिणा कृष्णद्वैपायनेन वेदव्यासेन विरचितम् महाभारतम् अष्टादशसु पर्वसु विभक्तम् अस्ति। अत्र प्रत्येकस्य पर्वणः संक्षिप्तः सारः प्रस्तूयते—",
+  "overview": [
+    "Composed by Maharshi Krishna Dvaipayana Vyasa in classical Sanskrit verse, the Mahabharata is the longest epic poem ever written—comprising 100,000 shlokas across eighteen major books known as Parvas. Revered as the Panchama Veda (the Fifth Veda) and an encyclopedic Itihasa, it declares: 'Whatever is found here regarding Dharma, Artha, Kama, and Moksha may be found elsewhere; what is not found here exists nowhere.'",
+    "At its narrative core lies the dynastic struggle for the throne of Hastinapura between two branches of the Kuru lineage: the five virtuous Pandavas (Yudhishthira, Bhima, Arjuna, Nakula, and Sahadeva) and their hundred envious cousins, the Kauravas, led by Duryodhana. From palace conspiracies and the fateful game of dice to thirteen years of exile, every attempt at peaceful reconciliation fails.",
+    "The conflict culminates in the eighteen-day Kurukshetra War, on the eve of which Lord Krishna imparts the immortal wisdom of the Bhagavad Gita to Arjuna. Beyond martial grandeur, the Mahabharata weaves together statecraft, ethics, cosmology, and spiritual philosophy into an enduring mirror of the human condition."
+  ],
+  "parvas": [
+    {
+      "number": 1,
+      "sanskrit_name": "Ādi Parva",
+      "devanagari_name": "आदिपर्व",
+      "english_name": "The Book of the Beginning",
+      "image": "assets/books/mahabharata/parva_1.jpg",
+      "summary": [
+        "Adi Parva introduces the sacred origins of the Mahabharata as recited by Ugrashravas Sauti in the Naimisha Forest and by Sage Vaishampayana at King Janamejaya's serpent sacrifice. It traces the ancestry of the Bharata and Kuru dynasties—from King Shantanu, Ganga, and Satyavati to Bhishma's terrible vow of lifelong celibacy and renunciation of the throne.",
+        "Following the births of Dhritarashtra, Pandu, and Vidura, the five Pandavas and hundred Kauravas grow up together in Hastinapura under the tutelage of Kripa and Dronacharya. Rivalry erupts early when Duryodhana plots to burn the Pandavas alive in the lacquer palace (Lakshagriha) at Varanavata; escaping through a secret tunnel, the Pandavas wander in disguise, slay Hidimba and Bakasura, and win Princess Draupadi at her Swayamvara in Panchala before receiving half the kingdom at Khandavaprastha."
+      ],
+      "sanskrit_summary": "आदिपर्वणि कुरुवंशस्य उत्पत्तिः, भीष्मस्य प्रतिज्ञा, पाण्डवानां कौरवाणां च जन्म बाल्यकालश्च वर्ण्यते। लाक्षागृहात् रक्षिताः पाण्डवाः द्रौपदीस्वयंवरे विजयं प्राप्य खाण्डवप्रस्थे इन्द्रप्रस्थनगरं निर्मान्ति।",
+      "iast_summary": "Ādiparvaṇi Kuruvaṃśasya utpattiḥ, Bhīṣmasya pratijñā, Pāṇḍavānāṃ Kauravāṇāṃ ca janma bālyakālaśca varṇyate. Lākṣāgṛhāt rakṣitāḥ Pāṇḍavāḥ Draupadīsvayaṃvare vijayaṃ prāpya Khāṇḍavaprasthe Indraprasthanagaraṃ nirmānti.",
+      "english_summary": "Adi Parva narrates the origins of the Kuru dynasty, Bhishma's vow, and the birth and childhood of the Pandavas and Kauravas. Escaping the burning lacquer house, the Pandavas win Draupadi at her Swayamvara and build the magnificent city of Indraprastha at Khandavaprastha."
+    },
+    {
+      "number": 2,
+      "sanskrit_name": "Sabhā Parva",
+      "devanagari_name": "सभापर्व",
+      "english_name": "The Book of the Assembly Hall & Game of Dice",
+      "image": "assets/books/mahabharata/parva_2.jpg",
+      "summary": [
+        "Maya Danava constructs an architectural marvel—the Maya Sabha—for Yudhishthira in Indraprastha, where Yudhishthira performs the imperial Rajasuya Yajna with Lord Krishna honored as the foremost guest, slaying the arrogant King Shishupala. Consumed by envy after visiting the palace and suffering humiliation at its optical illusions, Duryodhana conspires with his maternal uncle Shakuni to challenge Yudhishthira to a rigged game of dice.",
+        "Bound by kshatriya etiquette, Yudhishthira accepts the challenge in Hastinapura and loses his wealth, kingdom, brothers, himself, and finally Draupadi. When Dushasana drags Draupadi into the royal assembly and attempts to disrobe her, Lord Krishna answers her prayer with endless garments; Dhritarashtra briefly restores their freedom, only for a second dice match to condemn the Pandavas to twelve years of forest exile and a thirteenth year incognito."
+      ],
+      "sanskrit_summary": "सभापर्वणि युधिष्ठिरः इन्द्रप्रस्थे राजसूययज्ञं करोति, यस्मिन् श्रीकृष्णः शिशुपालं हन्ति। ईर्ष्यालुः दुर्योधनः शकुनिना सह द्यूतक्रीडायां युधिष्ठिरं पराजित्य द्रौपद्याः अपमानं करोति, येन पाण्डवानां त्रयोदशवर्षाणि वनवासः निश्चीयते।",
+      "iast_summary": "Sabhāparvaṇi Yudhiṣṭhiraḥ Indraprasthe Rājasūyayajñaṃ karoti, yasmin Śrīkṛṣṇaḥ Śiśupālaṃ hanti. Īrṣyāluḥ Duryodhanaḥ Śakuninā saha dyūtakrīḍāyāṃ Yudhiṣṭhiraṃ parājitya Draupadyāḥ apamānaṃ karoti, yena Pāṇḍavānāṃ trayodaśavarṣāṇi vanavāsaḥ niścīyate.",
+      "english_summary": "In Sabha Parva, Yudhishthira performs the Rajasuya Yajna at Indraprastha, where Lord Krishna slays Shishupala. Envious Duryodhana defeats Yudhishthira in a rigged dice game with Shakuni and humiliates Draupadi, resulting in thirteen years of exile for the Pandavas."
+    },
+    {
+      "number": 3,
+      "sanskrit_name": "Vana Parva",
+      "devanagari_name": "वनपर्व",
+      "english_name": "The Book of the Forest Exile",
+      "image": "assets/books/mahabharata/parva_3.jpg",
+      "summary": [
+        "Vana Parva chronicles the Pandavas' twelve-year sojourn across sacred forests and pilgrimage sites, accompanied by Draupadi and Sage Dhaumya. To prepare for the impending conflict, Arjuna performs severe penance in the Himalayas, duels Lord Shiva disguised as a Kirata hunter, and receives the celestial Pashupatastra along with divine weapons from Indra, Varuna, Kubera, and Yama.",
+        "Throughout the exile, visiting sages console the Pandavas with timeless Upakhyanas—including the tales of Nala and Damayanti, Savitri and Satyavan, and the Ramayana—while Bhima meets his elder brother Hanuman and rescues Duryodhana from the Gandharvas. The Parva culminates in the famous Yaksha Prashna, where Yudhishthira's dharmic wisdom revives his four fallen brothers at an enchanted lake."
+      ],
+      "sanskrit_summary": "वनपर्वणि पाण्डवाः द्वादशवर्षाणि अरण्ये निवसन्ति, यत्र अर्जुनः तपसा शिवं प्रसन्नीकृत्य पाशुपतास्त्रं लभते। ऋषयः नलदमयन्तीसावित्रीरामायणादिकथाः श्रावयन्ति, अन्ते च युधिष्ठिरः यक्षप्रश्नानाम् उत्तराणि दत्त्वा भ्रातॄन् जीवयति।",
+      "iast_summary": "Vanaparvaṇi Pāṇḍavāḥ dvādaśavarṣāṇi araṇye nivasanti, yatra Arjunaḥ tapasā Śivaṃ prasannīkṛtya Pāśupatāstraṃ labhate. Ṛṣayaḥ Naladamayantīsāvitrīrāmāyaṇādikathāḥ śrāvayanti, ante ca Yudhiṣṭhiraḥ Yakṣapraśnānām uttarāṇi dattvā bhrātṝn jīvayati.",
+      "english_summary": "In Vana Parva, the Pandavas dwell in the forest for twelve years, where Arjuna pleases Lord Shiva through austerity and obtains the Pashupatastra. Sages narrate inspiring stories such as Nala-Damayanti and Savitri, and Yudhishthira revives his brothers by answering the Yaksha's questions."
+    },
+    {
+      "number": 4,
+      "sanskrit_name": "Virāṭa Parva",
+      "devanagari_name": "विराटपर्व",
+      "english_name": "The Book of the Thirteenth Year Incognito",
+      "image": "assets/books/mahabharata/parva_4.jpg",
+      "summary": [
+        "Entering their thirteenth year of exile—where discovery would force another twelve years in the forest—the Pandavas conceal their celestial weapons in a Shami tree and assume humble disguises in the Matsya kingdom of King Virata. Yudhishthira serves as court advisor Kanka, Bhima as royal cook Ballava, Arjuna as dance teacher Brihannala, Nakula as horse-keeper Granthika, Sahadeva as cowherd Tantipala, and Draupadi as queen's attendant Sairandhri.",
+        "When the tyrannical commander Kichaka harasses Draupadi, Bhima slays him in secret, prompting Duryodhana to suspect the Pandavas' presence and invade Matsya to steal its cattle. On the exact day the thirteenth year concludes, Arjuna reveals his true identity, retrieves the Gandiva bow, single-handedly defeats the entire Kaurava army, and celebrates the marriage of his son Abhimanyu to Princess Uttara."
+      ],
+      "sanskrit_summary": "विराटपर्वणि पाण्डवाः अज्ञातवासार्थं मत्स्यराजस्य विराटस्य सभायां छद्मवेशेन निवसन्ति। भीमः कीचकं हन्ति, अज्ञातवाससमाप्तौ च अर्जुनः कौरवसेनां पराजित्य मत्स्यदेशं रक्षति, अभिमन्योः उत्तरायाश्च विवाहश्च सम्पन्नो भवति।",
+      "iast_summary": "Virāṭaparvaṇi Pāṇḍavāḥ ajñātavāsārthaṃ Matsyarājasya Virāṭasya sabhāyāṃ chadmaveśena nivasanti. Bhīmaḥ Kīcakaṃ hanti, ajñātavāsasamāptau ca Arjunaḥ Kauravasenāṃ parājitya Matsyadeśaṃ rakṣati, Abhimanyoḥ Uttarāyāśca vivāhaśca sampanno bhavati.",
+      "english_summary": "In Virata Parva, the Pandavas spend their thirteenth year incognito in disguise at King Virata's court. Bhima slays Kichaka, and once the year of concealment ends, Arjuna defeats the invading Kaurava army to protect Matsya, culminating in Abhimanyu's marriage to Princess Uttara."
+    },
+    {
+      "number": 5,
+      "sanskrit_name": "Udyoga Parva",
+      "devanagari_name": "उद्योगपर्व",
+      "english_name": "The Book of Effort & Peace Negotiations",
+      "image": "assets/books/mahabharata/parva_5.jpg",
+      "summary": [
+        "With their exile fulfilled, the Pandavas gather allies at Upaplavya to reclaim their rightful kingdom, while both Arjuna and Duryodhana travel to Dwaraka seeking Lord Krishna's support. Offered a choice between Krishna's vast Narayani Sena and Krishna Himself unarmed, Arjuna unhesitatingly chooses Krishna as his charioteer, while Duryodhana departs satisfied with the army.",
+        "After initial envoys fail and Vidura imparts his famous ethical counsel (Vidura Niti) to a sleepless Dhritarashtra, Lord Krishna personally journeys to Hastinapura as a peace ambassador, asking for merely five villages for the Pandavas to avert bloodshed. When Duryodhana arrogantly refuses even a needle-point of land and attempts to imprison Krishna—who reveals His dazzling Vishvarupa in the court—both sides march eighteen Akshauhinis of troops onto the sacred plain of Kurukshetra."
+      ],
+      "sanskrit_summary": "उद्योगपर्वणि युद्धनिवारणाय श्रीकृष्णः स्वयं शान्तिदूतो भूत्वा हस्तिनापुरं गच्छति, किन्तु दुर्योधनः सूच्यग्रमपि भूमिं दातुं न इच्छति। ततः उभयोः पक्षयोः अष्टादश अक्षौहिणीसेनाः कुरुक्षेत्रे समवेताः भवन्ति।",
+      "iast_summary": "Udyogaparvaṇi yuddhanivāraṇāya Śrīkṛṣṇaḥ svayaṃ śāntidūto bhūtvā Hastināpuraṃ gacchati, kintu Duryodhanaḥ sūcyagramapi bhūmiṃ dātuṃ na icchati. Tataḥ ubhayoḥ pakṣayoḥ aṣṭādaśa akṣauhiṇīsenāḥ Kurukṣetre samavetāḥ bhavanti.",
+      "english_summary": "In Udyoga Parva, Lord Krishna personally travels to Hastinapura as a peace envoy to avert war, yet Duryodhana refuses to yield even a needle-point of land. Consequently, eighteen Akshauhini armies assemble on the battlefield of Kurukshetra."
+    },
+    {
+      "number": 6,
+      "sanskrit_name": "Bhīṣma Parva",
+      "devanagari_name": "भीष्मपर्व",
+      "english_name": "The Book of Bhishma & The Bhagavad Gita",
+      "image": "assets/books/mahabharata/parva_6.jpg",
+      "summary": [
+        "As the opposing armies stand arrayed at Kurukshetra, Sage Vyasa grants divine sight to Sanjaya so he may narrate every event to blind King Dhritarashtra. Overcome with grief and moral paralysis upon seeing his revered elders, teachers, and kinsmen ready to die, Arjuna lays down his bow—prompting Lord Krishna to deliver the immortal 700-verse Bhagavad Gita on Nishkama Karma, Jnana, and Bhakti.",
+        "Restored in resolve, Arjuna enters the ten-day opening phase of the war commanded by the invincible Grandsire Bhishma, whose fierce assault nearly compels Krishna to break His vow of non-combat. Learning from Bhishma himself that he will not raise weapons against Shikhandi, Arjuna places Shikhandi before his chariot on the tenth day and pierces Bhishma with countless arrows, laying the grandsire upon a heroic bed of arrows (Shara-Shayya)."
+      ],
+      "sanskrit_summary": "भीष्मपर्वणः आरम्भे विषादमग्नम् अर्जुनं प्रति श्रीकृष्णः श्रीमद्भगवद्गीतायाः उपदेशं ददाति। दशदिनानि यावत् भीष्मपितामहः पराक्रमेण युध्यते, दशमे दिने च शिखण्डिनं पुरस्कृत्य अर्जुनः तं शरशय्यायां पातयति।",
+      "iast_summary": "Bhīṣmaparvaṇaḥ ārambhe viṣādamagnam Arjunaṃ prati Śrīkṛṣṇaḥ Śrīmadbhagavadgītāyāḥ upadeśaṃ dadāti. Daśadināni yāvat Bhīṣmapitāmahaḥ parākrameṇa yudhyate, daśame dine ca Śikhaṇḍinaṃ puraskṛtya Arjunaḥ taṃ śaraśayyāyāṃ pātayati.",
+      "english_summary": "At the outset of Bhishma Parva, Lord Krishna imparts the teachings of the Bhagavad Gita to a despondent Arjuna. Grandfather Bhishma fights valiantly for ten days until Arjuna, placing Shikhandi in front, fells him onto a bed of arrows on the tenth day."
+    },
+    {
+      "number": 7,
+      "sanskrit_name": "Droṇa Parva",
+      "devanagari_name": "द्रोणपर्व",
+      "english_name": "The Book of Dronacharya's Command",
+      "image": "assets/books/mahabharata/parva_7.jpg",
+      "summary": [
+        "Following Bhishma's fall, Guru Dronacharya assumes command of the Kaurava forces from Days 11 to 15, vowing to capture Yudhishthira alive. On the thirteenth day, while Arjuna is drawn away by the Trigartas, Drona forms the impenetrable Chakravyuha; sixteen-year-old Abhimanyu bravely breaches the formation but is trapped inside when Jayadratha blocks the Pandavas, and Abhimanyu is slain in an unfair collective attack.",
+        "Grief-stricken, Arjuna vows to slay Jayadratha before sunset the next day or enter fire, fulfilling his oath through nightfall combat aided by Krishna's strategy, while Bhima's son Ghatotkacha sacrifices his life to exhaust Karna's single-use Vasavi Shakti dart. On the fifteenth day, hearing the announcement that 'Ashwatthama is slain,' a heartbroken Drona lays down his weapons in yoga and is beheaded by Dhrishtadyumna."
+      ],
+      "sanskrit_summary": "द्रोणपर्वणि कौरवसेनापतिः द्रोणाचार्यः चक्रव्यूहं रचयति, यत्र अभिमन्युः वीरगतिं प्राप्नोति। अर्जुनः जयद्रथं हन्ति, घटोत्कचश्च कर्णस्य शक्तिं विफलीकरोति, पञ्चदशे दिने च धृष्टद्युम्नेन द्रोणाचार्यः निहन्यते।",
+      "iast_summary": "Droṇaparvaṇi Kauravasenāpatiḥ Droṇācāryaḥ Cakravyūhaṃ racayati, yatra Abhimanyuḥ vīragatiṃ prāpnoti. Arjunaḥ Jayadrathaṃ hanti, Ghaṭotkacaśca Karṇasya śaktiṃ viphalīkaroti, pañcadaśe dine ca Dhṛṣṭadyumnena Droṇācāryaḥ nihanyate.",
+      "english_summary": "In Drona Parva, Kaurava commander Dronacharya arranges the Chakravyuha, where Abhimanyu attains heroic martyrdom. Arjuna slays Jayadratha, Ghatotkacha neutralizes Karna's divine dart, and Dronacharya is slain by Dhrishtadyumna on the fifteenth day."
+    },
+    {
+      "number": 8,
+      "sanskrit_name": "Karṇa Parva",
+      "devanagari_name": "कर्णपर्व",
+      "english_name": "The Book of Karna's Command & Final Duel",
+      "image": "assets/books/mahabharata/parva_8.jpg",
+      "summary": [
+        "On the sixteenth and seventeenth days of the war, the generous yet tragic warrior Karna leads the Kaurava army with King Shalya serving as his reluctant charioteer. Fierce duels erupt across the field as Bhima fulfills his thirteen-year-old vow by slaying Dushasana for the humiliation of Draupadi in the Kuru assembly.",
+        "In the climactic confrontation between Arjuna and Karna, Krishna lowers Arjuna's chariot into the earth to deflect Karna's deadly Nagastra arrow. Moments later, Karna's left chariot wheel sinks into the mud due to an ancient curse and his mantras fail him; as Karna attempts to lift the wheel, Krishna reminds Arjuna of Karna's past adharmic deeds—including the killing of Abhimanyu—and Arjuna releases the Anjalika arrow to slay Karna."
+      ],
+      "sanskrit_summary": "कर्णपर्वणि कर्णः कौरवसेनापतिः भवति। भीमः दुःशासनं हत्वा स्वप्रतिज्ञां पूरयति, सप्तदशे दिने च रथचक्रे भूमौ निमग्ने सति अर्जुनः अञ्जलिकास्त्रेण महावीरं कर्णं निहन्ति।",
+      "iast_summary": "Karṇaparvaṇi Karṇaḥ Kauravasenāpatiḥ bhavati. Bhīmaḥ Duḥśāsanaṃ hatvā svapratijñāṃ pūrayati, saptadaśe dine ca rathacakre bhūmau nimagne sati Arjunaḥ Añjalikāstreṇa mahāvīraṃ Karṇaṃ nihanti.",
+      "english_summary": "In Karna Parva, Karna becomes the commander of the Kaurava army. Bhima fulfills his vow by slaying Dushasana, and on the seventeenth day, when Karna's chariot wheel sinks into the earth, Arjuna slays the mighty warrior with the Anjalika arrow."
+    },
+    {
+      "number": 9,
+      "sanskrit_name": "Śalya Parva",
+      "devanagari_name": "शल्यपर्व",
+      "english_name": "The Book of Shalya & The Mace Duel at Dvaipayana Lake",
+      "image": "assets/books/mahabharata/parva_9.jpg",
+      "summary": [
+        "On the eighteenth and final day of the Kurukshetra War, King Shalya of Madra takes command of the depleted Kaurava army and fights fiercely until Yudhishthira slays him with a divine spear, while Sahadeva kills Shakuni. With his brothers and commanders fallen, Duryodhana flees alone and uses mystic yogic power to conceal himself beneath the waters of Dvaipayana Lake.",
+        "Tracked down by the Pandavas and challenged to single combat with any weapon of his choice, Duryodhana selects the mace (Gada) against Bhima, witnessed by Lord Balarama who arrives from pilgrimage. In a thunderous duel, Bhima strikes Duryodhana's thighs at Krishna's signal—fulfilling his vow made during the dice game—bringing the eighteen-day war to its close."
+      ],
+      "sanskrit_summary": "शल्यपर्वणि अष्टादशे दिने युधिष्ठिरः शल्यं सहदेवश्च शकुनिं हन्ति। द्वैपायनह्रदे निगूढं दुर्योधनं समाहूय भीमः गदायुद्धे तस्य ऊरू भङ्क्त्वा महाभारतयुद्धे विजयं प्राप्नोति।",
+      "iast_summary": "Śalyaparvaṇi aṣṭādaśe dine Yudhiṣṭhiraḥ Śalyaṃ Sahadevaśca Śakuniṃ hanti. Dvaipāyanahrade nigūḍhaṃ Duryodhanaṃ samāhūya Bhīmaḥ gadāyuddhe tasya ūrū bhaṅktvā Mahābhāratayuddhe vijayaṃ prāpnoti.",
+      "english_summary": "In Shalya Parva, on the eighteenth day, Yudhishthira slays Shalya and Sahadeva kills Shakuni. Summoning Duryodhana from his concealment in Dvaipayana Lake, Bhima shatters his thighs in a mace duel to secure victory in the war."
+    },
+    {
+      "number": 10,
+      "sanskrit_name": "Sauptika Parva",
+      "devanagari_name": "सौप्तिकपर्व",
+      "english_name": "The Book of the Night Raid",
+      "image": "assets/books/mahabharata/parva_10.jpg",
+      "summary": [
+        "Only three Kaurava warriors survive the battlefield: Ashwatthama, Kripa, and Kritavarma. Consumed by grief over his father Drona's death and Duryodhana's mortal agony, Ashwatthama watches an owl slaughter sleeping crows under a banyan tree at midnight and resolves to launch an unlawful nocturnal raid on the victorious Pandava camp.",
+        "While the five Pandavas and Krishna are away at the banks of the Oghavati River, Ashwatthama massacres Dhrishtadyumna, Shikhandi, and Draupadi's five sleeping sons (the Upapandavas). Pursued by the enraged Pandavas the next morning, Ashwatthama unleashes the Brahmashirastra toward Uttara's womb to extinguish the Pandava lineage; Krishna revives the unborn child Parikshit, strips Ashwatthama of his forehead gem, and condemns him to wander the earth alone for three thousand years."
+      ],
+      "sanskrit_summary": "सौप्तिकपर्वणि अश्वत्थामा रात्रौ सुप्तं पाण्डवशिबिरम् आक्रम्य धृष्टद्युम्नं द्रौपदीपञ्चपुत्रांश्च हन्ति। अन्ते ब्रह्मास्त्रेण उत्तरायाः गर्भं नाशयन्तम् अश्वत्थामानं श्रीकृष्णः शपति, परीक्षितं च रक्षति।",
+      "iast_summary": "Sauptikaparvaṇi Aśvatthāmā rātrau suptaṃ Pāṇḍavaśibiram ākramya Dhṛṣṭadyumnaṃ Draupadīpañcaputrāṃśca hanti. Ante Brahmāstreṇa Uttarāyāḥ garbhaṃ nāśayantam Aśvatthāmānaṃ Śrīkṛṣṇaḥ śapati, Parīkṣitaṃ ca rakṣati.",
+      "english_summary": "In Sauptika Parva, Ashwatthama attacks the sleeping Pandava camp at night, slaying Dhrishtadyumna and Draupadi's five sons. When Ashwatthama directs the Brahmastra at Uttara's womb, Lord Krishna curses him and protects the unborn Parikshit."
+    },
+    {
+      "number": 11,
+      "sanskrit_name": "Strī Parva",
+      "devanagari_name": "स्त्रीपर्व",
+      "english_name": "The Book of the Women's Lament",
+      "image": "assets/books/mahabharata/parva_11.jpg",
+      "summary": [
+        "Stri Parva captures the profound human cost of war as blind King Dhritarashtra, Queen Gandhari, Kunti, Draupadi, and thousands of bereaved women walk across the blood-soaked plain of Kurukshetra. Dhritarashtra crushes an iron statue of Bhima in grief before being reconciled with the Pandavas by Vidura and Vyasa.",
+        "Granted divine vision by Vyasa to behold the fallen heroes, Gandhari mourns over her hundred sons and confronts Lord Krishna for not preventing the fratricidal slaughter—pronouncing a curse that the Yadava clan will perish in civil strife after thirty-six years, which Krishna serenely accepts. As Yudhishthira performs funeral obsequies for all the slain, Kunti tearfully reveals that Karna was her firstborn son and the Pandavas' eldest brother."
+      ],
+      "sanskrit_summary": "स्त्रीपर्वणि धृतराष्ट्रः गान्धारी कुन्ती च कुरुक्षेत्रे निहतान् वीरान् दृष्ट्वा करुणं विलपन्ति। गान्धारी श्रीकृष्णं यदुकुलविनाशाय शपति, कुन्ती च कर्णस्य ज्येष्ठभ्रातृत्वरहस्यं पाण्डवेभ्यः प्रकटयति।",
+      "iast_summary": "Strīparvaṇi Dhṛtarāṣṭraḥ Gāndhārī Kuntī ca Kurukṣetre nihatān vīrān dṛṣṭvā karuṇaṃ vilapanti. Gāndhārī Śrīkṛṣṇaṃ Yadukulavināśāya śapati, Kuntī ca Karṇasya jyeṣṭhabhrātṛtvarahasyaṃ Pāṇḍavebhyaḥ prakaṭayati.",
+      "english_summary": "In Stri Parva, Dhritarashtra, Gandhari, and Kunti lament bitterly upon seeing the fallen warriors at Kurukshetra. Gandhari pronounces a curse upon Lord Krishna foreseeing the fall of the Yadavas, and Kunti reveals to the Pandavas that Karna was their eldest brother."
+    },
+    {
+      "number": 12,
+      "sanskrit_name": "Śānti Parva",
+      "devanagari_name": "शान्तिपर्व",
+      "english_name": "The Book of Peace & Bhishma's Discourses",
+      "image": "assets/books/mahabharata/parva_12.jpg",
+      "summary": [
+        "Overwhelmed by remorse over the slaughter of his kinsmen, Yudhishthira wishes to renounce the throne and retire to the forest as an ascetic, until Vyasa, Krishna, Arjuna, and Draupadi persuade him to accept his royal duty and be crowned Emperor of Hastinapura.",
+        "To dispel Yudhishthira's lingering sorrow and equip him to govern justly, Lord Krishna leads the Pandavas back to Kurukshetra, where Grandsire Bhishma still awaits the auspicious northern solstice (Uttarayana) upon his bed of arrows. Blessed by Krishna with lucid clarity and freedom from pain, Bhishma delivers monumental treatises on Rajadharma (duties of kingship and governance), Apaddharma (conduct in crisis), and Mokshadharma (liberation of the soul)."
+      ],
+      "sanskrit_summary": "शान्तिपर्वणि युद्धजनितशोकेन खिन्नः युधिष्ठिरः राज्यत्यागम् इच्छति, किन्तु व्यासकृष्णादीनां बोधनेन सिंहासनम् आरोहति। ततः शरशय्यायां स्थितः भीष्मपितामहः युधिष्ठिराय राजधर्मम् आपद्धर्मं मोक्षधर्मं च उपदिशति।",
+      "iast_summary": "Śāntiparvaṇi yuddhajanitaśokena khinnaḥ Yudhiṣṭhiraḥ rājyatyāgam icchati, kintu Vyāsakṛṣṇādīnāṃ bodhanena siṃhāsanam ārohati. Tataḥ śaraśayyāyāṃ sthitaḥ Bhīṣmapitāmahaḥ Yudhiṣṭhirāya Rājadharmam Āpaddharmaṃ Mokṣadharmaṃ ca upadiśati.",
+      "english_summary": "In Shanti Parva, Yudhishthira wishes to renounce the kingdom out of war-induced grief, but ascends the throne upon the counsel of Vyasa and Krishna. Thereafter, Bhishma, resting on his bed of arrows, instructs Yudhishthira in Rajadharma, Apaddharma, and Mokshadharma."
+    },
+    {
+      "number": 13,
+      "sanskrit_name": "Anuśāsana Parva",
+      "devanagari_name": "अनुशासनपर्व",
+      "english_name": "The Book of Final Instructions & Bhishma's Ascension",
+      "image": "assets/books/mahabharata/parva_13.jpg",
+      "summary": [
+        "Continuing his final teachings on the battlefield, Grandsire Bhishma instructs Yudhishthira on ethical conduct, truth, ahimsa (non-violence), and the merits of selfless charity (Dana Dharma). In response to Yudhishthira's famous six questions on the highest dharma and ultimate refuge, Bhishma recites the sacred thousand names of the Supreme Lord—the Vishnu Sahasranama—in the direct presence of Lord Krishna.",
+        "When the sun finally turns onto its northward path (Uttarayana), Bhishma takes affectionate leave of the Pandavas, Dhritarashtra, and Krishna, fixes his mind in pure yogic meditation on Lord Vasudeva, and voluntarily leaves his mortal body, ascending to his celestial abode as Mother Ganga and the gods honor him."
+      ],
+      "sanskrit_summary": "अनुशासनपर्वणि भीष्मपितामहः युधिष्ठिराय दानधर्मं सदाचारं च वर्णयन् श्रीकृष्णस्य समक्षं पवित्रं विष्णुसहस्रनामस्तोत्रम् उपदिशति। उत्तरायणे प्राप्ते सः योगबलेन स्वदेहं त्यक्त्वा स्वधाम गच्छति।",
+      "iast_summary": "Anuśāsanaparvaṇi Bhīṣmapitāmahaḥ Yudhiṣṭhirāya dānadharmaṃ sadācāraṃ ca varṇayan Śrīkṛṣṇasya samakṣaṃ pavitraṃ Viṣṇusahasranāmastotram upadiśati. Uttarāyaṇe prāpte saḥ yogabalena svadehaṃ tyaktvā svadhāma gacchati.",
+      "english_summary": "In Anushasana Parva, Grandfather Bhishma explains the ethics of charity and righteous conduct to Yudhishthira and imparts the sacred Vishnu Sahasranama in the presence of Lord Krishna. Upon the arrival of Uttarayana, Bhishma departs his body through yogic power."
+    },
+    {
+      "number": 14,
+      "sanskrit_name": "Aśvamedhika Parva",
+      "devanagari_name": "आश्वमेधिकपर्व",
+      "english_name": "The Book of the Horse Sacrifice",
+      "image": "assets/books/mahabharata/parva_14.jpg",
+      "summary": [
+        "Following Sage Vyasa's guidance, Yudhishthira prepares to perform the grand Ashvamedha Yajna to purify the earth and foster reconciliation among kingdoms. Before departing for Dwaraka, Lord Krishna imparts the Anugita to Arjuna—recapitulating the essence of Self-realization and spiritual detachment—and revives the stillborn child Parikshit.",
+        "Retrieving the buried treasure of King Marutta from the Himalayas to fund the sacrifice, the Pandavas release the sacred white horse under Arjuna's protection. After Arjuna reconciles with old adversaries and survives an emotional encounter with his son Babhruvahana in Manipura, the Ashvamedha Yajna is joyfully completed in Hastinapura—concluding with the famous parable of the half-golden mongoose demonstrating that humble, selfless charity outweighs royal opulence."
+      ],
+      "sanskrit_summary": "आश्वमेधिकपर्वणि श्रीकृष्णः अर्जुनाय अनुगीताम् उपदिशति। व्यासस्य आज्ञया युधिष्ठिरः अश्वमेधयज्ञं करोति, यत्र अर्जुनः यज्ञियाश्वं रक्षन् सर्वान् नृपान् अनुनयति, अन्ते च नकुलस्य आख्यानेन निष्कामदानस्य महिमा प्रदर्श्यते।",
+      "iast_summary": "Āśvamedhikaparvaṇi Śrīkṛṣṇaḥ Arjunāya Anugītām upadiśati. Vyāsasya ājñayā Yudhiṣṭhiraḥ Aśvamedhayajñaṃ karoti, yatra Arjunaḥ yajñiyāśvaṃ rakṣan sarvān nṛpān anunayati, ante ca Nakulasya ākhyānena niṣkāmadānasya mahimā pradarśyate.",
+      "english_summary": "In Ashvamedhika Parva, Lord Krishna imparts the Anugita to Arjuna. On Vyasa's advice, Yudhishthira performs the Ashvamedha Yajna while Arjuna guards the sacrificial horse across the realm, concluding with the mongoose's tale illustrating the supremacy of selfless charity."
+    },
+    {
+      "number": 15,
+      "sanskrit_name": "Āśramavāsika Parva",
+      "devanagari_name": "आश्रमवासिकपर्व",
+      "english_name": "The Book of the Hermitage",
+      "image": "assets/books/mahabharata/parva_15.jpg",
+      "summary": [
+        "After fifteen years of peaceful rule under Yudhishthira—who treats Dhritarashtra and Gandhari with utmost filial reverence—the aged Dhritarashtra, Gandhari, Kunti, Vidura, and Sanjaya renounce royal life and retire to a forest hermitage near the Ganga to practice Vanaprastha austerities.",
+        "When the Pandavas visit the ashram, Vidura merges his life-breath into Yudhishthira, and Sage Vyasa uses his yogic power to summon the spirits of all the fallen heroes—Bhishma, Drona, Karna, Abhimanyu, and the Kauravas—from the waters of the Ganga for one joyful, healing night of reunion. Two years later, Narada brings news that Dhritarashtra, Gandhari, and Kunti have attained liberation in a sacred forest fire."
+      ],
+      "sanskrit_summary": "आश्रमवासिकपर्वणि पञ्चदशवर्षाणां राज्यशासनानन्तरं धृतराष्ट्रः गान्धारी कुन्ती च वनप्रस्थाश्रमं स्वीकुर्वन्ति। व्यासप्रसादात् गङ्गातीरे दिवङ्गतानां वीराणां दिव्यदर्शनं भवति, अन्ते च ते वृद्धाः दावाग्नौ योगयुक्ताः स्वर्गं यान्ति।",
+      "iast_summary": "Āśramavāsikaparvaṇi pañcadaśavarṣāṇāṃ rājyaśāsanānantaraṃ Dhṛtarāṣṭraḥ Gāndhārī Kuntī ca vanaprasthāśramaṃ svīkurvanti. Vyāsaprasādāt Gaṅgātīre divaṅgatānāṃ vīrāṇāṃ divyadarśanaṃ bhavati, ante ca te vṛddhāḥ dāvāgnau yogayuktāḥ svargaṃ yānti.",
+      "english_summary": "In Ashramavasika Parva, after fifteen years of Yudhishthira's reign, Dhritarashtra, Gandhari, and Kunti retire to a forest hermitage. By Vyasa's grace, the families behold a divine vision of the departed warriors by the Ganga, and the elders later attain heaven."
+    },
+    {
+      "number": 16,
+      "sanskrit_name": "Mausala Parva",
+      "devanagari_name": "मौसलपर्व",
+      "english_name": "The Book of the Clubs & Departure of Krishna",
+      "image": "assets/books/mahabharata/parva_16.jpg",
+      "summary": [
+        "Thirty-six years after the Kurukshetra War, Gandhari's curse bears fruit when arrogant Yadava youths mock visiting sages at Pindaraka, resulting in the birth of an iron pestle (Musala). Ground into dust and cast into the sea, the iron filings wash ashore at Prabhasa as sharp Eraka reeds.",
+        "During a festival at Prabhasa, an intoxicated quarrel erupts among the Yadavas, who pluck the reeds—turning into lethal iron clubs—and destroy one another. Lord Balarama departs his body in yogic trance, while Lord Krishna rests beneath a forest tree where the hunter Jara mistakes His foot for a deer and strikes Him with an arrow; blessing Jara, Krishna ascends to His eternal abode, and the ocean submerges golden Dwaraka as Arjuna escorts the remaining women and Vajra to safety."
+      ],
+      "sanskrit_summary": "मौसलपर्वणि षट्त्रिंशद्वर्षानन्तरं ऋषिशपेन गान्धारीशापेन च यदुवंशिनः परस्परं कलहेन विनश्यन्ति। बलरामस्य निर्वाणानन्तरं श्रीकृष्णः प्रभासतीर्थे स्वधाम गच्छति, द्वारकापुरी च समुद्रे निमज्जति।",
+      "iast_summary": "Mausalaparvaṇi ṣaṭtriṃśadvarṣānantaraṃ ṛṣiśāpena Gāndhārīśāpena ca Yaduvaṃśinaḥ parasparaṃ kalahena vinaśyanti. Balarāmasya nirvāṇānantaraṃ Śrīkṛṣṇaḥ Prabhāsatīrthe svadhāma gacchati, Dvārakāpurī ca samudre nimajjati.",
+      "english_summary": "In Mausala Parva, thirty-six years after the war, the Yadava clan perishes in internal strife due to the curses of the sages and Gandhari. Following Balarama's departure, Lord Krishna ascends to His divine abode at Prabhasa, and Dwaraka sinks into the ocean."
+    },
+    {
+      "number": 17,
+      "sanskrit_name": "Mahāprasthānika Parva",
+      "devanagari_name": "महाप्रस्थानिकपर्व",
+      "english_name": "The Book of the Great Journey",
+      "image": "assets/books/mahabharata/parva_17.jpg",
+      "summary": [
+        "Learning of Lord Krishna's departure from the mortal world, the Pandavas recognize that the Kali Yuga has dawned and their earthly duties are complete. Yudhishthira crowns Arjuna's grandson Parikshit as Emperor of Hastinapura, entrusts Indraprastha to Krishna's great-grandson Vajra, and sets out on the Mahaprasthana—the Great Final Journey—clad in bark garments alongside his four brothers, Draupadi, and a stray dog that joins them.",
+        "As they ascend the Himalayas toward Mount Meru, Draupadi, Sahadeva, Nakula, Arjuna, and Bhima fall one by one—each yielding to subtle earthly attachments that Yudhishthira calmly explains. Alone with the faithful dog, Yudhishthira reaches the summit where Indra arrives in his celestial chariot; refusing to enter heaven if it means abandoning the loyal dog, Yudhishthira passes the final test when the dog reveals himself as Dharma personified."
+      ],
+      "sanskrit_summary": "महाप्रस्थानिकपर्वणि पाण्डवाः परीक्षितं राज्ये अभिषिच्य द्रौपद्या एकया श्वानया च सह हिमालयं प्रति महाप्रस्थानं कुर्वन्ति। मार्गे द्रौपदी चत्वारः भ्रातरश्च पतन्ति, धर्मनिष्ठः युधिष्ठिरस्तु श्वानरूपेण धर्मदेवेन सह सदेहं स्वर्गं प्राप्नोति।",
+      "iast_summary": "Mahāprasthānikaparvaṇi Pāṇḍavāḥ Parīkṣitaṃ rājye abhiṣicya Draupadyā ekayā śvānayā ca saha Himālayaṃ prati mahāprasthānaṃ kurvanti. Mārge Draupadī catvāraḥ bhrātaraśca patanti, dharmaniṣṭhaḥ Yudhiṣṭhirastu śvānarūpeṇa Dharmadevena saha sadehaṃ svargaṃ prāpnoti.",
+      "english_summary": "In Mahaprasthanika Parva, the Pandavas crown Parikshit king and embark on their final journey toward the Himalayas with Draupadi and a loyal dog. Draupadi and the four brothers fall along the way, while steadfast Yudhishthira, refusing to abandon the dog (Dharma in disguise), enters heaven."
+    },
+    {
+      "number": 18,
+      "sanskrit_name": "Svargārohaṇa Parva",
+      "devanagari_name": "स्वर्गारोहणपर्व",
+      "english_name": "The Book of the Ascent to Heaven",
+      "image": "assets/books/mahabharata/parva_18.jpg",
+      "summary": [
+        "Upon entering the celestial realm, Yudhishthira is astonished to see Duryodhana seated on a radiant throne while his own brothers and Draupadi appear to suffer in a dark, tormented region. Choosing to remain in that dismal place to comfort his loved ones rather than enjoy solitary paradise, Yudhishthira dissolves the final cosmic illusion (Maya) designed to purge their last trace of karma.",
+        "Bathing in the celestial Ganga, Yudhishthira sheds his mortal body and is joyfully reunited with Lord Krishna, Arjuna, Bhima, Nakula, Sahadeva, Karna, Bhishma, and Draupadi in their eternal divine forms. Sage Vaishampayana and Sauti conclude the epic with the Bharata Savitri—proclaiming that while wealth and pleasure are fleeting, Dharma alone is eternal and leads to supreme peace."
+      ],
+      "sanskrit_summary": "स्वर्गारोहणपर्वणि युधिष्ठिरः स्वभ्रातॄणां द्रौपद्याश्च कृते स्वर्गसुखमपि त्यक्त्वा धर्मस्य परां प्रतिष्ठां दर्शयति। अन्ते देवलोकगङ्गायां स्नात्वा सर्वे पाण्डवाः श्रीकृष्णः द्रौपदी च शाश्वतं दिव्यलोकं प्राप्नुवन्ति।",
+      "iast_summary": "Svargārohaṇaparvaṇi Yudhiṣṭhiraḥ svabhrātṝṇāṃ Draupadyāśca kṛte svargasukhamapi tyaktvā dharmasya parāṃ pratiṣṭhāṃ darśayati. Ante devalokagaṅgāyāṃ snātvā sarve Pāṇḍavāḥ Śrīkṛṣṇaḥ Draupadī ca śāśvataṃ divyalokaṃ prāpnuvanti.",
+      "english_summary": "In Svargarohana Parva, Yudhishthira demonstrates supreme devotion to dharma by choosing to stay beside his suffering brothers and Draupadi rather than enjoy solitary heaven. Dispelling the final illusion and bathing in the celestial Ganga, all the Pandavas, Draupadi, and Lord Krishna unite in the eternal divine realm."
+    }
+  ]
+}

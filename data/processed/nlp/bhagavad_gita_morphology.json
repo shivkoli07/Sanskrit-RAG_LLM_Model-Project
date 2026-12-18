@@ -1,0 +1,200 @@
+{
+    "dataset_name": "Bhagavad Gita Sanskrit Morphology",
+    "description": "Morphological annotation review dataset for Sanskrit words from Bhagavad Gita.",
+    "total_words": 11,
+    "records": [
+        {
+            "word": "धर्मक्षेत्रे",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "धर्मक्षेत्र",
+                "part_of_speech": "compound noun",
+                "gender": "neuter",
+                "number": "singular",
+                "case": "locative (सप्तमी)",
+                "grammatical_form": "सप्तमी एकवचन",
+                "analysis_notes": "धर्म + क्षेत्र; compound analysis needs separate review."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "कुरुक्षेत्रे",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "कुरुक्षेत्र",
+                "part_of_speech": "proper noun",
+                "gender": "neuter",
+                "number": "singular",
+                "case": "locative (सप्तमी)",
+                "grammatical_form": "सप्तमी एकवचन",
+                "analysis_notes": "Name of the sacred geographical place."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "समवेताः",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "समवेत",
+                "part_of_speech": "past passive participle",
+                "gender": "masculine",
+                "number": "plural",
+                "case": "nominative (प्रथमा)",
+                "grammatical_form": "प्रथमा बहुवचन",
+                "analysis_notes": "Agrees with the masculine plural subject."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "युयुत्सवः",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "युयुत्सु",
+                "part_of_speech": "desiderative adjective",
+                "gender": "masculine",
+                "number": "plural",
+                "case": "nominative (प्रथमा)",
+                "grammatical_form": "प्रथमा बहुवचन",
+                "verb_root": "युध्",
+                "analysis_notes": "Describes those who desire to fight."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "मामकाः",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "मामक",
+                "part_of_speech": "possessive adjective",
+                "gender": "masculine",
+                "number": "plural",
+                "case": "nominative (प्रथमा)",
+                "grammatical_form": "प्रथमा बहुवचन",
+                "analysis_notes": "Means my own people or my sons in this context."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "पाण्डवाः",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "पाण्डव",
+                "part_of_speech": "proper noun",
+                "gender": "masculine",
+                "number": "plural",
+                "case": "nominative (प्रथमा)",
+                "grammatical_form": "प्रथमा बहुवचन",
+                "analysis_notes": "Refers to the Pandavas."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "च",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "च",
+                "part_of_speech": "indeclinable (अव्यय)",
+                "gender": null,
+                "number": null,
+                "case": null,
+                "grammatical_form": "अव्यय",
+                "analysis_notes": "Conjunction meaning and."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "एव",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "एव",
+                "part_of_speech": "indeclinable (अव्यय)",
+                "gender": null,
+                "number": null,
+                "case": null,
+                "grammatical_form": "अव्यय",
+                "analysis_notes": "Emphatic particle."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "किम्",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "किम्",
+                "part_of_speech": "interrogative pronoun",
+                "gender": "neuter",
+                "number": "singular",
+                "case": "accusative (द्वितीया)",
+                "grammatical_form": "द्वितीया एकवचन",
+                "analysis_notes": "Interrogative object meaning what."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "अकुर्वत",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "कृ",
+                "part_of_speech": "verb",
+                "gender": null,
+                "number": "plural",
+                "case": null,
+                "person": "third person (प्रथम पुरुष)",
+                "tense_mood": "imperfect (लङ् लकार)",
+                "verb_root": "कृ",
+                "grammatical_form": "लङ् लकार, आत्मनेपद, प्रथम पुरुष बहुवचन",
+                "analysis_notes": "Past-tense verb meaning did."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        },
+        {
+            "word": "सञ्जय",
+            "book": "Bhagavad Gita",
+            "chapter_number": 1,
+            "verse_number": 1,
+            "morphological_analysis": {
+                "lemma": "सञ्जय",
+                "part_of_speech": "proper noun",
+                "gender": "masculine",
+                "number": "singular",
+                "case": "vocative (सम्बोधन)",
+                "grammatical_form": "सम्बोधन एकवचन",
+                "analysis_notes": "Directly addresses Sanjaya."
+            },
+            "analysis_status": "manually_annotated_pending_expert_review",
+            "verified": false
+        }
+    ],
+    "annotated_words": 11,
+    "pending_words": 0
+}

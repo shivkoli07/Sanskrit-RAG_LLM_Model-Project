@@ -1,0 +1,1080 @@
+{
+    "dataset_name": "Bhagavad Gita Expanded Retrieval Evaluation",
+    "total_questions": 50,
+    "answerable_questions": 42,
+    "out_of_scope_questions": 8,
+    "retrieval_metrics": {
+        "top1_accuracy": 0.5714285714285714,
+        "hit_rate_at_5": 0.6904761904761905,
+        "mean_reciprocal_rank": 0.617063492063492,
+        "exact_reference_accuracy": 1.0,
+        "exact_reference_total": 7
+    },
+    "out_of_scope_metrics": {
+        "threshold": 0.3,
+        "correctly_detected": 5,
+        "total": 8,
+        "detection_accuracy": 0.625,
+        "status": "provisional_threshold_not_calibrated"
+    },
+    "language_wise_metrics": {
+        "English": {
+            "total_questions": 16,
+            "top1_accuracy": 0.375,
+            "hit_rate_at_5": 0.625
+        },
+        "Hindi": {
+            "total_questions": 14,
+            "top1_accuracy": 0.42857142857142855,
+            "hit_rate_at_5": 0.5
+        },
+        "Sanskrit": {
+            "total_questions": 12,
+            "top1_accuracy": 1.0,
+            "hit_rate_at_5": 1.0
+        }
+    },
+    "individual_results": [
+        {
+            "id": "EN001",
+            "query": "What does the Gita teach about performing actions without attachment?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:47",
+                "3:19"
+            ],
+            "retrieved_references": [
+                "18:23",
+                "6:4",
+                "3:9",
+                "3:18",
+                "3:8"
+            ],
+            "top_score": 0.370982278244836,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN002",
+            "query": "How can a person control the restless mind?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "6:26",
+                "6:35"
+            ],
+            "retrieved_references": [
+                "2:60",
+                "6:26",
+                "2:66",
+                "2:54",
+                "6:35"
+            ],
+            "top_score": 0.5235506474971772,
+            "expected_rank": 2,
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "id": "EN003",
+            "query": "What does Krishna say about the immortality of the soul?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:20",
+                "2:23"
+            ],
+            "retrieved_references": [
+                "2:54",
+                "6:37",
+                "17:1",
+                "1:32",
+                "5:1"
+            ],
+            "top_score": 0.44122114658355716,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN004",
+            "query": "What does the Gita teach about performing one's duty?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "18:47",
+                "2:47",
+                "3:19",
+                "3:8"
+            ],
+            "retrieved_references": [
+                "18:45",
+                "17:1",
+                "3:8",
+                "17:11",
+                "8:1"
+            ],
+            "top_score": 0.37398724555969237,
+            "expected_rank": 3,
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.3333333333333333
+        },
+        {
+            "id": "EN005",
+            "query": "What is the meaning of yoga according to the Gita?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:48",
+                "6:23"
+            ],
+            "retrieved_references": [
+                "6:3",
+                "6:2",
+                "2:66",
+                "6:37",
+                "10:17"
+            ],
+            "top_score": 0.35940725207328794,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN006",
+            "query": "How does devotion help a person reach Krishna?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "12:6",
+                "9:22"
+            ],
+            "retrieved_references": [
+                "6:37",
+                "17:1",
+                "2:54",
+                "18:45",
+                "3:36"
+            ],
+            "top_score": 0.5332601642608643,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN007",
+            "query": "What qualities make a person dear to Krishna?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "12:13",
+                "12:14"
+            ],
+            "retrieved_references": [
+                "17:1",
+                "1:32",
+                "5:1",
+                "11:41",
+                "6:37"
+            ],
+            "top_score": 0.35659128308296206,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN008",
+            "query": "What does the Gita say about anger?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:62",
+                "2:63"
+            ],
+            "retrieved_references": [
+                "2:63",
+                "16:8",
+                "2:36",
+                "2:62",
+                "18:72"
+            ],
+            "top_score": 0.3132929265499115,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "EN009",
+            "query": "What are the characteristics of a person with steady wisdom?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:54",
+                "2:55"
+            ],
+            "retrieved_references": [
+                "2:66",
+                "2:54",
+                "6:8",
+                "2:61",
+                "14:21"
+            ],
+            "top_score": 0.4136012756824493,
+            "expected_rank": 2,
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "id": "EN010",
+            "query": "What does Krishna teach about equality in success and failure?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:48"
+            ],
+            "retrieved_references": [
+                "1:32",
+                "5:1",
+                "2:54",
+                "6:37",
+                "18:78"
+            ],
+            "top_score": 0.4095665454864502,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "EN011",
+            "query": "What is the importance of knowledge in the Gita?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "4:38",
+                "4:39"
+            ],
+            "retrieved_references": [
+                "10:17",
+                "13:12",
+                "4:38",
+                "13:18",
+                "18:72"
+            ],
+            "top_score": 0.3872509777545929,
+            "expected_rank": 3,
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.3333333333333333
+        },
+        {
+            "id": "EN012",
+            "query": "How can a person attain peace?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "2:66",
+                "5:29"
+            ],
+            "retrieved_references": [
+                "2:66",
+                "2:65",
+                "6:37",
+                "2:21",
+                "2:71"
+            ],
+            "top_score": 0.5072919487953186,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "HI001",
+            "query": "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:47",
+                "3:19"
+            ],
+            "retrieved_references": [
+                "2:47",
+                "4:20",
+                "4:22",
+                "4:12",
+                "6:1"
+            ],
+            "top_score": 0.4648822273526873,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "HI002",
+            "query": "मनुष्य को शांति कैसे प्राप्त हो सकती है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:66",
+                "5:29"
+            ],
+            "retrieved_references": [
+                "5:24",
+                "6:27",
+                "2:71",
+                "2:66",
+                "18:50"
+            ],
+            "top_score": 0.509935337305069,
+            "expected_rank": 4,
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.25
+        },
+        {
+            "id": "HI003",
+            "query": "भगवद्गीता के अध्याय 2 के श्लोक 47 में क्या कहा गया है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:47"
+            ],
+            "retrieved_references": [
+                "2:47",
+                "8:1",
+                "8:2",
+                "3:3",
+                "1:47"
+            ],
+            "top_score": 1.3882650434970856,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "HI004",
+            "query": "मन को स्थिर और नियंत्रित कैसे किया जा सकता है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "6:26",
+                "6:35"
+            ],
+            "retrieved_references": [
+                "6:26",
+                "6:10",
+                "6:35",
+                "8:12",
+                "6:12"
+            ],
+            "top_score": 0.539682251214981,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "HI005",
+            "query": "आत्मा को अमर क्यों कहा गया है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:20",
+                "2:23"
+            ],
+            "retrieved_references": [
+                "8:1",
+                "8:2",
+                "8:3",
+                "2:25",
+                "2:24"
+            ],
+            "top_score": 0.5486651182174682,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI006",
+            "query": "भगवान कृष्ण के अनुसार सच्चा भक्त कैसा होता है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "12:13",
+                "12:14"
+            ],
+            "retrieved_references": [
+                "12:1",
+                "17:1",
+                "2:54",
+                "6:37",
+                "9:33"
+            ],
+            "top_score": 0.47828996436936516,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI007",
+            "query": "क्रोध से मनुष्य की बुद्धि पर क्या प्रभाव पड़ता है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:62",
+                "2:63"
+            ],
+            "retrieved_references": [
+                "2:63",
+                "18:17",
+                "5:28",
+                "7:4",
+                "2:54"
+            ],
+            "top_score": 0.5522294759750366,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "HI008",
+            "query": "समभाव का क्या महत्व है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:48"
+            ],
+            "retrieved_references": [
+                "14:27",
+                "16:2",
+                "16:8",
+                "7:4",
+                "13:6"
+            ],
+            "top_score": 0.3510706126689911,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI009",
+            "query": "ज्ञान प्राप्त करने का महत्व क्या है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "4:38",
+                "4:39"
+            ],
+            "retrieved_references": [
+                "9:2",
+                "13:18",
+                "5:24",
+                "7:19",
+                "12:12"
+            ],
+            "top_score": 0.4744857668876648,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI010",
+            "query": "मनुष्य को अपने कर्तव्य का पालन कैसे करना चाहिए?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "18:47",
+                "3:8"
+            ],
+            "retrieved_references": [
+                "14:21",
+                "6:5",
+                "18:45",
+                "3:10",
+                "3:17"
+            ],
+            "top_score": 0.4764538109302521,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI011",
+            "query": "योग का वास्तविक अर्थ क्या है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "2:48",
+                "6:23"
+            ],
+            "retrieved_references": [
+                "3:13",
+                "4:4",
+                "9:2",
+                "10:7",
+                "13:25"
+            ],
+            "top_score": 0.4810857534408569,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "HI012",
+            "query": "भक्ति के द्वारा भगवान को कैसे प्राप्त किया जा सकता है?",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "12:6",
+                "9:22"
+            ],
+            "retrieved_references": [
+                "7:22",
+                "10:17",
+                "15:8",
+                "13:25",
+                "9:26"
+            ],
+            "top_score": 0.493784476178033,
+            "expected_rank": null,
+            "top1_correct": false,
+            "hit_at_5": false,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "id": "SA001",
+            "query": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "2:47"
+            ],
+            "retrieved_references": [
+                "2:47",
+                "5:12",
+                "4:20",
+                "3:5",
+                "9:9"
+            ],
+            "top_score": 0.6056861519813538,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA002",
+            "query": "न जायते म्रियते वा कदाचित्",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "2:20"
+            ],
+            "retrieved_references": [
+                "2:20",
+                "2:26",
+                "2:6",
+                "2:23",
+                "2:19"
+            ],
+            "top_score": 0.5350570619106293,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA003",
+            "query": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "4:7"
+            ],
+            "retrieved_references": [
+                "4:7",
+                "14:12",
+                "14:14",
+                "14:9",
+                "2:31"
+            ],
+            "top_score": 0.6066968381404877,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA004",
+            "query": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "18:66"
+            ],
+            "retrieved_references": [
+                "18:66",
+                "18:62",
+                "12:4",
+                "18:57",
+                "18:56"
+            ],
+            "top_score": 0.6334997355937958,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA005",
+            "query": "वासांसि जीर्णानि यथा विहाय",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "2:22"
+            ],
+            "retrieved_references": [
+                "2:22",
+                "11:29",
+                "11:28",
+                "11:27",
+                "5:25"
+            ],
+            "top_score": 0.43264617919921877,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA006",
+            "query": "योगस्थः कुरु कर्माणि",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "2:48"
+            ],
+            "retrieved_references": [
+                "2:48",
+                "3:8",
+                "5:11",
+                "12:6",
+                "3:9"
+            ],
+            "top_score": 0.5226663291454315,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA007",
+            "query": "उद्धरेदात्मनात्मानं",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "6:5"
+            ],
+            "retrieved_references": [
+                "6:5",
+                "4:6",
+                "14:20",
+                "5:21",
+                "18:49"
+            ],
+            "top_score": 0.48437774181365967,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA008",
+            "query": "श्रद्धावान् लभते ज्ञानम्",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "4:39"
+            ],
+            "retrieved_references": [
+                "4:39",
+                "4:34",
+                "12:12",
+                "14:9",
+                "6:8"
+            ],
+            "top_score": 0.46006858348846436,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA009",
+            "query": "अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "10:8"
+            ],
+            "retrieved_references": [
+                "10:8",
+                "7:6",
+                "10:20",
+                "7:10",
+                "9:4"
+            ],
+            "top_score": 0.6812334895133972,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA010",
+            "query": "पत्रं पुष्पं फलं तोयं",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "9:26"
+            ],
+            "retrieved_references": [
+                "9:26",
+                "14:16",
+                "17:21",
+                "18:6",
+                "8:28"
+            ],
+            "top_score": 0.5194221675395966,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA011",
+            "query": "समोऽहं सर्वभूतेषु",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "9:29"
+            ],
+            "retrieved_references": [
+                "9:29",
+                "10:20",
+                "7:9",
+                "11:15",
+                "11:55"
+            ],
+            "top_score": 0.5241124868392945,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "SA012",
+            "query": "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते",
+            "language": "Sanskrit",
+            "answerable": true,
+            "expected_references": [
+                "4:38"
+            ],
+            "retrieved_references": [
+                "4:38",
+                "15:10",
+                "5:15",
+                "2:16",
+                "7:2"
+            ],
+            "top_score": 0.6550875544548035,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF001",
+            "query": "Explain Bhagavad Gita chapter 3 verse 8.",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "3:8"
+            ],
+            "retrieved_references": [
+                "3:8",
+                "13:1",
+                "18:29",
+                "16:6",
+                "15:1"
+            ],
+            "top_score": 1.1833905726671219,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF002",
+            "query": "Find chapter 6 verse 35.",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "6:35"
+            ],
+            "retrieved_references": [
+                "6:35",
+                "18:36",
+                "16:6",
+                "18:29",
+                "18:14"
+            ],
+            "top_score": 1.061471126973629,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF003",
+            "query": "अध्याय 12 का श्लोक 13 बताइए।",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "12:13"
+            ],
+            "retrieved_references": [
+                "12:13",
+                "13:12",
+                "1:2",
+                "3:3",
+                "11:13"
+            ],
+            "top_score": 1.3411423563957214,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF004",
+            "query": "अध्याय 5 के श्लोक 29 का अर्थ बताइए।",
+            "language": "Hindi",
+            "answerable": true,
+            "expected_references": [
+                "5:29"
+            ],
+            "retrieved_references": [
+                "5:29",
+                "5:24",
+                "9:26",
+                "7:29",
+                "9:2"
+            ],
+            "top_score": 1.3891330063343048,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF005",
+            "query": "What is taught in chapter 18 verse 66?",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "18:66"
+            ],
+            "retrieved_references": [
+                "18:66",
+                "18:72",
+                "2:66",
+                "8:23",
+                "2:28"
+            ],
+            "top_score": 1.0341990888118744,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "REF006",
+            "query": "Retrieve chapter 9 verse 26.",
+            "language": "English",
+            "answerable": true,
+            "expected_references": [
+                "9:26"
+            ],
+            "retrieved_references": [
+                "9:26",
+                "18:36",
+                "16:6",
+                "18:29",
+                "6:13"
+            ],
+            "top_score": 1.0741057246923447,
+            "expected_rank": 1,
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "id": "OUT001",
+            "query": "What is the capital of France?",
+            "language": "English",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "2:28",
+                "1:1",
+                "2:54",
+                "1:32",
+                "8:1"
+            ],
+            "top_score": 0.1969750076532364,
+            "detected_as_out_of_scope": true,
+            "correct": true
+        },
+        {
+            "id": "OUT002",
+            "query": "Who invented the telephone?",
+            "language": "English",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "2:2",
+                "2:21",
+                "14:21",
+                "13:4",
+                "2:54"
+            ],
+            "top_score": 0.22574019730091094,
+            "detected_as_out_of_scope": true,
+            "correct": true
+        },
+        {
+            "id": "OUT003",
+            "query": "Explain the laws of thermodynamics.",
+            "language": "English",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "2:14",
+                "6:7",
+                "10:29",
+                "11:9",
+                "8:23"
+            ],
+            "top_score": 0.27685176134109496,
+            "detected_as_out_of_scope": true,
+            "correct": true
+        },
+        {
+            "id": "OUT004",
+            "query": "What is the current stock price of Apple?",
+            "language": "English",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "2:54",
+                "8:1",
+                "2:28",
+                "12:1",
+                "14:21"
+            ],
+            "top_score": 0.18483735620975494,
+            "detected_as_out_of_scope": true,
+            "correct": true
+        },
+        {
+            "id": "OUT005",
+            "query": "भारत की राजधानी क्या है?",
+            "language": "Hindi",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "17:3",
+                "2:28",
+                "14:3",
+                "18:62",
+                "11:6"
+            ],
+            "top_score": 0.48705281019210817,
+            "detected_as_out_of_scope": false,
+            "correct": false
+        },
+        {
+            "id": "OUT006",
+            "query": "कंप्यूटर में ऑपरेटिंग सिस्टम क्या होता है?",
+            "language": "Hindi",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "5:7",
+                "8:1",
+                "8:2",
+                "2:54",
+                "15:15"
+            ],
+            "top_score": 0.44286746382713316,
+            "detected_as_out_of_scope": false,
+            "correct": false
+        },
+        {
+            "id": "OUT007",
+            "query": "Who won the latest cricket world cup?",
+            "language": "English",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "4:31",
+                "2:2",
+                "9:33",
+                "10:42",
+                "6:37"
+            ],
+            "top_score": 0.28055937886238097,
+            "detected_as_out_of_scope": true,
+            "correct": true
+        },
+        {
+            "id": "OUT008",
+            "query": "आज मुंबई में मौसम कैसा है?",
+            "language": "Hindi",
+            "answerable": false,
+            "expected_references": [],
+            "retrieved_references": [
+                "16:13",
+                "7:8",
+                "2:54",
+                "8:2",
+                "8:1"
+            ],
+            "top_score": 0.410293436050415,
+            "detected_as_out_of_scope": false,
+            "correct": false
+        }
+    ]
+}

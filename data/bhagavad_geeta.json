@@ -1,0 +1,219 @@
+{
+  "book_title": "Bhagavad Geeta",
+  "sanskrit_subtitle": "श्रीमद्भगवद्गीता • The Song of the Divine",
+  "main_image": "assets/books/geeta/main_image.jpg",
+  "overview_paragraphs": [
+    "The Bhagavad Gita is a 700-verse Hindu scripture that takes place on the battlefield of Kurukshetra, right before a massive war begins. The story centers on a dialogue between the warrior prince Arjuna and his charioteer, Lord Krishna. Overwhelmed by grief at seeing his own relatives, teachers, and friends standing in the opposing army, Arjuna drops his weapons and refuses to fight. Seeing his despair, Krishna steps in to guide him out of his moral confusion and emotional paralysis.",
+    "Krishna begins by teaching Arjuna the difference between the temporary physical body and the eternal soul (Atman), explaining that the true self can never be destroyed. He introduces the concept of Dharma, or rightful duty, urging Arjuna to act with courage rather than run away from his responsibilities. To help Arjuna fulfill his duty without anxiety, Krishna explains Karma Yoga, the path of selfless action, where a person focuses entirely on doing their best work while letting go of attachment to success, failure, or rewards.",
+    "As the conversation deepens, Krishna reveals different spiritual paths to inner peace and liberation, including Jnana Yoga (the path of knowledge and wisdom), Dhyana Yoga (the path of meditation and mind control), and Bhakti Yoga (the path of pure devotion and surrender to the Divine). He also explains how human behavior is influenced by three qualities of nature—goodness, passion, and ignorance—and shows Arjuna his awe-inspiring universal form to prove that everything exists within the Divine. By the end of the dialogue, Arjuna’s doubts are cleared, his strength is restored, and he picks up his bow ready to fulfill his duty with a calm and steady mind."
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "sanskrit_name": "Arjuna Viṣāda Yoga",
+      "english_name": "The Yoga of Arjuna’s Despondency",
+      "image": "assets/books/geeta/chapter_1.jpg",
+      "summary": [
+        "Two armies, those of the Pandavas and the Kauravas, face each other on the Battlefield of Kurukshetra. Many signs indicate victory for the Pandavas. Dhrtarashtra, the Pandavas’ uncle and the Kauravas’ father, doubts the possibility of his sons’ victory and asks Sanjaya, his secretary, to describe the scene on the battlefield.",
+        "Arjuna, one of five Pandava brothers, undergoes a crisis just before the fight. He is overwhelmed by compassion for his family members and teachers, whom he is supposed to kill. After submitting before Krishna many noble and moral reasons why he wishes not to fight, Arjuna casts aside his weapons, overwhelmed with grief. Arjuna’s reluctance to fight indicates his kind heart; such a person is fit to receive transcendental knowledge."
+      ],
+      "shlokas": [
+        {
+          "verse": "1.1",
+          "devanagari": "धृतराष्ट्र उवाच ।\nधर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय",
+          "iast": "dhṛtarāṣṭra uvāca\ndharmakṣetre kurukṣetre samavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya",
+          "translation": "Dhritarashtra said: What did the sons of Pandu and also my people do when, desirous to fight, they assembled together on the holy plain of Kurukshetra, O Sanjaya?"
+        },
+        {
+          "verse": "1.2",
+          "devanagari": "सञ्जय उवाच ।\nदृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा ।\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत्",
+          "iast": "sañjaya uvāca\ndṛṣṭvā tu pāṇḍavānīkaṃ vyūḍhaṃ duryodhanastadā\nācāryamupasaṅgamya rājā vacanamabravīt",
+          "translation": "Sanjaya said: Having seen the army of the Pandavas drawn up in battle array, King Duryodhana then approached his teacher (Drona) and spoke these words."
+        },
+        {
+          "verse": "1.3",
+          "devanagari": "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम् ।\nव्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता",
+          "iast": "paśyaitāṃ pāṇḍuputrāṇāmācārya mahatīṃ camūm\nvyūḍhāṃ drupadaputreṇa tava śiṣyeṇa dhīmatā",
+          "translation": "Behold, O Teacher! this mighty army of the sons of Pandu, arrayed by the son of Drupada, thy wise disciple."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "sanskrit_name": "Sāṅkhya Yoga",
+      "english_name": "Transcendental Knowledge",
+      "image": "assets/books/geeta/chapter_2.jpg",
+      "summary": [
+        "Arjuna surrenders to Lord Krishna as a disciple and asks to be instructed on what is truly right. Krishna begins His teachings by explaining the immortality of the eternal soul (Atman) versus the perishable physical body, and introduces the foundational principles of Nishkama Karma Yoga."
+      ],
+      "shlokas": [
+        {
+          "verse": "2.47",
+          "devanagari": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+          "iast": "karmaṇy-evādhikāras te mā phaleṣu kadācana\nmā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi",
+          "translation": "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself the cause of the results of your activities, and never be attached to not doing your duty."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "sanskrit_name": "Karma Yoga",
+      "english_name": "Path of Selfless Service",
+      "image": "assets/books/geeta/chapter_3.jpg",
+      "summary": [
+        "[Add Chapter 3 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 4,
+      "sanskrit_name": "Jñāna Karma Sanyāsa Yoga",
+      "english_name": "Path of Knowledge and the Disciplines of Action",
+      "image": "assets/books/geeta/chapter_4.jpg",
+      "summary": [
+        "[Add Chapter 4 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 5,
+      "sanskrit_name": "Karma Sanyāsa Yoga",
+      "english_name": "Path of Renunciation",
+      "image": "assets/books/geeta/chapter_5.jpg",
+      "summary": [
+        "[Add Chapter 5 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 6,
+      "sanskrit_name": "Dhyāna Yoga",
+      "english_name": "Path of Meditation",
+      "image": "assets/books/geeta/chapter_6.jpg",
+      "summary": [
+        "[Add Chapter 6 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 7,
+      "sanskrit_name": "Jñāna Vijñāna Yoga",
+      "english_name": "Self-Knowledge and Enlightenment",
+      "image": "assets/books/geeta/chapter_7.jpg",
+      "summary": [
+        "[Add Chapter 7 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 8,
+      "sanskrit_name": "Akṣara Brahma Yoga",
+      "english_name": "Path of the Eternal God",
+      "image": "assets/books/geeta/chapter_8.jpg",
+      "summary": [
+        "[Add Chapter 8 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 9,
+      "sanskrit_name": "Rāja Vidyā Rāja Guhya Yoga",
+      "english_name": "Yoga through the King of Sciences",
+      "image": "assets/books/geeta/chapter_9.jpg",
+      "summary": [
+        "[Add Chapter 9 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 10,
+      "sanskrit_name": "Vibhūti Yoga",
+      "english_name": "Yoga through Appreciating the Infinite Opulences of God",
+      "image": "assets/books/geeta/chapter_10.jpg",
+      "summary": [
+        "[Add Chapter 10 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 11,
+      "sanskrit_name": "Viśvarūpa Darśana Yoga",
+      "english_name": "Yoga through Beholding the Cosmic Form of God",
+      "image": "assets/books/geeta/chapter_11.jpg",
+      "summary": [
+        "[Add Chapter 11 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 12,
+      "sanskrit_name": "Bhakti Yoga",
+      "english_name": "The Yoga of Devotion",
+      "image": "assets/books/geeta/chapter_12.jpg",
+      "summary": [
+        "[Add Chapter 12 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 13,
+      "sanskrit_name": "Kṣetra Kṣetrajña Vibhāga Yoga",
+      "english_name": "Yoga through Distinguishing the Field and the Knower of the Field",
+      "image": "assets/books/geeta/chapter_13.jpg",
+      "summary": [
+        "[Add Chapter 13 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 14,
+      "sanskrit_name": "Guṇatraya Vibhāga Yoga",
+      "english_name": "Yoga through Understanding the Three Modes of Material Nature",
+      "image": "assets/books/geeta/chapter_14.jpg",
+      "summary": [
+        "[Add Chapter 14 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 15,
+      "sanskrit_name": "Puruṣottama Yoga",
+      "english_name": "The Yoga of the Supreme Divine Personality",
+      "image": "assets/books/geeta/chapter_15.jpg",
+      "summary": [
+        "[Add Chapter 15 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 16,
+      "sanskrit_name": "Daivāsura Sampad Vibhāga Yoga",
+      "english_name": "Yoga through Discerning the Divine and Demoniac Natures",
+      "image": "assets/books/geeta/chapter_16.jpg",
+      "summary": [
+        "[Add Chapter 16 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 17,
+      "sanskrit_name": "Śraddhātraya Vibhāga Yoga",
+      "english_name": "Yoga through Discerning the Three Divisions of Faith",
+      "image": "assets/books/geeta/chapter_17.jpg",
+      "summary": [
+        "[Add Chapter 17 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    },
+    {
+      "number": 18,
+      "sanskrit_name": "Mokṣa Sanyāsa Yoga",
+      "english_name": "Yoga through the Perfection of Renunciation and Surrender",
+      "image": "assets/books/geeta/chapter_18.jpg",
+      "summary": [
+        "[Add Chapter 18 summary paragraphs inside data/bhagavad_geeta.json]"
+      ],
+      "shlokas": []
+    }
+  ]
+}

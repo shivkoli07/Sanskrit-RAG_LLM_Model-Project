@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant | GRANTHASETU</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coffee-dark: #3B2314;
+      --coffee-mid: #53331E;
+      --coffee-border: #6E472B;
+      --cream-bg: #EFE2CE;
+      --cream-card: #F8F0E3;
+      --cream-soft: #E3D1B5;
+      --maroon-accent: #5A1E32;
+      --maroon-hover: #732740;
+      --gold-light: #FFF3B0;
+      --gold-mid: #D8A948;
+      --gold-dark: #9E6F1E;
+      --text-dark: #2B180C;
+      --text-muted-brown: #5E4331;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(circle at top center, #F9F1E4 0%, #EAD9BE 100%);
+      color: var(--text-dark);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
+    .top-navbar {
+      background: linear-gradient(135deg, #2E1A0E 0%, var(--coffee-dark) 55%, var(--coffee-mid) 100%);
+      border-bottom: 3px solid var(--gold-mid);
+      box-shadow: 0 4px 16px rgba(43, 24, 12, 0.22);
+      padding: 0.75rem 1.5rem;
+      z-index: 1030;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.65rem;
+      letter-spacing: 1.5px;
+      margin: 0;
+      line-height: 1.1;
+      background: linear-gradient(
+        110deg,
+        #b8862d 15%,
+        #fff3b0 38%,
+        #e2b24a 52%,
+        #fff7cc 68%,
+        #a8741e 88%
+      );
+      background-size: 220% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShine 4s linear infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes goldShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .brand-tagline {
+      font-size: 0.74rem;
+      color: #EAD8BE;
+      margin: 2px 0 0 0;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-pill-custom {
+      color: #F4E8D6 !important;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.9rem !important;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .nav-pill-custom:hover,
+    .nav-pill-custom.active {
+      background-color: rgba(216, 169, 72, 0.18);
+      border-color: rgba(216, 169, 72, 0.55);
+      color: #FFF4CC !important;
+    }
+
+    .user-profile-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 248, 235, 0.1);
+      border: 1px solid rgba(216, 169, 72, 0.55);
+      border-radius: 50px;
+      padding: 4px 14px 4px 5px;
+      color: #FFF6E5;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-mid);
+    }
+
+    /* ================= WORKSPACE LAYOUT ================= */
+    .assistant-workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      height: calc(100vh - 74px);
+    }
+
+    /* Left RAG Sidebar */
+    .rag-sidebar {
+      width: 300px;
+      background-color: var(--cream-card);
+      border-right: 2px solid #D3BC9E;
+      display: flex;
+      flex-direction: column;
+      padding: 1.15rem;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .corpus-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.25rem;
+    }
+
+    .corpus-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 20px;
+      border: 1.5px solid #C6AC8F;
+      background-color: #FFFBF4;
+      color: var(--coffee-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .corpus-chip:hover {
+      border-color: var(--maroon-accent);
+    }
+
+    .corpus-chip.active {
+      background: linear-gradient(135deg, var(--maroon-accent), var(--coffee-dark));
+      color: #FFF4DC;
+      border-color: var(--gold-mid);
+    }
+
+    .sample-prompt-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #FFFBF4;
+      border: 1px solid #D4BFA2;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.81rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+    }
+
+    .sample-prompt-btn:hover {
+      background-color: #F3E5CF;
+      border-color: var(--maroon-accent);
+      transform: translateX(2px);
+    }
+
+    .backend-status-pill {
+      margin-top: auto;
+      background-color: #EFE1CA;
+      border: 1px solid #C8B094;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted-brown);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Main Chat Area */
+    .chat-main-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chat-topbar {
+      background-color: rgba(248, 240, 227, 0.85);
+      border-bottom: 1px solid #D9C4A7;
+      padding: 0.65rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chat-messages-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Message Bubbles */
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .msg-row.user-row {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-row.ai-row {
+      align-self: flex-start;
+    }
+
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .ai-avatar-badge {
+      background: linear-gradient(135deg, var(--coffee-dark), var(--maroon-accent));
+      color: #F7D488;
+      border: 1.5px solid var(--gold-mid);
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 1.1rem;
+    }
+
+    .user-avatar-badge {
+      background-color: var(--coffee-mid);
+      color: #FFF4DC;
+      border: 1.5px solid #C6AC8F;
+    }
+
+    .msg-bubble {
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      line-height: 1.65;
+      font-size: 0.94rem;
+      box-shadow: 0 4px 14px rgba(59, 35, 20, 0.07);
+    }
+
+    .user-bubble {
+      background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-mid));
+      color: #FFF7EA;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-bubble {
+      background-color: #FFFDF9;
+      border: 1.5px solid #D1B99B;
+      color: var(--text-dark);
+      border-bottom-left-radius: 4px;
+    }
+
+    .citation-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed #D8C2A4;
+    }
+
+    .citation-badge {
+      background-color: #EFE1CA;
+      color: var(--maroon-accent);
+      border: 1px solid #C8AA84;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Bottom Composer Area */
+    .chat-composer-wrapper {
+      background-color: var(--cream-card);
+      border-top: 2px solid #D3BC9E;
+      padding: 0.85rem 1.5rem 1rem 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .devanagari-helper-bar {
+      max-width: 860px;
+      margin: 0 auto 0.5rem auto;
+      display: none;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .deva-key-btn {
+      font-family: 'Noto Serif Devanagari', serif;
+      background-color: #FFFBF4;
+      border: 1px solid #C6AC8F;
+      color: var(--coffee-dark);
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .deva-key-btn:hover {
+      background-color: var(--maroon-accent);
+      color: #FFF6E5;
+    }
+
+    .composer-form {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      background-color: #FFFDF9;
+      border: 2px solid var(--coffee-border);
+      border-radius: 50px;
+      padding: 5px 8px 5px 16px;
+      box-shadow: 0 4px 16px rgba(59, 35, 20, 0.08);
+    }
+
+    .composer-form:focus-within {
+      border-color: var(--maroon-accent);
+    }
+
+    .composer-input {
+      border: none;
+      background: transparent;
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      padding: 7px 10px;
+    }
+
+    .btn-deva-toggle {
+      background: #EFE1CA;
+      border: 1px solid #C6AC8F;
+      color: var(--coffee-dark);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .btn-send-rag {
+      background: linear-gradient(135deg, var(--maroon-accent), var(--coffee-dark));
+      color: #FFF4DC;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 20px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-send-rag:hover {
+      color: #FFFFFF;
+      opacity: 0.95;
+    }
+
+    .btn-send-rag:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Typing Indicator */
+    .typing-dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background-color: var(--maroon-accent);
+      border-radius: 50%;
+      margin-right: 4px;
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @media (max-width: 991px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      .assistant-workspace {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .rag-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #D3BC9E;
+      }
+      .chat-messages-scroll {
+        min-height: 440px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container-fluid px-lg-3">
+      <a class="navbar-brand text-decoration-none py-0" href="index.html">
+        <h1 class="brand-title">GRANTHASETU</h1>
+        <p class="brand-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</p>
+      </a>
+
+      <button class="navbar-toggler border-warning text-warning" type="button" data-bs-toggle="collapse" data-bs-target="#granthasetuNav">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="granthasetuNav">
+        <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center gap-1 gap-lg-2 my-2 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="index.html">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="index.html#books-section">
+              <i class="bi bi-book-half"></i> Books Section
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom active" href="ai_assistant.html">
+              <i class="bi bi-stars"></i> AI Assistant
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="sanskrit_tutor.html">
+              <i class="bi bi-translate"></i> Learn Sanskrit
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-pill-custom" href="games_section.html">
+              <i class="bi bi-controller"></i> Kids / Games
+            </a>
+          </li>
+        </ul>
+
+        <!-- Profile Picture Slot -->
+        <div class="d-flex align-items-center" id="authHeaderSlot"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== RAG ASSISTANT WORKSPACE ==================== -->
+  <div class="assistant-workspace">
+
+    <!-- Left Sidebar: Scripture Corpus Selection & Sample Prompts -->
+    <aside class="rag-sidebar">
+      <div class="sidebar-section-title">
+        <i class="bi bi-funnel-fill text-danger"></i> Scripture Corpus View
+      </div>
+      <p class="small text-muted mb-2" style="font-size: 0.78rem;">
+        Select a Grantha topic for your session:
+      </p>
+
+      <div class="corpus-chip-grid" id="corpusFilterGroup">
+        <button type="button" class="corpus-chip active" data-corpus="all" onclick="selectCorpus(this)">All Granthas</button>
+        <button type="button" class="corpus-chip" data-corpus="bhagavad_gita" onclick="selectCorpus(this)">Bhagavad Geeta</button>
+        <button type="button" class="corpus-chip" data-corpus="ramayana" onclick="selectCorpus(this)">Ramayana</button>
+        <button type="button" class="corpus-chip" data-corpus="mahabharata" onclick="selectCorpus(this)">Mahabharata</button>
+        <button type="button" class="corpus-chip" data-corpus="vedas" onclick="selectCorpus(this)">Vedas</button>
+        <button type="button" class="corpus-chip" data-corpus="puranas" onclick="selectCorpus(this)">Puranas</button>
+      </div>
+
+      <div class="sidebar-section-title">
+        <i class="bi bi-lightbulb-fill text-warning"></i> Try Asking Granthasetu
+      </div>
+      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
+        Explain Bhagavad Gita Chapter 2 Verse 47 in simple English.
+      </button>
+      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
+        What guidance does the Bhagavad Gita give on Karma Yoga and duty?
+      </button>
+      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
+        Explain the meaning of "धर्मक्षेत्रे कुरुक्षेत्रे" from Chapter 1 Verse 1.
+      </button>
+      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
+        What are the qualities of a steady-minded person (Sthitaprajna)?
+      </button>
+
+      <div class="backend-status-pill mt-3">
+        <div class="fw-bold text-dark mb-1">
+          <span class="status-dot bg-warning" id="ragStatusDot"></span>
+          <span id="ragStatusLabel">Checking Backend...</span>
+        </div>
+        <div>Endpoint: 127.0.0.1:8000/ask &bull; Ollama</div>
+      </div>
+    </aside>
+
+    <!-- Right Main Chat Panel -->
+    <section class="chat-main-column">
+      <!-- Top Context Bar -->
+      <div class="chat-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fw-bold" style="color: var(--coffee-dark); font-size: 0.92rem;">
+            <i class="bi bi-stars text-danger"></i> Granthasetu Sanskrit &amp; Scripture RAG Assistant
+          </span>
+          <span class="badge rounded-pill" style="background-color: var(--coffee-dark); color: #F7D488;" id="activeScopeBadge">
+            Selected: All Granthas
+          </span>
+        </div>
+
+        <button class="btn btn-sm btn-outline-dark fw-semibold" onclick="clearChatHistory()">
+          <i class="bi bi-trash3 me-1"></i> New Conversation
+        </button>
+      </div>
+
+      <!-- Messages Feed -->
+      <div class="chat-messages-scroll" id="chatMessagesContainer"></div>
+
+      <!-- Bottom Input Composer -->
+      <div class="chat-composer-wrapper">
+        <!-- Optional Quick Devanagari Helper Bar -->
+        <div class="devanagari-helper-bar" id="devaHelperBar">
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('ॐ ')">ॐ</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('धर्म ')">धर्म</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('कर्म ')">कर्म</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('योगः ')">योगः</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('श्लोक ')">श्लोक</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('सन्धि विच्छेद ')">सन्धि विच्छेद</button>
+          <button type="button" class="deva-key-btn" onclick="insertDevaText('अर्थः ')">अर्थः</button>
+        </div>
+
+        <form class="composer-form" onsubmit="handleChatFormSubmit(event)">
+          <button type="button" class="btn-deva-toggle" title="Toggle Devanagari Quick Words" onclick="toggleDevaBar()">
+            अ/A
+          </button>
+          <input
+            type="text"
+            id="chatQuestionInput"
+            class="composer-input"
+            placeholder="Ask about any shloka, character, philosophical concept, or Sanskrit grammar..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn-send-rag" id="sendRagBtn">
+            Send <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  /* =========================================================
+     GRANTHASETU - EXISTING FASTAPI + LOCAL RAG INTEGRATION
+     ========================================================= */
+
+  const API_CONFIG = {
+      endpoint: "http://127.0.0.1:8000/ask",
+      language: "English",
+      timeout: 180000
+  };
+
+  let selectedCorpus = "all";
+  let selectedCorpusLabel = "All Granthas";
+  let currentUser = null;
+
+  document.addEventListener("DOMContentLoaded", () => {
+      // Preserve the existing login system.
+      const rawUser = localStorage.getItem("granthasetu_user");
+
+      if (!rawUser) {
+          window.location.href = "index.html";
+          return;
+      }
+
+      try {
+          currentUser = JSON.parse(rawUser);
+          renderAuthHeader();
+      } catch (error) {
+          console.error("Unable to read user profile:", error);
+      }
+
+      renderWelcomeMessage();
+      checkBackendConnection();
+
+      // Process a question passed from the dashboard, if present.
+      const pendingQuery = localStorage.getItem(
+          "granthasetu_pending_query"
+      );
+
+      if (pendingQuery) {
+          localStorage.removeItem("granthasetu_pending_query");
+          processUserMessage(pendingQuery);
+      }
+  });
+
+
+  /* ================= PROFILE ================= */
+
+  function renderAuthHeader() {
+      const authSlot = document.getElementById("authHeaderSlot");
+
+      if (!authSlot || !currentUser) return;
+
+      const name = escapeHtml(currentUser.name || "User");
+      const email = escapeHtml(currentUser.email || "");
+      const avatar = escapeHtml(
+          currentUser.avatar || "assets/images/default-avatar.png"
+      );
+
+      authSlot.innerHTML = `
+          <div class="dropdown">
+              <div class="user-profile-trigger dropdown-toggle"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                  <img src="${avatar}"
+                       alt="Profile"
+                       class="profile-avatar">
+
+                  <span class="small fw-semibold d-none d-sm-inline">
+                      ${name}
+                  </span>
+              </div>
+
+              <ul class="dropdown-menu dropdown-menu-end shadow" style="background-color: #FFFBF4; border: 1.5px solid #6E472B;">
+                  <li>
+                      <span class="dropdown-item-text small text-muted">
+                          ${email}
+                      </span>
+                  </li>
+
+                  <li><hr class="dropdown-divider"></li>
+
+                  <li>
+                      <a class="dropdown-item small fw-semibold" href="index.html">
+                          Main Dashboard
+                      </a>
+                  </li>
+
+                  <li>
+                      <a class="dropdown-item small fw-semibold" href="sanskrit_tutor.html">
+                          Learn Sanskrit
+                      </a>
+                  </li>
+
+                  <li>
+                      <a class="dropdown-item small fw-semibold" href="games_section.html">
+                          Kids / Games
+                      </a>
+                  </li>
+
+                  <li><hr class="dropdown-divider"></li>
+
+                  <li>
+                      <button class="dropdown-item small text-danger fw-bold"
+                              onclick="logoutUser()">
+                          Logout
+                      </button>
+                  </li>
+              </ul>
+          </div>
+      `;
+  }
+
+  function logoutUser() {
+      localStorage.removeItem("granthasetu_user");
+      window.location.href = "index.html";
+  }
+
+
+  /* ================= BACKEND STATUS ================= */
+
+  async function checkBackendConnection() {
+      const dot = document.getElementById("ragStatusDot");
+      const label = document.getElementById("ragStatusLabel");
+
+      try {
+          const response = await fetch(
+              "http://127.0.0.1:8000/health"
+          );
+
+          if (!response.ok) {
+              throw new Error("Backend health check failed");
+          }
+
+          if (dot) dot.className = "status-dot bg-success";
+          if (label) label.textContent = "Backend Connected";
+
+      } catch (error) {
+          if (dot) dot.className = "status-dot bg-danger";
+          if (label) label.textContent = "Backend Offline";
+
+          console.error("Backend connection:", error);
+      }
+  }
+
+
+  /* ================= CORPUS SELECTION ================= */
+
+  function selectCorpus(button) {
+      document.querySelectorAll(".corpus-chip").forEach(item => {
+          item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      selectedCorpus = button.dataset.corpus;
+      selectedCorpusLabel = button.textContent.trim();
+
+      const badge = document.getElementById("activeScopeBadge");
+
+      if (badge) {
+          badge.textContent = `Selected: ${selectedCorpusLabel}`;
+      }
+  }
+
+  // Important:
+  // The current FastAPI /ask endpoint does not accept a corpus filter.
+  // Corpus buttons currently update the interface only.
+  // They do not change the documents searched by the RAG pipeline.
+
+
+  /* ================= INPUT HELPERS ================= */
+
+  function toggleDevaBar() {
+      const bar = document.getElementById("devaHelperBar");
+
+      if (bar) {
+          bar.style.display =
+              bar.style.display === "flex" ? "none" : "flex";
+      }
+  }
+
+  function insertDevaText(word) {
+      const input = document.getElementById("chatQuestionInput");
+
+      if (!input) return;
+
+      input.value += word;
+      input.focus();
+  }
+
+  function triggerSampleQuery(text) {
+      const query = text.trim();
+
+      if (query) {
+          processUserMessage(query);
+      }
+  }
+
+  function handleChatFormSubmit(event) {
+      event.preventDefault();
+
+      const input = document.getElementById("chatQuestionInput");
+      const query = input.value.trim();
+
+      if (!query) return;
+
+      input.value = "";
+      processUserMessage(query);
+  }
+
+
+  /* ================= WELCOME MESSAGE ================= */
+
+  function renderWelcomeMessage() {
+      const container = document.getElementById(
+          "chatMessagesContainer"
+      );
+
+      if (!container) return;
+
+      const name = currentUser
+          ? escapeHtml(currentUser.name || "there")
+          : "there";
+
+      container.innerHTML = `
+          <div class="msg-row ai-row">
+              <div class="msg-avatar ai-avatar-badge">ॐ</div>
+
+              <div class="msg-bubble ai-bubble">
+                  <div class="fw-bold mb-1"
+                       style="color:var(--coffee-dark);">
+                      Namaste, ${name}!
+                  </div>
+
+                  <p class="mb-2">
+                      Welcome to the Granthasetu Sanskrit Literature
+                      RAG Assistant.
+                  </p>
+
+                  <p class="mb-0">
+                      Ask a question about the Bhagavad Gita or the
+                      Sanskrit literature available in the current
+                      knowledge collection.
+                  </p>
+              </div>
+          </div>
+      `;
+  }
+
+  function clearChatHistory() {
+      renderWelcomeMessage();
+  }
+
+
+  /* ================= SEND QUESTION TO FASTAPI ================= */
+
+  async function processUserMessage(query) {
+      appendUserBubble(query);
+
+      const typingId = appendTypingIndicator();
+
+      const sendButton = document.getElementById("sendRagBtn");
+
+      if (sendButton) sendButton.disabled = true;
+
+      try {
+          const responseData = await queryRagBackend(query);
+
+          removeElementById(typingId);
+          appendAiBubble(responseData);
+
+      } catch (error) {
+          removeElementById(typingId);
+
+          appendErrorBubble(error.message);
+
+          console.error("RAG request failed:", error);
+
+      } finally {
+          if (sendButton) sendButton.disabled = false;
+      }
+  }
+
+
+  async function queryRagBackend(question) {
+      const controller = new AbortController();
+
+      const timeoutId = setTimeout(
+          () => controller.abort(),
+          API_CONFIG.timeout
+      );
+
+      try {
+          const response = await fetch(API_CONFIG.endpoint, {
+              method: "POST",
+
+              headers: {
+                  "Content-Type": "application/json"
+              },
+
+              body: JSON.stringify({
+                  question: question,
+                  language: API_CONFIG.language
+              }),
+
+              signal: controller.signal
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+              throw new Error(
+                  data.detail ||
+                  data.message ||
+                  `Backend returned HTTP ${response.status}`
+              );
+          }
+
+          if (!data.answer) {
+              throw new Error(
+                  "The backend response did not contain an answer."
+              );
+          }
+
+          const dot = document.getElementById("ragStatusDot");
+          const label = document.getElementById("ragStatusLabel");
+
+          if (dot) dot.className = "status-dot bg-success";
+
+          if (label) {
+              label.textContent = "Connected to Local RAG Pipeline";
+          }
+
+          return data;
+
+      } catch (error) {
+          if (error.name === "AbortError") {
+              throw new Error(
+                  "The RAG request timed out. Please try again."
+              );
+          }
+
+          if (error instanceof TypeError) {
+              throw new Error(
+                  "Cannot connect to FastAPI. Check that the backend is running."
+              );
+          }
+
+          throw error;
+
+      } finally {
+          clearTimeout(timeoutId);
+      }
+  }
+
+
+  /* ================= CHAT DISPLAY ================= */
+
+  function appendUserBubble(text) {
+      const container = document.getElementById(
+          "chatMessagesContainer"
+      );
+
+      const row = document.createElement("div");
+
+      row.className = "msg-row user-row";
+
+      row.innerHTML = `
+          <div class="msg-avatar user-avatar-badge">
+              <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div class="msg-bubble user-bubble">
+              ${escapeHtml(text)}
+          </div>
+      `;
+
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+  }
+
+
+  function appendTypingIndicator() {
+      const container = document.getElementById(
+          "chatMessagesContainer"
+      );
+
+      const id = "typing-" + Date.now();
+
+      const row = document.createElement("div");
+
+      row.className = "msg-row ai-row";
+      row.id = id;
+
+      row.innerHTML = `
+          <div class="msg-avatar ai-avatar-badge">ॐ</div>
+
+          <div class="msg-bubble ai-bubble">
+              <div class="small text-muted mb-1">
+                  Searching your Sanskrit literature collection
+                  and generating an answer...
+              </div>
+
+              <div class="typing-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+              </div>
+          </div>
+      `;
+
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+
+      return id;
+  }
+
+
+  function appendAiBubble(data) {
+      const container = document.getElementById(
+          "chatMessagesContainer"
+      );
+
+      const row = document.createElement("div");
+
+      row.className = "msg-row ai-row";
+
+      const answer = formatAnswerText(data.answer);
+
+      const sources = Array.isArray(data.sources)
+          ? data.sources
+          : [];
+
+      const sourceHtml = sources.length
+          ? `
+              <div class="citation-strip">
+                  <strong class="small">Supporting sources:</strong>
+                  ${sources.map(source => {
+                      const label = typeof source === "string"
+                          ? source
+                          : (
+                              source.source ||
+                              source.title ||
+                              source.reference ||
+                              source.verse ||
+                              JSON.stringify(source)
+                          );
+
+                      return `
+                          <span class="citation-badge">
+                              <i class="bi bi-bookmark-fill"></i>
+                              ${escapeHtml(label)}
+                          </span>
+                      `;
+                  }).join("")}
+              </div>
+          `
+          : "";
+
+      row.innerHTML = `
+          <div class="msg-avatar ai-avatar-badge">ॐ</div>
+
+          <div class="msg-bubble ai-bubble">
+              <div>${answer}</div>
+              ${sourceHtml}
+          </div>
+      `;
+
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+  }
+
+
+  function appendErrorBubble(message) {
+      const container = document.getElementById(
+          "chatMessagesContainer"
+      );
+
+      const row = document.createElement("div");
+
+      row.className = "msg-row ai-row";
+
+      row.innerHTML = `
+          <div class="msg-avatar ai-avatar-badge">ॐ</div>
+
+          <div class="msg-bubble ai-bubble">
+              <div class="fw-bold text-danger mb-1">
+                  Unable to generate an answer
+              </div>
+
+              <div>${escapeHtml(message)}</div>
+
+              <div class="small text-muted mt-2">
+                  Please check that your FastAPI backend and local
+                  Ollama service are running.
+              </div>
+          </div>
+      `;
+
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+  }
+
+
+  /* ================= UTILITIES ================= */
+
+  function removeElementById(id) {
+      const element = document.getElementById(id);
+
+      if (element) element.remove();
+  }
+
+
+  function escapeHtml(value) {
+      return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+  }
+
+
+  function formatAnswerText(text) {
+      return escapeHtml(text)
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.*?)\*/g, "<em>$1</em>")
+          .replace(/\n/g, "<br>");
+  }
+  </script>
+</body>
+</html>

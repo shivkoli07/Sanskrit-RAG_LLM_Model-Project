@@ -1,0 +1,504 @@
+[
+    {
+        "book": "Bhagavad Gita",
+        "chapter_number": 1,
+        "verse_number": 1,
+        "speaker": "धृतराष्ट्र",
+        "original_text": "धृतराष्ट्र उवाच\n\nधर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\n\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय।।1.1।।\n ",
+        "verse_body": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय",
+        "tokens": [
+            "धर्मक्षेत्रे",
+            "कुरुक्षेत्रे",
+            "समवेता",
+            "युयुत्सवः",
+            "मामकाः",
+            "पाण्डवाश्चैव",
+            "किमकुर्वत",
+            "सञ्जय"
+        ],
+        "sandhi_analysis": [
+            {
+                "original_token": "धर्मक्षेत्रे",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "Darma",
+                            "kzetre"
+                        ],
+                        "devanagari": [
+                            "धर्म",
+                            "क्षेत्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "Darma",
+                            "kze",
+                            "tre"
+                        ],
+                        "devanagari": [
+                            "धर्म",
+                            "क्षे",
+                            "त्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "Darma",
+                            "kze",
+                            "atre"
+                        ],
+                        "devanagari": [
+                            "धर्म",
+                            "क्षे",
+                            "अत्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "DA",
+                            "f",
+                            "ma",
+                            "kzetre"
+                        ],
+                        "devanagari": [
+                            "धा",
+                            "ऋ",
+                            "म",
+                            "क्षेत्रे"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "कुरुक्षेत्रे",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "kuru",
+                            "kzetre"
+                        ],
+                        "devanagari": [
+                            "कुरु",
+                            "क्षेत्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kus",
+                            "ukze",
+                            "tre"
+                        ],
+                        "devanagari": [
+                            "कुस्",
+                            "उक्षे",
+                            "त्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kuru",
+                            "kze",
+                            "tre"
+                        ],
+                        "devanagari": [
+                            "कुरु",
+                            "क्षे",
+                            "त्रे"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "ku",
+                            "rukze",
+                            "atre"
+                        ],
+                        "devanagari": [
+                            "कु",
+                            "रुक्षे",
+                            "अत्रे"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "समवेता",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "sam",
+                            "avetA"
+                        ],
+                        "devanagari": [
+                            "सम्",
+                            "अवेता"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "sama",
+                            "vetA"
+                        ],
+                        "devanagari": [
+                            "सम",
+                            "वेता"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "sam",
+                            "avet",
+                            "A"
+                        ],
+                        "devanagari": [
+                            "सम्",
+                            "अवेत्",
+                            "आ"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "sas",
+                            "ma",
+                            "vetA"
+                        ],
+                        "devanagari": [
+                            "सस्",
+                            "म",
+                            "वेता"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "युयुत्सवः",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "yu",
+                            "yud",
+                            "savas"
+                        ],
+                        "devanagari": [
+                            "यु",
+                            "युद्",
+                            "सवस्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "yu",
+                            "yut",
+                            "savas"
+                        ],
+                        "devanagari": [
+                            "यु",
+                            "युत्",
+                            "सवस्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "yu",
+                            "yud",
+                            "sas",
+                            "vas"
+                        ],
+                        "devanagari": [
+                            "यु",
+                            "युद्",
+                            "सस्",
+                            "वस्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "yu",
+                            "yut",
+                            "sas",
+                            "vas"
+                        ],
+                        "devanagari": [
+                            "यु",
+                            "युत्",
+                            "सस्",
+                            "वस्"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "मामकाः",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "mAs",
+                            "makAs"
+                        ],
+                        "devanagari": [
+                            "मास्",
+                            "मकास्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "mAma",
+                            "kAs"
+                        ],
+                        "devanagari": [
+                            "माम",
+                            "कास्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "mA",
+                            "AmakAs"
+                        ],
+                        "devanagari": [
+                            "मा",
+                            "आमकास्"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "ma",
+                            "AmakAs"
+                        ],
+                        "devanagari": [
+                            "म",
+                            "आमकास्"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "पाण्डवाश्चैव",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "pARqavAs",
+                            "ca",
+                            "Eva"
+                        ],
+                        "devanagari": [
+                            "पाण्डवास्",
+                            "च",
+                            "ऐव"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "pARqavAs",
+                            "cA",
+                            "Eva"
+                        ],
+                        "devanagari": [
+                            "पाण्डवास्",
+                            "चा",
+                            "ऐव"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "pARqavAs",
+                            "ca",
+                            "eva"
+                        ],
+                        "devanagari": [
+                            "पाण्डवास्",
+                            "च",
+                            "एव"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "pARqavAs",
+                            "cA",
+                            "eva"
+                        ],
+                        "devanagari": [
+                            "पाण्डवास्",
+                            "चा",
+                            "एव"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "pARqavA",
+                            "as",
+                            "ca",
+                            "Eva"
+                        ],
+                        "devanagari": [
+                            "पाण्डवा",
+                            "अस्",
+                            "च",
+                            "ऐव"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "किमकुर्वत",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "kim",
+                            "akurvata"
+                        ],
+                        "devanagari": [
+                            "किम्",
+                            "अकुर्वत"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kim",
+                            "akurva",
+                            "ta"
+                        ],
+                        "devanagari": [
+                            "किम्",
+                            "अकुर्व",
+                            "त"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kim",
+                            "a",
+                            "kurvat",
+                            "a"
+                        ],
+                        "devanagari": [
+                            "किम्",
+                            "अ",
+                            "कुर्वत्",
+                            "अ"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kim",
+                            "a",
+                            "kus",
+                            "vata"
+                        ],
+                        "devanagari": [
+                            "किम्",
+                            "अ",
+                            "कुस्",
+                            "वत"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "kim",
+                            "a",
+                            "kurU",
+                            "ata"
+                        ],
+                        "devanagari": [
+                            "किम्",
+                            "अ",
+                            "कुरू",
+                            "अत"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            },
+            {
+                "original_token": "सञ्जय",
+                "status": "candidates_found",
+                "candidates": [
+                    {
+                        "slp1": [
+                            "sam",
+                            "jaya"
+                        ],
+                        "devanagari": [
+                            "सम्",
+                            "जय"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "san",
+                            "jaya"
+                        ],
+                        "devanagari": [
+                            "सन्",
+                            "जय"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "sam",
+                            "ja",
+                            "ya"
+                        ],
+                        "devanagari": [
+                            "सम्",
+                            "ज",
+                            "य"
+                        ],
+                        "review_status": "unverified"
+                    },
+                    {
+                        "slp1": [
+                            "san",
+                            "ja",
+                            "ya"
+                        ],
+                        "devanagari": [
+                            "सन्",
+                            "ज",
+                            "य"
+                        ],
+                        "review_status": "unverified"
+                    }
+                ]
+            }
+        ]
+    }
+]

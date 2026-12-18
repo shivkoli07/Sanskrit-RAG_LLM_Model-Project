@@ -1,0 +1,408 @@
+
+{
+  "dataset_name": "Bhagavad Gita Expanded Retrieval Evaluation",
+  "version": "2.0",
+  "description": "50-case multilingual benchmark for Bhagavad Gita retrieval",
+  "evaluation_cases": [
+    {
+      "id": "EN001",
+      "language": "English",
+      "query": "What does the Gita teach about performing actions without attachment?",
+      "expected_references": [{"chapter": 2, "verse": 47}, {"chapter": 3, "verse": 19}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN002",
+      "language": "English",
+      "query": "How can a person control the restless mind?",
+      "expected_references": [{"chapter": 6, "verse": 26}, {"chapter": 6, "verse": 35}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN003",
+      "language": "English",
+      "query": "What does Krishna say about the immortality of the soul?",
+      "expected_references": [{"chapter": 2, "verse": 20}, {"chapter": 2, "verse": 23}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN004",
+      "language": "English",
+      "query": "What does the Gita teach about performing one's duty?",
+      "expected_references": [{"chapter": 2, "verse": 47}, {"chapter": 3, "verse": 8}, {"chapter": 3, "verse": 19}, {"chapter": 18, "verse": 47}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN005",
+      "language": "English",
+      "query": "What is the meaning of yoga according to the Gita?",
+      "expected_references": [{"chapter": 2, "verse": 48}, {"chapter": 6, "verse": 23}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN006",
+      "language": "English",
+      "query": "How does devotion help a person reach Krishna?",
+      "expected_references": [{"chapter": 9, "verse": 22}, {"chapter": 12, "verse": 6}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN007",
+      "language": "English",
+      "query": "What qualities make a person dear to Krishna?",
+      "expected_references": [{"chapter": 12, "verse": 13}, {"chapter": 12, "verse": 14}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN008",
+      "language": "English",
+      "query": "What does the Gita say about anger?",
+      "expected_references": [{"chapter": 2, "verse": 62}, {"chapter": 2, "verse": 63}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN009",
+      "language": "English",
+      "query": "What are the characteristics of a person with steady wisdom?",
+      "expected_references": [{"chapter": 2, "verse": 54}, {"chapter": 2, "verse": 55}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN010",
+      "language": "English",
+      "query": "What does Krishna teach about equality in success and failure?",
+      "expected_references": [{"chapter": 2, "verse": 48}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN011",
+      "language": "English",
+      "query": "What is the importance of knowledge in the Gita?",
+      "expected_references": [{"chapter": 4, "verse": 38}, {"chapter": 4, "verse": 39}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "EN012",
+      "language": "English",
+      "query": "How can a person attain peace?",
+      "expected_references": [{"chapter": 2, "verse": 66}, {"chapter": 5, "verse": 29}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI001",
+      "language": "Hindi",
+      "query": "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?",
+      "expected_references": [{"chapter": 2, "verse": 47}, {"chapter": 3, "verse": 19}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI002",
+      "language": "Hindi",
+      "query": "मनुष्य को शांति कैसे प्राप्त हो सकती है?",
+      "expected_references": [{"chapter": 2, "verse": 66}, {"chapter": 5, "verse": 29}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI003",
+      "language": "Hindi",
+      "query": "भगवद्गीता के अध्याय 2 के श्लोक 47 में क्या कहा गया है?",
+      "expected_references": [{"chapter": 2, "verse": 47}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "HI004",
+      "language": "Hindi",
+      "query": "मन को स्थिर और नियंत्रित कैसे किया जा सकता है?",
+      "expected_references": [{"chapter": 6, "verse": 26}, {"chapter": 6, "verse": 35}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI005",
+      "language": "Hindi",
+      "query": "आत्मा को अमर क्यों कहा गया है?",
+      "expected_references": [{"chapter": 2, "verse": 20}, {"chapter": 2, "verse": 23}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI006",
+      "language": "Hindi",
+      "query": "भगवान कृष्ण के अनुसार सच्चा भक्त कैसा होता है?",
+      "expected_references": [{"chapter": 12, "verse": 13}, {"chapter": 12, "verse": 14}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI007",
+      "language": "Hindi",
+      "query": "क्रोध से मनुष्य की बुद्धि पर क्या प्रभाव पड़ता है?",
+      "expected_references": [{"chapter": 2, "verse": 62}, {"chapter": 2, "verse": 63}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI008",
+      "language": "Hindi",
+      "query": "समभाव का क्या महत्व है?",
+      "expected_references": [{"chapter": 2, "verse": 48}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI009",
+      "language": "Hindi",
+      "query": "ज्ञान प्राप्त करने का महत्व क्या है?",
+      "expected_references": [{"chapter": 4, "verse": 38}, {"chapter": 4, "verse": 39}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI010",
+      "language": "Hindi",
+      "query": "मनुष्य को अपने कर्तव्य का पालन कैसे करना चाहिए?",
+      "expected_references": [{"chapter": 3, "verse": 8}, {"chapter": 18, "verse": 47}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI011",
+      "language": "Hindi",
+      "query": "योग का वास्तविक अर्थ क्या है?",
+      "expected_references": [{"chapter": 2, "verse": 48}, {"chapter": 6, "verse": 23}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "HI012",
+      "language": "Hindi",
+      "query": "भक्ति के द्वारा भगवान को कैसे प्राप्त किया जा सकता है?",
+      "expected_references": [{"chapter": 9, "verse": 22}, {"chapter": 12, "verse": 6}],
+      "question_type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "SA001",
+      "language": "Sanskrit",
+      "query": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
+      "expected_references": [{"chapter": 2, "verse": 47}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA002",
+      "language": "Sanskrit",
+      "query": "न जायते म्रियते वा कदाचित्",
+      "expected_references": [{"chapter": 2, "verse": 20}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA003",
+      "language": "Sanskrit",
+      "query": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत",
+      "expected_references": [{"chapter": 4, "verse": 7}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA004",
+      "language": "Sanskrit",
+      "query": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज",
+      "expected_references": [{"chapter": 18, "verse": 66}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA005",
+      "language": "Sanskrit",
+      "query": "वासांसि जीर्णानि यथा विहाय",
+      "expected_references": [{"chapter": 2, "verse": 22}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA006",
+      "language": "Sanskrit",
+      "query": "योगस्थः कुरु कर्माणि",
+      "expected_references": [{"chapter": 2, "verse": 48}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA007",
+      "language": "Sanskrit",
+      "query": "उद्धरेदात्मनात्मानं",
+      "expected_references": [{"chapter": 6, "verse": 5}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA008",
+      "language": "Sanskrit",
+      "query": "श्रद्धावान् लभते ज्ञानम्",
+      "expected_references": [{"chapter": 4, "verse": 39}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA009",
+      "language": "Sanskrit",
+      "query": "अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते",
+      "expected_references": [{"chapter": 10, "verse": 8}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA010",
+      "language": "Sanskrit",
+      "query": "पत्रं पुष्पं फलं तोयं",
+      "expected_references": [{"chapter": 9, "verse": 26}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA011",
+      "language": "Sanskrit",
+      "query": "समोऽहं सर्वभूतेषु",
+      "expected_references": [{"chapter": 9, "verse": 29}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "SA012",
+      "language": "Sanskrit",
+      "query": "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते",
+      "expected_references": [{"chapter": 4, "verse": 38}],
+      "question_type": "exact_verse",
+      "answerable": true
+    },
+    {
+      "id": "REF001",
+      "language": "English",
+      "query": "Explain Bhagavad Gita chapter 3 verse 8.",
+      "expected_references": [{"chapter": 3, "verse": 8}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "REF002",
+      "language": "English",
+      "query": "Find chapter 6 verse 35.",
+      "expected_references": [{"chapter": 6, "verse": 35}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "REF003",
+      "language": "Hindi",
+      "query": "अध्याय 12 का श्लोक 13 बताइए।",
+      "expected_references": [{"chapter": 12, "verse": 13}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "REF004",
+      "language": "Hindi",
+      "query": "अध्याय 5 के श्लोक 29 का अर्थ बताइए।",
+      "expected_references": [{"chapter": 5, "verse": 29}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "REF005",
+      "language": "English",
+      "query": "What is taught in chapter 18 verse 66?",
+      "expected_references": [{"chapter": 18, "verse": 66}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "REF006",
+      "language": "English",
+      "query": "Retrieve chapter 9 verse 26.",
+      "expected_references": [{"chapter": 9, "verse": 26}],
+      "question_type": "exact_reference",
+      "answerable": true
+    },
+    {
+      "id": "OUT001",
+      "language": "English",
+      "query": "What is the capital of France?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT002",
+      "language": "English",
+      "query": "Who invented the telephone?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT003",
+      "language": "English",
+      "query": "Explain the laws of thermodynamics.",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT004",
+      "language": "English",
+      "query": "What is the current stock price of Apple?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT005",
+      "language": "Hindi",
+      "query": "भारत की राजधानी क्या है?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT006",
+      "language": "Hindi",
+      "query": "कंप्यूटर में ऑपरेटिंग सिस्टम क्या होता है?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT007",
+      "language": "English",
+      "query": "Who won the latest cricket world cup?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "OUT008",
+      "language": "Hindi",
+      "query": "आज मुंबई में मौसम कैसा है?",
+      "expected_references": [],
+      "question_type": "out_of_scope",
+      "answerable": false
+    }
+  ]
+}

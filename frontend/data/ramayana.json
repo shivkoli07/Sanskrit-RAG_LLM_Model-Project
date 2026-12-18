@@ -1,0 +1,155 @@
+{
+  "title": "Ramayana",
+  "sanskrit_subtitle": "श्रीमद्वाल्मीकिरामायणम् • The Adikavya (First Epic)",
+  "banner_image": "assets/books/ramayana/main_image.jpg",
+  "shlokas_dataset_path": "data/Valmiki_Ramayan_Shlokas.json",
+  "total_kandas": 7,
+  "sanskrit_intro": "महर्षिणा वाल्मीकिना विरचितम् रामायणम् सप्तसु काण्डेषु विभक्तम् अस्ति। अत्र प्रत्येकस्य काण्डस्य संक्षिप्तः सारः प्रस्तूयते—",
+  "overview": [
+    "Composed by Maharshi Valmiki in classical Sanskrit verse, the Ramayana is revered as the Adikavya (the first poetic epic) and stands as one of the foundational pillars of Indian literature and dharma. Spanning 24,000 shlokas across seven books known as Kandas, it chronicles the life, virtues, trials, and triumphs of Prince Rama of Ayodhya—the embodiment of righteousness (Maryada Purushottama).",
+    "When palace intrigue forces Rama into a fourteen-year forest exile on the eve of his coronation, he accepts his father King Dasharatha's word without resentment, accompanied by his devoted wife Sita and loyal brother Lakshmana. Their peaceful forest life shatters when Ravana, the ten-headed demon king of Lanka, abducts Sita, triggering an epic quest across the Indian subcontinent.",
+    "Forming a sacred alliance with the Vanara king Sugriva and the mighty devotee Hanuman, Rama crosses the ocean to Lanka, defeats Ravana in a cataclysmic war, and restores dharma. Beyond its sweeping narrative, the Ramayana serves as an enduring Sanskrit scripture on ideal kinship, duty, devotion, governance, and the triumph of truth over ego."
+  ],
+  "kandas": [
+    {
+      "number": 1,
+      "dataset_kanda_name": "Bala Kanda",
+      "sanskrit_name": "Bāla Kāṇḍam",
+      "devanagari_name": "बालकाण्डम्",
+      "english_name": "The Book of Youth & Marriage to Sita",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_1.1.jpg", "caption": "Birth of Rama & Brothers in Ayodhya" },
+        { "src": "assets/books/ramayana/kanda_1.2.jpg", "caption": "Protecting Sage Vishwamitra's Yajna" },
+        { "src": "assets/books/ramayana/kanda_1.3.jpg", "caption": "Breaking Shiva's Bow & Sita Swayamvara" }
+      ],
+      "summary": [
+        "Bala Kanda opens on the banks of the Tamasa River, where Sage Valmiki inquires of Narada whether a truly virtuous, courageous, and righteous human being exists in the world. Narada recounts the noble character and life of Prince Rama of Ayodhya, and upon witnessing a hunter strike down a Krauncha bird, Valmiki spontaneously utters the first metrical shloka, receiving Lord Brahma's blessing to compose the entire Ramayana.",
+        "In the prosperous kingdom of Kosala, King Dasharatha of Ayodhya performs the sacred Putrakameshti Yajna, resulting in the divine birth of four sons: Rama (to Kausalya), Bharata (to Kaikeyi), and the twins Lakshmana and Shatrughna (to Sumitra). Raised in Vedic wisdom and martial arts under Sage Vasishtha, Rama and Lakshmana are soon invited by Sage Vishwamitra to guard his forest hermitage, where Rama slays the fierce demoness Tataka, defeats Subahu, and masters celestial astras.",
+        "Journeying onward to Mithila, Rama liberates Ahalya from her curse and attends King Janaka's royal court. There, before assembled monarchs, Rama effortlessly lifts, strings, and breaks Pinaka—the mighty bow of Lord Shiva—winning the hand of Princess Sita in a grand wedding that unites the royal houses of Ayodhya and Videha."
+      ],
+      "sanskrit_summary": "अयोध्यायाः नृपः दशरथः पुत्रकामेष्टियज्ञं करोति, येन तस्य चत्वारः पुत्राः—रामः, भरतः, लक्ष्मणः, शत्रुघ्नश्च जायन्ते। महर्षिः विश्वामित्रः यज्ञरक्षणार्थं रामलक्ष्मणौ वनं नयति, यत्र रामः ताटकां सुबाहुं च हन्ति। ततः मिथिलायां रामः शिवधनुः भङ्क्त्वा जनकनन्दिनीं सीतां परिणयति।",
+      "iast_summary": "Ayodhyāyāḥ nṛpaḥ Daśarathaḥ putrakāmeṣṭiyajñaṃ karoti, yena tasya catvāraḥ putrāḥ—Rāmaḥ, Bharataḥ, Lakṣmaṇaḥ, Śatrughnaśca jāyante. Maharṣiḥ Viśvāmitraḥ yajñarakṣaṇārthaṃ Rāmalakṣmaṇau vanaṃ nayati, yatra Rāmaḥ Tāṭakāṃ Subāhuṃ ca hanti. Tataḥ Mithilāyāṃ Rāmaḥ Śivadhanuḥ bhaṅktvā Janakanandinīṃ Sītāṃ pariṇayati.",
+      "english_summary": "King Dasharatha of Ayodhya performs the Putrakameshti Yajna, through which his four sons—Rama, Bharata, Lakshmana, and Shatrughna—are born. Sage Vishwamitra takes Rama and Lakshmana to the forest to protect his sacred sacrifice, where Rama slays the demons Tataka and Subahu. Thereafter, in Mithila, Rama breaks Lord Shiva's divine bow and marries Janaka's daughter, Sita."
+    },
+    {
+      "number": 2,
+      "dataset_kanda_name": "Ayodhya Kanda",
+      "sanskrit_name": "Ayodhyā Kāṇḍam",
+      "devanagari_name": "अयोध्याकाण्डम्",
+      "english_name": "Coronation Plans, Exile & Bharata's Devotion",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_2.1.jpg", "caption": "Coronation Preparations & Kaikeyi's Two Boons" },
+        { "src": "assets/books/ramayana/kanda_2.2.jpg", "caption": "Rama, Sita & Lakshmana Departing for Exile" },
+        { "src": "assets/books/ramayana/kanda_2.3.jpg", "caption": "Bharata Receiving Rama's Padukas at Chitrakuta" }
+      ],
+      "summary": [
+        "Twelve years after his marriage, King Dasharatha decides to crown his eldest and universally beloved son Rama as Yuvaraja (crown prince), filling Ayodhya with festive joy. However, swayed by the manipulative counsel of her maid Manthara, Queen Kaikeyi retreats to the anger chamber and demands that Dasharatha honor two ancient boons—banishing Rama to the Dandaka forest for fourteen years and crowning her own son Bharata instead.",
+        "Bound by his sacred vow of truthfulness, Dasharatha collapses in agony, while Rama accepts the decree with complete serenity to uphold his father's honor. Refusing to stay behind in royal comfort, Sita and Lakshmana insist on accompanying Rama; aided across the Ganga by the Nishada chief Guha and guided by Sage Bharadvaja, they build a peaceful leaf hermitage on Chitrakuta Mountain, while Dasharatha passes away in Ayodhya grieving for Rama.",
+        "Returning from his maternal uncle's kingdom to discover the tragedy, Bharata fiercely rebukes Kaikeyi, refuses the throne, and journeys to Chitrakuta with the citizens of Ayodhya to beg Rama to return. When Rama declines to break his father's command, Bharata places Rama's sacred wooden sandals (Padukas) upon the royal throne and governs the kingdom from Nandigrama purely as Rama's humble regent."
+      ],
+      "sanskrit_summary": "रामस्य यौवराज्याभिषेकस्य समये कैकेयी दशरथात् द्वौ वरौ याचते, ययोः अनुसारं रामस्य चतुर्दशवर्षाणि वनवासः भरतस्य च राज्यप्राप्तिः भवति। पितुः सत्यरक्षणाय रामः सीतया लक्ष्मणेन च सह वनं गच्छति, पुत्रवियोगेन च दशरथः प्राणान् त्यजति। भरतः वनं गत्वा रामं प्रत्यानेतुं प्रयतते, किन्तु रामस्य अस्वीकारे सति तस्य पादुके सिंहासने स्थापयित्वा राज्यं पालयति।",
+      "iast_summary": "Rāmasya yauvarājyābhiṣekasya samaye Kaikeyī Daśarathāt dvau varau yācate, yayoḥ anusāraṃ Rāmasya caturdaśavarṣāṇi vanavāsaḥ Bharatasya ca rājyaprāptiḥ bhavati. Pituḥ satyarakṣaṇāya Rāmaḥ Sītayā Lakṣmaṇena ca saha vanaṃ gacchati, putraviyogena ca Daśarathaḥ prāṇān tyajati. Bharataḥ vanaṃ gatvā Rāmaṃ pratyānetuṃ prayatate, kintu Rāmasya asvīkāre sati tasya pāduke siṃhāsane sthāpayitvā rājyaṃ pālayati.",
+      "english_summary": "At the time of Rama's coronation as crown prince, Kaikeyi asks Dasharatha for two boons, stipulating fourteen years of forest exile for Rama and the kingdom for Bharata. To uphold his father's truthfulness, Rama departs for the forest with Sita and Lakshmana, and Dasharatha gives up his life out of grief from separation from his son. Bharata goes to the forest to bring Rama back, but upon Rama's refusal, places Rama's sandals on the throne and governs the kingdom as his regent."
+    },
+    {
+      "number": 3,
+      "dataset_kanda_name": "Aranya Kanda",
+      "sanskrit_name": "Araṇya Kāṇḍam",
+      "devanagari_name": "अरण्यकाण्डम्",
+      "english_name": "Forest Life & Ravana Abducting Sita",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_3.1.jpg", "caption": "Life at Panchavati & Sage Agastya's Blessing" },
+        { "src": "assets/books/ramayana/kanda_3.2.jpg", "caption": "Maricha as the Illusory Golden Deer" },
+        { "src": "assets/books/ramayana/kanda_3.3.jpg", "caption": "Ravana Abducting Sita & Jatayu's Sacrifice" }
+      ],
+      "summary": [
+        "Departing Chitrakuta to avoid distracting visitors from Ayodhya, Rama, Sita, and Lakshmana enter the dense Dandaka forest, visiting the hermitages of Sages Atri, Anasuya, Sharabhanga, Sutikshna, and Agastya, who bestows divine weapons upon Rama. Following Agastya's counsel, they establish a serene dwelling at Panchavati along the banks of the Godavari River.",
+        "Their peaceful life is shattered when Ravana's sister Shurpanakha becomes infatuated with Rama, attacks Sita in jealousy, and has her nose and ears severed by Lakshmana. In retaliation, the demon generals Khara, Dushana, and Trishiras march on Panchavati with fourteen thousand warriors, all of whom Rama single-handedly defeats.",
+        "Infuriated and captivated by accounts of Sita's beauty, Ravana coerces the shape-shifting demon Maricha into assuming the form of an enchanting golden deer to lure Rama—and subsequently Lakshmana—away from the hut. Disguised as a wandering mendicant, Ravana abducts Sita in his aerial chariot and mortally wounds the heroic vulture king Jatayu, who fights valiantly in the sky to rescue her."
+      ],
+      "sanskrit_summary": "वनवासे रामः ऋषीन् राक्षसेभ्यः रक्षति, पञ्चवट्यां च लक्ष्मणः शूर्पणखायाः नासिकाकर्णौ छिनत्ति। क्रुद्धः लङ्काधिपतिः रावणः मारीचस्य साहाय्येन स्वर्णमृगरूपं धृत्वा सीतायाः अपहरणं करोति। मार्गे जटायुः सीतां रक्षितुं रावणं युध्यते, किन्तु सः रावणस्य प्रहारेण आहतः भवति।",
+      "iast_summary": "Vanavāse Rāmaḥ ṛṣīn rākṣasebhyaḥ rakṣati, Pañcavaṭyāṃ ca Lakṣmaṇaḥ Śūrpaṇakhāyāḥ nāsikākarṇau chinatti. Kruddhaḥ Laṅkādhipatiḥ Rāvaṇaḥ Mārīcasya sāhāyyena svarṇamṛgarūpaṃ dhṛtvā Sītāyāḥ apaharaṇaṃ karoti. Mārge Jaṭāyuḥ Sītāṃ rakṣituṃ Rāvaṇaṃ yudhyate, kintu saḥ Rāvaṇasya prahāreṇa āhataḥ bhavati.",
+      "english_summary": "During the forest exile, Rama protects the sages from demons, and at Panchavati Lakshmana cuts off Shurpanakha's nose and ears. Enraged, Ravana, the lord of Lanka, takes the help of Maricha disguised as a golden deer and abducts Sita. Along the way, Jatayu fights Ravana to rescue Sita, but is mortally wounded by Ravana's blow."
+    },
+    {
+      "number": 4,
+      "dataset_kanda_name": "Kishkindha Kanda",
+      "sanskrit_name": "Kiṣkindhā Kāṇḍam",
+      "devanagari_name": "किष्किन्धाकाण्डम्",
+      "english_name": "Alliance with Sugriva & Hanuman, and Search for Sita",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_4.1.jpg", "caption": "Rama Meeting Hanuman & Sugriva at Rishyamuka" },
+        { "src": "assets/books/ramayana/kanda_4.2.jpg", "caption": "Crowning of Sugriva in Kishkindha" },
+        { "src": "assets/books/ramayana/kanda_4.3.jpg", "caption": "Sampati Pointing Toward Lanka at the Ocean Shore" }
+      ],
+      "summary": [
+        "Devastated by Sita's disappearance, Rama and Lakshmana learn from the dying Jatayu that Ravana fled southward, and after freeing Kabandha and accepting the devoted hospitality of Shabari at Lake Pampa, they reach Rishyamuka Mountain. There, they meet the wise and eloquent Hanuman, who introduces them to the exiled Vanara prince Sugriva, forging a sacred pact of mutual aid witnessed by fire.",
+        "Fulfilling his promise, Rama slays Sugriva's tyrannical elder brother Vali and restores Sugriva to the throne of Kishkindha. Following the four-month monsoon season, Sugriva mobilizes vast Vanara search parties in all four directions to locate Sita, entrusting Rama's personal signet ring to Hanuman.",
+        "While the northern, eastern, and western parties return empty-handed, the southern contingent—led by Prince Angada, Jambavan, and Hanuman—reaches the southern ocean shore in despair. There, Jatayu's elder brother Sampati reveals that his keen vulture vision sees Sita held captive across the sea in Lanka, prompting Jambavan to awaken Hanuman to his forgotten divine powers."
+      ],
+      "sanskrit_summary": "सीताम् अन्विषन् रामः ऋष्यमूकपर्वते हनूमता सुग्रीवेण च मिलति, सुग्रीवेण सह मैत्रीं च करोति। रामः सुग्रीवस्य भ्रातरं बालिनं हत्वा सुग्रीवं किष्किन्धायाः राजानं करोति। ततः सुग्रीवः सीतायाः अन्वेषणार्थं चतसृषु दिक्षु वानरसेनां प्रेषयति।",
+      "iast_summary": "Sītām anviṣan Rāmaḥ Ṛṣyamūkaparvate Hanūmatā Sugrīveṇa ca milati, Sugrīveṇa saha maitrīṃ ca karoti. Rāmaḥ Sugrīvasya bhrātaraṃ Bālinaṃ hatvā Sugrīvaṃ Kiṣkindhāyāḥ rājānaṃ karoti. Tataḥ Sugrīvaḥ Sītāyāḥ anveṣaṇārthaṃ catasṛṣu dikṣu vānarasenāṃ preṣayati.",
+      "english_summary": "While searching for Sita, Rama meets Hanuman and Sugriva at Rishyamuka Mountain and forms a sacred friendship with Sugriva. Rama slays Sugriva's brother Vali and installs Sugriva as the king of Kishkindha. Thereafter, Sugriva dispatches the Vanara army in all four directions in search of Sita."
+    },
+    {
+      "number": 5,
+      "dataset_kanda_name": "Sundara Kanda",
+      "sanskrit_name": "Sundara Kāṇḍam",
+      "devanagari_name": "सुन्दरकाण्डम्",
+      "english_name": "Hanuman's Leap to Lanka & Finding Sita",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_5.1.jpg", "caption": "Hanuman's Mighty Leap Across the Ocean" },
+        { "src": "assets/books/ramayana/kanda_5.2.jpg", "caption": "Hanuman Presenting Rama's Ring in Ashoka Vatika" },
+        { "src": "assets/books/ramayana/kanda_5.3.jpg", "caption": "Lanka Dahan & Return with Sita's Chudamani" }
+      ],
+      "summary": [
+        "Sundara Kanda—the heart of the Ramayana—celebrates the unmatched devotion, wisdom, and courage of Hanuman as he ascends Mount Mahendra and leaps across the hundred-yojana ocean toward Lanka, overcoming Mount Mainaka, Surasa, and the shadow-seizing demoness Simhika. Entering the golden fortress by night, he searches Ravana's palaces before discovering Sita sitting beneath a Shimshupa tree in the Ashoka Vatika, guarded by fierce rakshasis.",
+        "After witnessing Sita steadfastly reject Ravana's threats and temptations, Hanuman gently chants Rama's glories, reveals himself, and presents Rama's signet ring to dispel her doubts. Overjoyed, Sita blesses Hanuman and gives him her radiant crest jewel (Chudamani) to carry back to Rama as proof of their meeting.",
+        "To announce Rama's impending arrival to Ravana, Hanuman uproots the Ashoka grove, defeats Ravana's commanders and son Akshakumara, and allows Indrajit's Brahmastra to bind him so he can deliver Rama's stern counsel in Ravana's court. When Ravana orders Hanuman's tail set ablaze, Hanuman breaks free, burns the palaces of Lanka while sparing Sita, and leaps back across the ocean to bring Rama the joyful news."
+      ],
+      "sanskrit_summary": "महाबलः हनूमान् शतयोजनविस्तृतं समुद्रं लङ्घयित्वा लङ्कापुरीं प्रविशति। सः अशोकवनिकायां दुःखितां सीतां दृष्ट्वा तस्यै रामस्य अङ्गुलीयकं ददाति, तस्याः चूडामणिं च गृह्णाति। ततः हनूमान् राक्षसैः सह युद्धं कृत्वा लङ्कां दहति, प्रत्यागम्य च रामाय सीतायाः कुशलवार्तां निवेदयति।",
+      "iast_summary": "Mahābalaḥ Hanūmān śatayojanavistṛtaṃ samudraṃ laṅghayitvā Laṅkāpurīṃ praviśati. Saḥ Aśokavanikāyāṃ duḥkhitāṃ Sītāṃ dṛṣṭvā tasyai Rāmasya aṅgulīyakaṃ dadāti, tasyāḥ cūḍāmaṇiṃ ca gṛhṇāti. Tataḥ Hanūmān rākṣasaiḥ saha yuddhaṃ kṛtvā Laṅkāṃ dahati, pratyāgamya ca Rāmāya Sītāyāḥ kuśalavārtāṃ nivedayati.",
+      "english_summary": "The mighty Hanuman leaps across the hundred-yojana wide ocean and enters the city of Lanka. Seeing the sorrowful Sita in the Ashoka grove, he gives her Rama's signet ring and receives her crest jewel (Chudamani). Thereafter, Hanuman battles the demons, sets Lanka ablaze, and upon returning conveys news of Sita's well-being to Rama."
+    },
+    {
+      "number": 6,
+      "dataset_kanda_name": "Yuddha Kanda",
+      "sanskrit_name": "Yuddha Kāṇḍam",
+      "devanagari_name": "युद्धकाण्डम्",
+      "english_name": "The War Against Ravana & Rama's Return to Ayodhya",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_6.1.jpg", "caption": "Building Nala Setu Across the Ocean" },
+        { "src": "assets/books/ramayana/kanda_6.2.jpg", "caption": "Hanuman Carrying Sanjeevani & Battle of Lanka" },
+        { "src": "assets/books/ramayana/kanda_6.3.jpg", "caption": "Slaying of Ravana & Rama Pattabhishekam in Ayodhya" }
+      ],
+      "summary": [
+        "Marching southward with the vast Vanara army to the ocean shore, Rama grants shelter to Ravana's righteous younger brother Vibhishana, who abandons Lanka after Ravana refuses his plea to return Sita. With the blessing of Samudra (the Ocean Lord), the Vanara architect Nala constructs a magnificent stone bridge (Nala Setu / Rama Setu) across the sea, enabling the army to besiege Lanka.",
+        "A cataclysmic war unfolds in which mighty warriors such as Prahasta and the gigantic Kumbhakarna fall to Rama, while Lakshmana slays Ravana's invincible son Indrajit (Meghanada). When Lakshmana and the Vanaras are struck down by Indrajit's weapon, Hanuman flies to the Himalayas and carries back the entire Dronagiri peak bearing the life-restoring Sanjeevani herb.",
+        "Initiated into the sacred Aditya Hridayam hymn by Sage Agastya, Rama confronts Ravana in a final duel and pierces his heart with the divine Brahmastra. Vibhishana is crowned king of Lanka, Sita proves her spotless purity through the Agni Pariksha, and upon completing fourteen years of exile, Rama returns to Ayodhya aboard the Pushpaka Vimana to be crowned king amid universal celebration."
+      ],
+      "sanskrit_summary": "रामः वानरसेनया सह समुद्रोपरि नलसेतुं निर्माय लङ्कां प्राप्नोति, यत्र रावणस्य अनुजः विभीषणः रामस्य शरणं गच्छति। घोरयुद्धे लक्ष्मणः मेघनादं हन्ति, रामश्च कुम्भकर्णं रावणं च दिव्यास्त्रैः निहन्ति। अग्निपरीक्षायाः अनन्तरं रामः सीतया लक्ष्मणेन च सह पुष्पकविमानेन अयोध्यां प्रत्यागच्छति, यत्र तस्य पट्टाभिषेकः भवति।",
+      "iast_summary": "Rāmaḥ vānarasenayā saha samudropari Nalasetuṃ nirmāya Laṅkāṃ prāpnoti, yatra Rāvaṇasya anujaḥ Vibhīṣaṇaḥ Rāmasya śaraṇaṃ gacchati. Ghorayuddhe Lakṣmaṇaḥ Meghanādaṃ hanti, Rāmaśca Kumbhakarṇaṃ Rāvaṇaṃ ca divyāstraiḥ nihanti. Agniparīkṣāyāḥ anantaraṃ Rāmaḥ Sītayā Lakṣmaṇena ca saha Puṣpakavimānena Ayodhyāṃ pratyāgacchati, yatra tasya paṭṭābhiṣekaḥ bhavati.",
+      "english_summary": "With the Vanara army, Rama builds the Nala Setu bridge across the ocean and reaches Lanka, where Ravana's younger brother Vibhishana takes refuge in Rama. In the fierce war, Lakshmana slays Meghanada (Indrajit), and Rama strikes down Kumbhakarna and Ravana with celestial weapons. After the Agni Pariksha, Rama returns to Ayodhya with Sita and Lakshmana aboard the Pushpaka Vimana, where his royal coronation takes place."
+    },
+    {
+      "number": 7,
+      "dataset_kanda_name": "Uttara Kanda",
+      "sanskrit_name": "Uttara Kāṇḍam",
+      "devanagari_name": "उत्तरकाण्डम्",
+      "english_name": "Rama's Reign, Lava & Kusha, and Final Departure",
+      "images": [
+        { "src": "assets/books/ramayana/kanda_7.1.jpg", "caption": "Sita at Sage Valmiki's Ashram with Lava & Kusha" },
+        { "src": "assets/books/ramayana/kanda_7.2.jpg", "caption": "Lava & Kusha Singing the Ramayana at Ashvamedha" },
+        { "src": "assets/books/ramayana/kanda_7.3.jpg", "caption": "Sita's Return to Bhumi Devi & Ascent at Sarayu" }
+      ],
+      "summary": [
+        "Uttara Kanda begins with visiting sages narrating the ancestral history of Ravana and the childhood legends of Hanuman, while Ayodhya flourishes under the golden era of Rama Rajya—free from sorrow, disease, or injustice. Yet when spies report public murmurs questioning Sita's year-long captivity in Lanka, Rama places his duty as an impartial monarch above personal happiness and painfully sends the expectant Sita into forest exile, where Sage Valmiki shelters her at his hermitage.",
+        "At Valmiki's ashram, Sita gives birth to twin sons, Lava and Kusha, whom Valmiki raises and teaches to sing the entire Ramayana in melodious Sanskrit verse. Years later, during Rama's grand Ashvamedha Yajna, the young twins captivate the royal assembly with their recitation, leading Rama to recognize his own sons.",
+        "Summoned to the court to affirm her purity one final time, Sita calls upon Mother Earth (Bhumi Devi) to bear witness to her lifelong devotion to Rama; the earth parts and receives her upon a divine throne. Having established his sons and brothers in righteous rule, Rama fulfills his earthly incarnation and enters the sacred waters of the Sarayu River to return to his eternal abode."
+      ],
+      "sanskrit_summary": "राज्यशासनकाले लोकपवादात् रामः गर्भवतीं सीतां वाल्मीकेः आश्रमे परित्यजति, यत्र सा लवकुशौ यमलपुत्रौ जनयति। अश्वमेधयज्ञे लवकुशौ रामायणगानं कुरुतः, येन रामः स्वपुत्रौ जानाति। अन्ते सीता धरण्यां प्रविशति, रामश्च भ्रातृभिः सह सरयूनद्यां प्रविश्य स्वधाम गच्छति।",
+      "iast_summary": "Rājyaśāsanakāle lokāpavādāt Rāmaḥ garbhavatīṃ Sītāṃ Vālmīkeḥ āśrame parityajati, yatra sā Lavakuśau yamalaputrau janayati. Aśvamedhayajñe Lavakuśau Rāmāyaṇagānaṃ kurutaḥ, yena Rāmaḥ svaputrau jānāti. Ante Sītā dharaṇyāṃ praviśati, Rāmaśca bhrātṛbhiḥ saha Sarayūnadyāṃ praviśya svadhāma gacchati.",
+      "english_summary": "During his reign, owing to public rumor, Rama leaves the pregnant Sita at Sage Valmiki's hermitage, where she gives birth to twin sons, Lava and Kusha. At the Ashvamedha Yajna, Lava and Kusha sing the Ramayana, through which Rama recognizes his own sons. In the end, Sita enters Mother Earth, and Rama, entering the Sarayu River along with his brothers, departs to his divine abode."
+    }
+  ]
+}

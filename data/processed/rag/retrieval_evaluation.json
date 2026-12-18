@@ -1,0 +1,56 @@
+
+[
+  {
+    "question": "कर्मण्येवाधिकारस्ते",
+    "expected": [[2, 47]]
+  },
+  {
+    "question": "Chapter 2 Verse 47",
+    "expected": [[2, 47]]
+  },
+  {
+    "question": "What does Bhagavad Gita Chapter 2 Verse 47 teach?",
+    "expected": [[2, 47]]
+  },
+  {
+    "question": "What is Karma Yoga?",
+    "expected": [[5, 2], [3, 7], [6, 2], [3, 19], [3, 9]]
+  },
+  {
+    "question": "What does Krishna say about the fruits of action?",
+    "expected": [[2, 47], [3, 9], [3, 19], [5, 10], [18, 2]]
+  },
+  {
+    "question": "Why should a person perform their duty without attachment?",
+    "expected": [[3, 19], [3, 9], [3, 25]]
+  },
+  {
+    "question": "What is the difference between renunciation and Karma Yoga?",
+    "expected": [[5, 2], [5, 1], [6, 2]]
+  },
+ {
+  "question": "What is the nature of the eternal soul?",
+  "expected": [
+    [2, 17],
+    [2, 18],
+    [2, 20],
+    [2, 23]
+  ]
+},
+  {
+    "question": "How should a person control the mind?",
+    "expected": [[6, 26], [6, 35]]
+  },
+  {
+    "question": "Who is a person of steady wisdom?",
+    "expected": [[2, 55], [2, 56], [2, 57]]
+  },
+  {
+    "question": "Why should actions be performed as a sacrifice?",
+    "expected": [[3, 9], [4, 23], [4, 24]]
+  },
+  {
+    "question": "How can a person attain peace?",
+    "expected": [[2, 70], [5, 29]]
+  }
+]

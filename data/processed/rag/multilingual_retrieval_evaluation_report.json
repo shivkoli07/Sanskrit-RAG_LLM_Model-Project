@@ -1,0 +1,564 @@
+{
+    "evaluation_name": "Bhagavad Gita Multilingual Retrieval Evaluation",
+    "total_cases": 12,
+    "overall_metrics": {
+        "top1_accuracy": 75.0,
+        "hit_rate_at_5": 100.0,
+        "mean_reciprocal_rank": 0.8111,
+        "exact_reference_accuracy": 100.0
+    },
+    "language_metrics": {
+        "English": {
+            "total_cases": 4,
+            "top1_accuracy": 75.0,
+            "hit_rate_at_5": 100.0,
+            "mrr": 0.8333
+        },
+        "Hindi": {
+            "total_cases": 4,
+            "top1_accuracy": 50.0,
+            "hit_rate_at_5": 100.0,
+            "mrr": 0.6
+        },
+        "Sanskrit": {
+            "total_cases": 4,
+            "top1_accuracy": 100.0,
+            "hit_rate_at_5": 100.0,
+            "mrr": 1.0
+        }
+    },
+    "case_results": [
+        {
+            "id": "EN001",
+            "language": "English",
+            "query": "What does the Bhagavad Gita teach about action without attachment to results?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 4,
+                    "verse": 20
+                },
+                {
+                    "chapter": 6,
+                    "verse": 1
+                },
+                {
+                    "chapter": 18,
+                    "verse": 11
+                },
+                {
+                    "chapter": 18,
+                    "verse": 23
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 6,
+                    "verse": 1
+                },
+                {
+                    "chapter": 4,
+                    "verse": 20
+                },
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 18,
+                    "verse": 23
+                },
+                {
+                    "chapter": 18,
+                    "verse": 11
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "EN002",
+            "language": "English",
+            "query": "How can a person control the mind?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 60
+                },
+                {
+                    "chapter": 2,
+                    "verse": 61
+                },
+                {
+                    "chapter": 6,
+                    "verse": 12
+                },
+                {
+                    "chapter": 6,
+                    "verse": 26
+                },
+                {
+                    "chapter": 6,
+                    "verse": 35
+                },
+                {
+                    "chapter": 6,
+                    "verse": 36
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 2,
+                    "verse": 60
+                },
+                {
+                    "chapter": 6,
+                    "verse": 26
+                },
+                {
+                    "chapter": 2,
+                    "verse": 61
+                },
+                {
+                    "chapter": 3,
+                    "verse": 6
+                },
+                {
+                    "chapter": 6,
+                    "verse": 12
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "EN003",
+            "language": "English",
+            "query": "What does Chapter 2 Verse 47 say?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 8,
+                    "verse": 1
+                },
+                {
+                    "chapter": 2,
+                    "verse": 21
+                },
+                {
+                    "chapter": 16,
+                    "verse": 8
+                },
+                {
+                    "chapter": 2,
+                    "verse": 54
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        },
+        {
+            "id": "EN004",
+            "language": "English",
+            "query": "What does the Gita teach about performing one's duty?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 3,
+                    "verse": 8
+                },
+                {
+                    "chapter": 3,
+                    "verse": 19
+                },
+                {
+                    "chapter": 18,
+                    "verse": 47
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 18,
+                    "verse": 45
+                },
+                {
+                    "chapter": 17,
+                    "verse": 1
+                },
+                {
+                    "chapter": 3,
+                    "verse": 8
+                },
+                {
+                    "chapter": 17,
+                    "verse": 11
+                },
+                {
+                    "chapter": 8,
+                    "verse": 1
+                }
+            ],
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.3333333333333333,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "HI001",
+            "language": "Hindi",
+            "query": "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 3,
+                    "verse": 19
+                },
+                {
+                    "chapter": 4,
+                    "verse": 20
+                },
+                {
+                    "chapter": 18,
+                    "verse": 11
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 3,
+                    "verse": 5
+                },
+                {
+                    "chapter": 18,
+                    "verse": 8
+                },
+                {
+                    "chapter": 4,
+                    "verse": 12
+                },
+                {
+                    "chapter": 6,
+                    "verse": 5
+                },
+                {
+                    "chapter": 2,
+                    "verse": 47
+                }
+            ],
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.2,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "HI002",
+            "language": "Hindi",
+            "query": "मनुष्य परम शांति कैसे प्राप्त कर सकता है?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 66
+                },
+                {
+                    "chapter": 5,
+                    "verse": 24
+                },
+                {
+                    "chapter": 5,
+                    "verse": 29
+                },
+                {
+                    "chapter": 6,
+                    "verse": 28
+                },
+                {
+                    "chapter": 18,
+                    "verse": 62
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 5,
+                    "verse": 24
+                },
+                {
+                    "chapter": 13,
+                    "verse": 13
+                },
+                {
+                    "chapter": 2,
+                    "verse": 66
+                },
+                {
+                    "chapter": 6,
+                    "verse": 28
+                },
+                {
+                    "chapter": 18,
+                    "verse": 50
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "HI003",
+            "language": "Hindi",
+            "query": "अध्याय 2 का श्लोक 47 क्या कहता है?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 2,
+                    "verse": 54
+                },
+                {
+                    "chapter": 3,
+                    "verse": 3
+                },
+                {
+                    "chapter": 8,
+                    "verse": 1
+                },
+                {
+                    "chapter": 8,
+                    "verse": 2
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        },
+        {
+            "id": "HI004",
+            "language": "Hindi",
+            "query": "मन को स्थिर और नियंत्रित कैसे किया जा सकता है?",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 61
+                },
+                {
+                    "chapter": 6,
+                    "verse": 26
+                },
+                {
+                    "chapter": 6,
+                    "verse": 35
+                },
+                {
+                    "chapter": 6,
+                    "verse": 36
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 6,
+                    "verse": 10
+                },
+                {
+                    "chapter": 8,
+                    "verse": 12
+                },
+                {
+                    "chapter": 12,
+                    "verse": 8
+                },
+                {
+                    "chapter": 2,
+                    "verse": 66
+                },
+                {
+                    "chapter": 6,
+                    "verse": 26
+                }
+            ],
+            "top1_correct": false,
+            "hit_at_5": true,
+            "reciprocal_rank": 0.2,
+            "exact_reference_correct": null
+        },
+        {
+            "id": "SA001",
+            "language": "Sanskrit",
+            "query": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः",
+            "expected_references": [
+                {
+                    "chapter": 1,
+                    "verse": 1
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 1,
+                    "verse": 1
+                },
+                {
+                    "chapter": 1,
+                    "verse": 16
+                },
+                {
+                    "chapter": 1,
+                    "verse": 40
+                },
+                {
+                    "chapter": 18,
+                    "verse": 78
+                },
+                {
+                    "chapter": 3,
+                    "verse": 9
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        },
+        {
+            "id": "SA002",
+            "language": "Sanskrit",
+            "query": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
+            "expected_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 2,
+                    "verse": 47
+                },
+                {
+                    "chapter": 5,
+                    "verse": 12
+                },
+                {
+                    "chapter": 4,
+                    "verse": 20
+                },
+                {
+                    "chapter": 3,
+                    "verse": 5
+                },
+                {
+                    "chapter": 9,
+                    "verse": 9
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        },
+        {
+            "id": "SA003",
+            "language": "Sanskrit",
+            "query": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत",
+            "expected_references": [
+                {
+                    "chapter": 4,
+                    "verse": 7
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 4,
+                    "verse": 7
+                },
+                {
+                    "chapter": 14,
+                    "verse": 12
+                },
+                {
+                    "chapter": 14,
+                    "verse": 14
+                },
+                {
+                    "chapter": 14,
+                    "verse": 9
+                },
+                {
+                    "chapter": 2,
+                    "verse": 31
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        },
+        {
+            "id": "SA004",
+            "language": "Sanskrit",
+            "query": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज",
+            "expected_references": [
+                {
+                    "chapter": 18,
+                    "verse": 66
+                }
+            ],
+            "retrieved_references": [
+                {
+                    "chapter": 18,
+                    "verse": 66
+                },
+                {
+                    "chapter": 18,
+                    "verse": 62
+                },
+                {
+                    "chapter": 12,
+                    "verse": 4
+                },
+                {
+                    "chapter": 18,
+                    "verse": 57
+                },
+                {
+                    "chapter": 18,
+                    "verse": 56
+                }
+            ],
+            "top1_correct": true,
+            "hit_at_5": true,
+            "reciprocal_rank": 1.0,
+            "exact_reference_correct": true
+        }
+    ]
+}

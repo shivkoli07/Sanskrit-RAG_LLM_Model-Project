@@ -1,0 +1,18 @@
+{
+    "generated_at": "2026-12-08T17:22:53.782484+00:00",
+    "source_totals": {
+        "sanskrit_verses": 701,
+        "translation_records": 4907,
+        "chapters": 18
+    },
+    "output_totals": {
+        "merged_verse_records": 701,
+        "missing_translation_verses": 0
+    },
+    "translation_mapping": {
+        "method": "Global verse number mapped using cumulative chapter verse counts",
+        "verified_identifier_equality": true
+    },
+    "missing_translation_global_ids": [],
+    "status": "MERGED - REQUIRES CONTENT VERIFICATION"
+}

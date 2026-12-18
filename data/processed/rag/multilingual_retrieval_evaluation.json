@@ -1,0 +1,125 @@
+{
+    "dataset_name": "Bhagavad Gita Multilingual Retrieval Evaluation",
+    "version": "1.0",
+    "description": "Initial manually curated benchmark for evaluating Sanskrit, English and Hindi retrieval.",
+    "evaluation_cases": [
+        {
+            "id": "EN001",
+            "language": "English",
+            "query": "What does the Bhagavad Gita teach about action without attachment to results?",
+            "expected_references": [
+                {"chapter": 6, "verse": 1},
+                {"chapter": 4, "verse": 20},
+                {"chapter": 2, "verse": 47},
+                {"chapter": 18, "verse": 23},
+                {"chapter": 18, "verse": 11}
+            ]
+        },
+        {
+            "id": "EN002",
+            "language": "English",
+            "query": "How can a person control the mind?",
+            "expected_references": [
+                {"chapter": 2, "verse": 60},
+                {"chapter": 6, "verse": 26},
+                {"chapter": 2, "verse": 61},
+                {"chapter": 6, "verse": 12},
+                {"chapter": 6, "verse": 35},
+                {"chapter": 6, "verse": 36}
+            ]
+        },
+        {
+            "id": "EN003",
+            "language": "English",
+            "query": "What does Chapter 2 Verse 47 say?",
+            "expected_references": [
+                {"chapter": 2, "verse": 47}
+            ]
+        },
+        {
+            "id": "EN004",
+            "language": "English",
+            "query": "What does the Gita teach about performing one's duty?",
+            "expected_references": [
+                {"chapter": 2, "verse": 47},
+                {"chapter": 3, "verse": 19},
+                {"chapter": 3, "verse": 8},
+                {"chapter": 18, "verse": 47}
+            ]
+        },
+        {
+            "id": "HI001",
+            "language": "Hindi",
+            "query": "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?",
+            "expected_references": [
+                {"chapter": 2, "verse": 47},
+                {"chapter": 3, "verse": 19},
+                {"chapter": 4, "verse": 20},
+                {"chapter": 18, "verse": 11}
+            ]
+        },
+        {
+            "id": "HI002",
+            "language": "Hindi",
+            "query": "मनुष्य परम शांति कैसे प्राप्त कर सकता है?",
+            "expected_references": [
+                {"chapter": 5, "verse": 24},
+                {"chapter": 2, "verse": 66},
+                {"chapter": 6, "verse": 28},
+                {"chapter": 5, "verse": 29},
+                {"chapter": 18, "verse": 62}
+            ]
+        },
+        {
+            "id": "HI003",
+            "language": "Hindi",
+            "query": "अध्याय 2 का श्लोक 47 क्या कहता है?",
+            "expected_references": [
+                {"chapter": 2, "verse": 47}
+            ]
+        },
+        {
+            "id": "HI004",
+            "language": "Hindi",
+            "query": "मन को स्थिर और नियंत्रित कैसे किया जा सकता है?",
+            "expected_references": [
+                {"chapter": 6, "verse": 26},
+                {"chapter": 6, "verse": 35},
+                {"chapter": 6, "verse": 36},
+                {"chapter": 2, "verse": 61}
+            ]
+        },
+        {
+            "id": "SA001",
+            "language": "Sanskrit",
+            "query": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः",
+            "expected_references": [
+                {"chapter": 1, "verse": 1}
+            ]
+        },
+        {
+            "id": "SA002",
+            "language": "Sanskrit",
+            "query": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
+            "expected_references": [
+                {"chapter": 2, "verse": 47}
+            ]
+        },
+        {
+            "id": "SA003",
+            "language": "Sanskrit",
+            "query": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत",
+            "expected_references": [
+                {"chapter": 4, "verse": 7}
+            ]
+        },
+        {
+            "id": "SA004",
+            "language": "Sanskrit",
+            "query": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज",
+            "expected_references": [
+                {"chapter": 18, "verse": 66}
+            ]
+        }
+    ]
+}

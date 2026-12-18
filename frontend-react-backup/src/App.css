@@ -1,0 +1,745 @@
+
+/* =========================================
+   DASHBOARD NAVIGATION
+========================================= */
+
+.brand {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+}
+
+.nav-links button {
+  border: 0;
+  background: transparent;
+  color: #766f64;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  color: #a34d2e;
+}
+
+.profile-button {
+  border: 1px solid #e2dbce;
+  background: transparent;
+  color: #655d50;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.profile-button:hover {
+  border-color: #a34d2e;
+  color: #a34d2e;
+}
+
+/* =========================================
+   DASHBOARD WELCOME
+========================================= */
+
+.dashboard-welcome {
+  min-height: 405px;
+  padding: 65px 12%;
+  background: #f2eee4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.welcome-copy {
+  max-width: 570px;
+}
+
+.welcome-copy h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 5vw, 59px);
+  line-height: 1.13;
+  font-weight: 500;
+  color: #302b23;
+  margin: 20px 0;
+}
+
+.welcome-copy h1 span {
+  color: #a34d2e;
+  font-style: italic;
+}
+
+.welcome-copy p {
+  max-width: 510px;
+  color: #777064;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.welcome-copy .primary-link {
+  border: 0;
+  cursor: pointer;
+}
+
+.welcome-art {
+  width: 280px;
+  height: 280px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(163, 77, 46, 0.3);
+}
+
+.ring-one {
+  width: 255px;
+  height: 255px;
+  background: repeating-conic-gradient(
+    transparent 0deg 14deg,
+    rgba(163, 77, 46, 0.08) 15deg 16deg
+  );
+}
+
+.ring-two {
+  width: 185px;
+  height: 185px;
+  border-style: dashed;
+}
+
+.welcome-om {
+  font-family: serif;
+  color: #a34d2e;
+  font-size: 105px;
+  z-index: 1;
+}
+
+.welcome-sanskrit {
+  position: absolute;
+  bottom: 10px;
+  color: #8d583c;
+  font-family: serif;
+  font-size: 15px;
+}
+
+.welcome-art small {
+  position: absolute;
+  bottom: -11px;
+  color: #948675;
+  font-size: 9px;
+}
+
+/* =========================================
+   DASHBOARD MODULES
+========================================= */
+
+.dashboard-content {
+  max-width: 1150px;
+  padding: 75px 35px;
+  margin: auto;
+}
+
+.dashboard-heading {
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2,
+.library-highlight h2,
+.progress-highlight h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #302b23;
+  margin: 12px 0;
+}
+
+.dashboard-heading p,
+.library-highlight p,
+.progress-highlight p {
+  font-size: 12px;
+  color: #827b70;
+  line-height: 1.8;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.module-card {
+  min-height: 235px;
+  padding: 23px;
+  border: 1px solid #e8e0d4;
+  border-radius: 5px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  color: #302b23;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: #c69a7c;
+  box-shadow: 0 12px 30px rgba(53, 40, 23, 0.07);
+}
+
+.module-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+
+.module-symbol {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5eee4;
+  color: #a34d2e;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.module-arrow {
+  color: #a89b8b;
+  font-size: 18px;
+}
+
+.module-category {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #a34d2e;
+}
+
+.module-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 10px 0 7px;
+}
+
+.module-card > p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #81796e;
+  margin: 0 0 15px;
+}
+
+.module-status {
+  display: inline-block;
+  margin-top: auto;
+  border-radius: 30px;
+  padding: 7px 10px;
+  font-size: 9px;
+  color: #8c765c;
+  background: #f5f0e8;
+}
+
+.module-status.available {
+  background: #eaf3e9;
+  color: #46724b;
+}
+
+/* =========================================
+   DASHBOARD LOWER SECTIONS
+========================================= */
+
+.dashboard-lower {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.library-highlight,
+.progress-highlight {
+  border: 1px solid #e8e0d4;
+  border-radius: 5px;
+  padding: 27px;
+  background: #f8f5ee;
+}
+
+.library-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.library-highlight > div:first-child {
+  max-width: 390px;
+}
+
+.library-highlight h2,
+.progress-highlight h2 {
+  font-size: 25px;
+}
+
+.gita-art {
+  width: 145px;
+  min-width: 145px;
+  height: 185px;
+  padding: 20px 10px;
+  background: #a34d2e;
+  color: #fff0d9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px double #d8b38d;
+  outline: 1px solid #a34d2e;
+  outline-offset: 4px;
+  text-align: center;
+}
+
+.gita-art span {
+  font-family: serif;
+  font-size: 11px;
+}
+
+.gita-art strong {
+  font-family: serif;
+  font-size: 49px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.gita-art small {
+  font-size: 9px;
+}
+
+.text-link {
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  color: #a34d2e;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   INNER PAGES AND BOOK LIBRARY
+========================================= */
+
+.inner-page {
+  min-height: 650px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 75px 35px;
+}
+
+.inner-page-heading {
+  max-width: 750px;
+  margin-bottom: 45px;
+}
+
+.inner-page-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(35px, 4vw, 49px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #302b23;
+  margin: 16px 0;
+}
+
+.inner-page-heading h1 span {
+  color: #a34d2e;
+  font-style: italic;
+}
+
+.inner-page-heading p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #827b70;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.book-card {
+  border: 1px solid #e8e0d4;
+  border-radius: 5px;
+  overflow: hidden;
+  background: white;
+}
+
+.book-cover {
+  height: 240px;
+  background: #a34d2e;
+  border-bottom: 5px double #d9b58f;
+  color: #fff0d9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+}
+
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 240, 217, 0.5);
+}
+
+.book-cover > span,
+.book-cover > strong,
+.book-cover > small {
+  position: relative;
+  z-index: 1;
+}
+
+.book-cover > span {
+  font-family: serif;
+  font-size: 14px;
+}
+
+.book-cover > strong {
+  font-family: "Playfair Display", serif;
+  font-size: 54px;
+  font-weight: 500;
+}
+
+.book-cover > small {
+  font-size: 10px;
+}
+
+.book-ramayana {
+  background: #84623e;
+}
+
+.book-mahabharata {
+  background: #555b4b;
+}
+
+.book-details {
+  padding: 23px;
+}
+
+.book-details h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.book-details p {
+  min-height: 75px;
+  color: #81796e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.book-action {
+  display: block;
+  width: 100%;
+  margin-top: 19px;
+  padding: 12px;
+  border: 1px solid #a34d2e;
+  background: #a34d2e;
+  color: white;
+  font-size: 11px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.book-action:disabled {
+  background: #f3eee6;
+  border-color: #e5ded2;
+  color: #998d7c;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   FEATURE PLACEHOLDER PAGES
+========================================= */
+
+.feature-page {
+  position: relative;
+}
+
+.feature-page-art {
+  width: 115px;
+  height: 115px;
+  margin-bottom: 35px;
+  border: 1px solid #dfc8b4;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #a34d2e;
+  background: #f5eee4;
+  font-family: "Playfair Display", serif;
+  font-size: 55px;
+}
+
+.feature-roadmap {
+  max-width: 760px;
+  border-top: 1px solid #e6ded2;
+  padding-top: 22px;
+  margin-top: 40px;
+}
+
+.roadmap-item {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #e9e2d8;
+}
+
+.roadmap-item > span:first-child {
+  color: #a34d2e;
+  font-size: 11px;
+}
+
+.roadmap-item p {
+  flex: 1;
+  font-size: 13px;
+  color: #51493e;
+}
+
+.roadmap-status {
+  font-size: 9px;
+  color: #958674;
+  background: #f3eee6;
+  border-radius: 30px;
+  padding: 7px 10px;
+}
+
+.feature-note {
+  max-width: 760px;
+  margin-top: 25px;
+  color: #8b8174;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.back-link {
+  border: 0;
+  background: transparent;
+  color: #a34d2e;
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+/* =========================================
+   RESPONSIVE DASHBOARD
+========================================= */
+
+@media (max-width: 850px) {
+  .dashboard-welcome {
+    padding: 55px 7%;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-lower {
+    grid-template-columns: 1fr;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 55px 7%;
+  }
+
+  .welcome-art {
+    align-self: center;
+    transform: scale(0.85);
+    margin-top: 15px;
+  }
+
+  .dashboard-content,
+  .inner-page {
+    padding: 55px 6%;
+  }
+
+  .module-grid,
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .library-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links button {
+    font-size: 11px;
+  }
+
+  .profile-button {
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .roadmap-item {
+    gap: 10px;
+  }
+
+  .roadmap-item p {
+    font-size: 11px;
+  }
+}
+/* =========================================
+   MAIN NAVBAR ALIGNMENT
+========================================= */
+
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 5%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #faf8f3;
+  border-bottom: 1px solid #eee8dc;
+}
+
+.navbar .brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand > span:last-child strong {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+.brand > span:last-child small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.navbar .nav-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.navbar .profile-button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .navbar .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+/* =========================================
+   FOOTER
+========================================= */
+
+.app > footer {
+  width: 100%;
+  margin-top: 70px;
+  padding: 38px 6% 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  background: #f3efe5;
+  border-top: 1px solid #e5ddcf;
+}
+
+.footer-brand {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  color: #9e4f32;
+  letter-spacing: 0.2px;
+}
+
+.app > footer p {
+  margin: 0;
+  color: #82796c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.app > footer::after {
+  content: "BHAGAVAD GITA  ·  SANSKRIT  ·  WISDOM";
+  margin-top: 15px;
+  padding-top: 17px;
+  width: min(100%, 900px);
+  border-top: 1px solid #dfd5c5;
+  color: #a34d2e;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .app > footer {
+    margin-top: 45px;
+    padding: 30px 5% 24px;
+  }
+
+  .footer-brand {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,70 @@
+
+# Python virtual environments
+.venv/
+.venv311/
+.venv-1/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model and Hugging Face caches
+.cache/
+huggingface_cache/
+models/
+*.safetensors
+*.gguf
+*.bin
+
+# Generated embeddings and vector indexes
+*.npy
+# Ignore generated NumPy files by default
+*.npz
+
+# Include the project's required embedding files
+!data/processed/embeddings/*.npz
+*.faiss
+*.index
+*.pkl
+*.pickle
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Build outputs
+dist/
+build/
+node_modules/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.old
