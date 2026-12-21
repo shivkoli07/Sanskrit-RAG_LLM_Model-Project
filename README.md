@@ -748,7 +748,7 @@ Dataset attribution and applicable licenses should be respected. Public redistri
 
 ## 🙏 16. Acknowledgements
 
-Granthasetu builds upon the work of the open-source AI and NLP ecosystem, including:
+Granthasetu builds upon the work of the open-source AI and NLP ecosystem, including technologies as:
 
 - 🤗 Hugging Face and Sentence Transformers.
 - 🧪 Bheri / Ithasa Lab.
