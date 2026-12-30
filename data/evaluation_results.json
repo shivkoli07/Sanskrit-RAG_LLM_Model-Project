@@ -1,0 +1,167 @@
+{
+  "total_records": 28899,
+  "recall_at_5_pct": 100.0,
+  "mrr": 0.9583,
+  "abstention_rate_pct": 100.0,
+  "cases": [
+    {
+      "id": "BG-01",
+      "category": "Exact Verse Lookup",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": -0.0377,
+      "top_bm25": 0.0,
+      "top_score": 0.9698,
+      "top_ref": "Bhagavad Gita (2, 47)",
+      "time_s": 1.27
+    },
+    {
+      "id": "BG-02",
+      "category": "Conceptual (English)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.5568,
+      "top_bm25": 0.6376,
+      "top_score": 0.573,
+      "top_ref": "Bhagavad Gita (2, 47)",
+      "time_s": 2.6
+    },
+    {
+      "id": "BG-03",
+      "category": "Karma Yoga Expansion",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.6173,
+      "top_bm25": 0.5196,
+      "top_score": 0.7977,
+      "top_ref": "Bhagavad Gita (2, 47)",
+      "time_s": 1.16
+    },
+    {
+      "id": "BG-04",
+      "category": "Chapter Filtering",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.197,
+      "top_bm25": 1.0,
+      "top_score": 0.3576,
+      "top_ref": "Bhagavad Gita (2, 44)",
+      "time_s": 0.24
+    },
+    {
+      "id": "BG-05",
+      "category": "Hindi Query",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.4965,
+      "top_bm25": 0.7655,
+      "top_score": 0.5503,
+      "top_ref": "Bhagavad Gita (4, 12)",
+      "time_s": 0.37
+    },
+    {
+      "id": "VR-01",
+      "category": "Ramayana Opening Dialogue",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.6048,
+      "top_bm25": 1.0,
+      "top_score": 0.8038,
+      "top_ref": "Valmiki Ramayana (Bala Kanda, Sarga 1, 1)",
+      "time_s": 1.43
+    },
+    {
+      "id": "VR-02",
+      "category": "Kanda Filtering (Ayodhya)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.3466,
+      "top_bm25": 0.8814,
+      "top_score": 0.5736,
+      "top_ref": "Valmiki Ramayana (Ayodhya Kanda, Sarga 41, 5)",
+      "time_s": 0.57
+    },
+    {
+      "id": "VR-03",
+      "category": "Kanda Filtering (Sundara)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.4158,
+      "top_bm25": 1.0,
+      "top_score": 0.6526,
+      "top_ref": "Valmiki Ramayana (Sundara Kanda, Sarga 12, 1)",
+      "time_s": 0.46
+    },
+    {
+      "id": "VR-04",
+      "category": "Ramayana Character Query",
+      "hit_at_5": true,
+      "rr": 0.5,
+      "top_semantic": 0.6219,
+      "top_bm25": 0.812,
+      "top_score": 0.7799,
+      "top_ref": "Valmiki Ramayana (Ayodhya Kanda, Sarga 58, 11)",
+      "time_s": 0.91
+    },
+    {
+      "id": "VR-05",
+      "category": "Ramayana Kanda (Yuddha)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.3138,
+      "top_bm25": 1.0,
+      "top_score": 0.5711,
+      "top_ref": "Valmiki Ramayana (Yuddha Kanda, Sarga 42, 47)",
+      "time_s": 0.44
+    },
+    {
+      "id": "SK-01",
+      "category": "Sanskrit Verse (Gita)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.5797,
+      "top_bm25": 1.0,
+      "top_score": 0.6638,
+      "top_ref": "Bhagavad Gita (1, 1)",
+      "time_s": 0.67
+    },
+    {
+      "id": "SK-02",
+      "category": "Sanskrit Verse (Ramayana)",
+      "hit_at_5": true,
+      "rr": 1.0,
+      "top_semantic": 0.3543,
+      "top_bm25": 1.0,
+      "top_score": 0.4834,
+      "top_ref": "Valmiki Ramayana (Bala Kanda, Sarga 1, 1)",
+      "time_s": 0.77
+    },
+    {
+      "id": "AB-01",
+      "category": "Abstention (Geography)",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "top_semantic": 0.1831,
+      "top_combined": 0.341,
+      "time_s": 2.18
+    },
+    {
+      "id": "AB-02",
+      "category": "Abstention (Science)",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "top_semantic": 0.1804,
+      "top_combined": 0.3389,
+      "time_s": 1.72
+    },
+    {
+      "id": "AB-03",
+      "category": "Abstention (Sports)",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "top_semantic": 0.37,
+      "top_combined": 0.3541,
+      "time_s": 1.65
+    }
+  ]
+}

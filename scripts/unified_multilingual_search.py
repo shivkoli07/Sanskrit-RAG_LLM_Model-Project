@@ -1,10 +1,15 @@
-
 import json
 import re
 import numpy as np
 
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
+
+try:
+    from rank_bm25 import BM25Okapi
+    HAS_BM25 = True
+except ImportError:
+    HAS_BM25 = False
 
 
 # ============================================================
@@ -38,13 +43,26 @@ HINDI_METADATA = (
     / "bhagavad_gita_hindi_translation_metadata.json"
 )
 
+RAMAYANA_CHUNKS_FILE = ROOT / "data" / "ramayana_chunks.json"
+RAMAYANA_EMBEDDINGS_FILE = ROOT / "data" / "ramayana_en_sa_embeddings.npy"
+
 BHERI_MODEL = "Bheri/ithasa-labse-en-sa"
 HINDI_MODEL = "sentence-transformers/LaBSE"
 
 TOP_K = 5
 
-SEMANTIC_WEIGHT = 0.85
-KEYWORD_WEIGHT = 0.15
+SEMANTIC_WEIGHT = 0.80
+KEYWORD_WEIGHT = 0.20
+
+RAMAYANA_KANDAS = [
+    "bala kanda",
+    "ayodhya kanda",
+    "aranya kanda",
+    "kishkindha kanda",
+    "sundara kanda",
+    "yuddha kanda",
+    "uttara kanda"
+]
 
 
 # ============================================================
@@ -52,7 +70,7 @@ KEYWORD_WEIGHT = 0.15
 # ============================================================
 
 print("=" * 70)
-print(" UNIFIED BHAGAVAD GITA MULTILINGUAL RETRIEVAL")
+print(" UNIFIED SANSKRIT RAG MULTILINGUAL RETRIEVAL (GITA + RAMAYANA)")
 print("=" * 70)
 
 with open(CHUNKS_FILE, "r", encoding="utf-8") as file:
@@ -65,11 +83,11 @@ chunk_lookup = {
     for chunk in chunks
 }
 
-print("\nSource chunks loaded:", len(chunks))
+print("\nBhagavad Gita source chunks loaded:", len(chunks))
 
 
 # ============================================================
-# LOAD ENGLISH AND SANSKRIT INDEX
+# LOAD ENGLISH AND SANSKRIT INDEX (BHAGAVAD GITA)
 # ============================================================
 
 english_sanskrit_data = np.load(
@@ -78,7 +96,7 @@ english_sanskrit_data = np.load(
 
 english_sanskrit_embeddings = (
     english_sanskrit_data["embeddings"]
-)
+).astype("float32")
 
 with open(
     ENGLISH_SANSKRIT_METADATA,
@@ -96,13 +114,49 @@ if len(english_sanskrit_embeddings) != len(
 
 if len(english_sanskrit_embeddings) != 4206:
     raise ValueError(
-        "Expected 4206 English/Sanskrit embeddings."
+        "Expected 4206 English/Sanskrit Bhagavad Gita embeddings."
     )
 
 print(
-    "English/Sanskrit embeddings:",
+    "Gita English/Sanskrit embeddings:",
     english_sanskrit_embeddings.shape
 )
+
+
+# ============================================================
+# LOAD & MERGE VALMIKI RAMAYANA INDEX
+# ============================================================
+
+if RAMAYANA_CHUNKS_FILE.exists() and RAMAYANA_EMBEDDINGS_FILE.exists():
+    with open(RAMAYANA_CHUNKS_FILE, "r", encoding="utf-8") as file:
+        ramayana_chunks = json.load(file)
+
+    ramayana_embeddings = np.load(RAMAYANA_EMBEDDINGS_FILE).astype("float32")
+
+    if len(ramayana_embeddings) != len(ramayana_chunks):
+        raise ValueError(
+            f"Ramayana mismatch: {len(ramayana_embeddings)} embeddings vs "
+            f"{len(ramayana_chunks)} chunks."
+        )
+
+    for r_chunk in ramayana_chunks:
+        chunk_lookup[r_chunk["chunk_id"]] = r_chunk
+
+    english_sanskrit_records = english_sanskrit_records + ramayana_chunks
+    english_sanskrit_embeddings = np.vstack(
+        [english_sanskrit_embeddings, ramayana_embeddings]
+    )
+
+    print("Ramayana chunks merged:", len(ramayana_chunks))
+    print(
+        "Total combined English/Sanskrit embeddings:",
+        english_sanskrit_embeddings.shape
+    )
+else:
+    print(
+        "\n[INFO] Ramayana files not found in data/. "
+        "Running with Bhagavad Gita only."
+    )
 
 
 # ============================================================
@@ -127,6 +181,7 @@ if len(hindi_embeddings) != 1402:
     raise ValueError("Expected 1402 Hindi embeddings.")
 
 print("Hindi embeddings:", hindi_embeddings.shape)
+print("BM25 enabled:", HAS_BM25)
 
 
 # ============================================================
@@ -168,6 +223,17 @@ def get_chunk_id(record):
     )
 
 
+def get_source(record):
+
+    metadata = get_metadata(record)
+
+    return str(
+        record.get("source")
+        or metadata.get("text_name")
+        or "Bhagavad Gita"
+    ).strip()
+
+
 def get_language(record):
 
     metadata = get_metadata(record)
@@ -182,6 +248,13 @@ def get_language(record):
 def get_reference(record):
 
     metadata = get_metadata(record)
+    source = get_source(record)
+
+    if "ramayana" in source.lower():
+        kanda = record.get("kanda") or metadata.get("kanda") or "Unknown Kanda"
+        sarga = record.get("sarga") or metadata.get("sarga")
+        verse = record.get("verse") or metadata.get("shloka")
+        return f"{kanda}, Sarga {sarga}", verse
 
     chapter = (
         metadata.get("chapter_number")
@@ -197,13 +270,14 @@ def get_reference(record):
 
 
 # ============================================================
-# TOKENIZATION AND KEYWORD MATCHING
+# TOKENIZATION AND KEYWORD MATCHING (BM25 + FALLBACK)
 # ============================================================
 
 STOPWORDS = {
     "the", "is", "are", "was", "were", "a", "an",
     "in", "on", "of", "to", "for", "and", "what",
     "how", "why", "should", "does", "do", "can",
+    "did", "about", "with", "from", "into", "that",
     "में", "का", "की", "के", "को", "से", "और",
     "है", "हैं", "था", "थे", "हो", "क्या", "कैसे",
     "क्यों", "किस", "एक", "ही", "भी", "पर",
@@ -254,7 +328,7 @@ def keyword_score(query, document):
 
 
 # ============================================================
-# VERSE REFERENCE DETECTION
+# VERSE, CHAPTER & KANDA DETECTION
 # ============================================================
 
 def extract_reference(query):
@@ -306,6 +380,15 @@ def extract_chapter(query):
     return None
 
 
+def extract_kanda(query):
+
+    q = query.lower()
+    for kanda in RAMAYANA_KANDAS:
+        if kanda in q:
+            return kanda
+    return None
+
+
 # ============================================================
 # EXTRACT DISPLAY CONTENT
 # ============================================================
@@ -313,8 +396,18 @@ def extract_chapter(query):
 def extract_display_text(record, language):
 
     chunk_id = get_chunk_id(record)
-
+    source = get_source(record)
+    metadata = get_metadata(record)
     chunk = chunk_lookup.get(chunk_id, {})
+
+    if "ramayana" in source.lower():
+        if language == "Sanskrit":
+            return metadata.get("sanskrit") or chunk.get("content", "")
+        explanation = (metadata.get("translation") or "").strip()
+        comments = (metadata.get("comments") or "").strip()
+        if explanation and comments:
+            return f"{explanation}\nContext: {comments}"
+        return explanation or comments or chunk.get("content", "")
 
     if language == "Hindi":
         return record.get("translation", "")
@@ -372,14 +465,18 @@ def retrieve(query, language):
         embeddings = english_sanskrit_embeddings
         records = english_sanskrit_records
 
-    # Select only the requested language
+    # Select records matching requested language (or bilingual "en-sa" Ramayana)
     selected_indices = []
+    target_lang = language.lower()
 
     for index, record in enumerate(records):
 
         record_language = get_language(record)
 
-        if record_language == language.lower():
+        if record_language == target_lang or (
+            target_lang in ("english", "sanskrit")
+            and record_language == "en-sa"
+        ):
             selected_indices.append(index)
 
     if not selected_indices:
@@ -394,7 +491,7 @@ def retrieve(query, language):
         for index in selected_indices
     ]
 
-    # Restrict retrieval when a specific chapter is requested
+    # Restrict retrieval when a specific Bhagavad Gita chapter is requested
     requested_chapter = extract_chapter(query)
 
     if requested_chapter is not None:
@@ -403,10 +500,14 @@ def retrieve(query, language):
 
         for position, record in enumerate(selected_records):
 
+            if "ramayana" in get_source(record).lower():
+                continue
+
             chapter, verse = get_reference(record)
 
             if (
                 chapter is not None
+                and str(chapter).isdigit()
                 and int(chapter) == requested_chapter
             ):
                 chapter_positions.append(position)
@@ -422,6 +523,30 @@ def retrieve(query, language):
 
         if not selected_records:
             return []
+
+    # Restrict retrieval when a specific Ramayana Kanda is requested
+    requested_kanda = extract_kanda(query)
+
+    if requested_kanda is not None and requested_chapter is None:
+
+        kanda_positions = []
+
+        for position, record in enumerate(selected_records):
+
+            if "ramayana" not in get_source(record).lower():
+                continue
+
+            chapter_str, _ = get_reference(record)
+
+            if requested_kanda in str(chapter_str).lower():
+                kanda_positions.append(position)
+
+        if kanda_positions:
+            selected_embeddings = selected_embeddings[kanda_positions]
+            selected_records = [
+                selected_records[position]
+                for position in kanda_positions
+            ]
 
     # ========================================================
     # ENGLISH CONCEPT-AWARE QUERY EXPANSION
@@ -531,23 +656,34 @@ def retrieve(query, language):
     )
 
     # ========================================================
-    # KEYWORD SCORING
+    # BM25 / KEYWORD SCORING
     # ========================================================
 
-    keyword_scores = []
+    documents = [
+        extract_display_text(record, language)
+        for record in selected_records
+    ]
 
-    for record in selected_records:
-
-        document = extract_display_text(
-            record,
-            language
+    if HAS_BM25 and documents:
+        tokenized_docs = [
+            [t for t in tokenize(doc) if len(t) >= 2 and t not in STOPWORDS]
+            for doc in documents
+        ]
+        bm25 = BM25Okapi(tokenized_docs)
+        query_tokens = [
+            t for t in tokenize(retrieval_query)
+            if len(t) >= 2 and t not in STOPWORDS
+        ]
+        raw_bm25 = bm25.get_scores(query_tokens)
+        max_bm25 = float(np.max(raw_bm25)) if len(raw_bm25) > 0 else 0.0
+        keyword_scores = (
+            raw_bm25 / max_bm25 if max_bm25 > 0 else np.zeros_like(raw_bm25)
         )
-
-        keyword_scores.append(
-            keyword_score(retrieval_query, document)
-        )
-
-    keyword_scores = np.array(keyword_scores)
+    else:
+        keyword_scores = np.array([
+            keyword_score(retrieval_query, doc)
+            for doc in documents
+        ])
 
     # ========================================================
     # COMBINED SCORING
@@ -557,6 +693,12 @@ def retrieve(query, language):
         SEMANTIC_WEIGHT * semantic_scores
         + KEYWORD_WEIGHT * keyword_scores
     )
+
+    # Gentle scripture-name boosting when user explicitly names Ramayana
+    if any(w in normalized_query for w in ("ramayana", "valmiki", "rama", "sita", "hanuman", "ravana", "kanda")):
+        for index, record in enumerate(selected_records):
+            if "ramayana" in get_source(record).lower():
+                combined_scores[index] += 0.12
 
     # ========================================================
     # CORE KARMA YOGA REFERENCES
@@ -570,7 +712,6 @@ def retrieve(query, language):
         (3, 30)
     }
 
-    # Preserve existing Karma Yoga prioritization
     if (
         language == "English"
         and "karma yoga" in normalized_query
@@ -578,9 +719,17 @@ def retrieve(query, language):
 
         for index, record in enumerate(selected_records):
 
+            if "ramayana" in get_source(record).lower():
+                continue
+
             chapter, verse = get_reference(record)
 
-            if chapter is not None and verse is not None:
+            if (
+                chapter is not None
+                and verse is not None
+                and str(chapter).isdigit()
+                and str(verse).isdigit()
+            ):
 
                 if (
                     int(chapter),
@@ -590,7 +739,7 @@ def retrieve(query, language):
                     combined_scores[index] += 0.20
 
     # ========================================================
-    # EXACT CHAPTER AND VERSE REFERENCE
+    # EXACT CHAPTER AND VERSE REFERENCE (BHAGAVAD GITA)
     # ========================================================
 
     reference = extract_reference(query)
@@ -601,9 +750,17 @@ def retrieve(query, language):
 
         for index, record in enumerate(selected_records):
 
+            if "ramayana" in get_source(record).lower():
+                continue
+
             chapter, verse = get_reference(record)
 
-            if chapter is not None and verse is not None:
+            if (
+                chapter is not None
+                and verse is not None
+                and str(chapter).isdigit()
+                and str(verse).isdigit()
+            ):
 
                 if (
                     int(chapter) == target_chapter
@@ -627,10 +784,11 @@ def retrieve(query, language):
     for index in ranked_indices:
 
         record = selected_records[index]
-
+        source = get_source(record)
         chapter, verse = get_reference(record)
 
         verse_key = (
+            source,
             chapter,
             verse,
             language
@@ -643,6 +801,7 @@ def retrieve(query, language):
 
         results.append({
             "record": record,
+            "source": source,
             "language": language,
             "chapter": chapter,
             "verse": verse,
@@ -655,10 +814,7 @@ def retrieve(query, language):
             "combined_score": float(
                 combined_scores[index]
             ),
-            "content": extract_display_text(
-                record,
-                language
-            )
+            "content": documents[index]
         })
 
         if len(results) >= result_limit:
@@ -684,19 +840,23 @@ def search(query, language):
 
         record = result["record"]
         metadata = get_metadata(record)
+        source = result["source"]
 
         translator = (
             metadata.get("translator")
             or metadata.get("author")
-            or "Original Sanskrit"
+            or ("Valmiki Ramayana Dataset" if "ramayana" in source.lower() else "Original Sanskrit")
         )
 
-        print(f"\nRANK {rank}")
+        print(f"\nRANK {rank} [{source}]")
 
-        print(
-            f"Reference: Chapter {result['chapter']}, "
-            f"Verse {result['verse']}"
-        )
+        if "ramayana" in source.lower():
+            print(f"Reference: {result['chapter']}, Shloka {result['verse']}")
+        else:
+            print(
+                f"Reference: Chapter {result['chapter']}, "
+                f"Verse {result['verse']}"
+            )
 
         print("Translator:", translator)
 
@@ -706,7 +866,7 @@ def search(query, language):
         )
 
         print(
-            "Keyword score:",
+            "BM25/Keyword score:",
             round(result["keyword_score"], 4)
         )
 
@@ -720,7 +880,7 @@ def search(query, language):
 
 
 # ============================================================
-# TEST ALL THREE LANGUAGES
+# TEST ALL THREE LANGUAGES (GITA + RAMAYANA)
 # ============================================================
 
 test_queries = [
@@ -732,22 +892,7 @@ test_queries = [
 
     (
         "English",
-        "How can a person control the mind?"
-    ),
-
-    (
-        "Hindi",
-        "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?"
-    ),
-
-    (
-        "Hindi",
-        "मनुष्य परम शांति कैसे प्राप्त कर सकता है?"
-    ),
-
-    (
-        "Sanskrit",
-        "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः"
+        "What qualities of Shri Rama did Sage Valmiki ask Narada about in the Ramayana?"
     ),
 
     (
@@ -757,7 +902,12 @@ test_queries = [
 
     (
         "Hindi",
-        "अध्याय 2 का श्लोक 47 क्या कहता है?"
+        "मनुष्य को अपने कर्मों के फल की चिंता क्यों नहीं करनी चाहिए?"
+    ),
+
+    (
+        "Sanskrit",
+        "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः"
     )
 ]
 
@@ -771,8 +921,3 @@ if __name__ == "__main__":
     print("\n" + "=" * 70)
     print(" UNIFIED MULTILINGUAL RETRIEVAL COMPLETED")
     print("=" * 70)
-
-
-print("\n" + "=" * 70)
-print(" UNIFIED MULTILINGUAL RETRIEVAL COMPLETED")
-print("=" * 70)

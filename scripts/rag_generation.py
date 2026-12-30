@@ -1,4 +1,3 @@
-
 import re
 import requests
 
@@ -13,7 +12,7 @@ MODEL_NAME = "qwen2.5:1.5b"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
 TOP_K = 5
-MIN_RETRIEVAL_SCORE = 0.30
+MIN_SEMANTIC_SCORE = 0.38
 
 SUPPORTED_LANGUAGES = {
     "english": "English",
@@ -23,7 +22,7 @@ SUPPORTED_LANGUAGES = {
 
 INSUFFICIENT_EVIDENCE = (
     "I could not find sufficient supporting information "
-    "in the available Bhagavad Gita dataset."
+    "in the available Bhagavad Gita and Valmiki Ramayana datasets."
 )
 
 
@@ -52,6 +51,13 @@ def prepare_evidence(results):
         record = result.get("record", {})
         metadata = record.get("metadata", {})
 
+        source = (
+            result.get("source")
+            or record.get("source")
+            or metadata.get("text_name")
+            or "Bhagavad Gita"
+        )
+
         text = result.get("content", "").strip()
 
         if not text:
@@ -59,18 +65,20 @@ def prepare_evidence(results):
 
         chapter = result.get(
             "chapter",
-            metadata.get("chapter_number")
+            metadata.get("chapter_number") or metadata.get("chapter")
         )
 
         verse = result.get(
             "verse",
-            metadata.get("verse_number")
+            metadata.get("verse_number") or metadata.get("shloka")
         )
 
-        translator = metadata.get(
-            "translator",
-            "Original source"
-        )
+        if "ramayana" in source.lower():
+            reference = f"Valmiki Ramayana | {chapter}, Shloka {verse}"
+            translator = metadata.get("translator") or "Valmiki Ramayana Dataset"
+        else:
+            reference = f"Bhagavad Gita | Chapter {chapter}, Verse {verse}"
+            translator = metadata.get("translator") or "Original source"
 
         language = result.get(
             "language",
@@ -82,6 +90,8 @@ def prepare_evidence(results):
 
         evidence.append({
             "source_id": index,
+            "source": source,
+            "reference": reference,
             "chapter": chapter,
             "verse": verse,
             "language": language,
@@ -96,17 +106,25 @@ def prepare_evidence(results):
 # BUILD GROUNDED PROMPT
 # ============================================================
 
-
 def build_prompt(question, evidence, answer_language):
 
     evidence_text = ""
 
     for item in evidence:
+        if "ramayana" in item["source"].lower():
+            ref_line = (
+                f"Location: {item['chapter']}, Shloka {item['verse']}\n"
+            )
+        else:
+            ref_line = (
+                f"Chapter: {item['chapter']}\n"
+                f"Verse: {item['verse']}\n"
+            )
+
         evidence_text += (
             f"\nSource {item['source_id']}\n"
-            f"Book: Bhagavad Gita\n"
-            f"Chapter: {item['chapter']}\n"
-            f"Verse: {item['verse']}\n"
+            f"Book: {item['source']}\n"
+            f"{ref_line}"
             f"Language: {item['language']}\n"
             f"Translator: {item['translator']}\n"
             f"Text: {item['text']}\n"
@@ -121,7 +139,7 @@ ENGLISH ANSWER INSTRUCTIONS:
 
 1. Answer directly in simple, understandable English.
 2. Explain the meaning of the evidence accurately.
-3. Support important claims with chapter and verse references.
+3. Support important claims with the exact scripture reference (e.g., Bhagavad Gita Chapter X, Verse Y or Valmiki Ramayana Kanda, Sarga X, Shloka Y).
 4. Do not repeat the same idea.
 5. Do not invent interpretations or unsupported details.
 6. Do not use unnecessary Sanskrit terminology.
@@ -140,7 +158,7 @@ FOR CHAPTER SUMMARY QUESTIONS:
 """
 
     prompt = f"""
-You are a careful Bhagavad Gita educational assistant.
+You are a careful Sanskrit literature educational assistant for GranthaSetu (covering the Bhagavad Gita and Valmiki Ramayana).
 
 Answer the user's question using ONLY the supplied source evidence.
 
@@ -152,7 +170,7 @@ STRICT RULES:
 4. If the evidence does not answer the question, acknowledge this.
 5. Distinguish original Sanskrit verses from translations.
 6. Never attribute one translator's translation to another.
-7. Include chapter and verse references for supported claims.
+7. Include exact book, chapter/kanda, and verse/shloka references for supported claims.
 8. Do not claim an interpretation is the only possible interpretation.
 9. Answer in {answer_language}.
 10. Do not invent Sanskrit verses or translations.
@@ -176,7 +194,6 @@ RETRIEVED SOURCE EVIDENCE:
 Write a complete, concise and evidence-supported answer.
 """
     return prompt
-
 
 
 # ============================================================
@@ -246,15 +263,16 @@ def generate_with_ollama(prompt):
 
 
 # ============================================================
-# VALIDATE GENERATED REFERENCES
+# VALIDATE GENERATED REFERENCES (BHAGAVAD GITA)
 # ============================================================
 
 def validate_references(answer, evidence):
 
-    allowed_references = {
+    allowed_bg_references = {
         (str(item["chapter"]), str(item["verse"]))
         for item in evidence
-        if item["chapter"] is not None
+        if "ramayana" not in item["source"].lower()
+        and item["chapter"] is not None
         and item["verse"] is not None
     }
 
@@ -279,7 +297,7 @@ def validate_references(answer, evidence):
     invalid_references = [
         reference
         for reference in found_references
-        if reference not in allowed_references
+        if reference not in allowed_bg_references
     ]
 
     return {
@@ -308,7 +326,7 @@ def answer_question(question, language=None):
             "Supported languages: English, Hindi, Sanskrit."
         )
 
-    print("\nRetrieving relevant Bhagavad Gita passages...")
+    print("\nRetrieving relevant Bhagavad Gita / Ramayana passages...")
 
     results = retrieve(question, language)
 
@@ -333,16 +351,28 @@ def answer_question(question, language=None):
         }
 
     exact_reference = any(
-        result.get("combined_score", 0) >= 1.0
+        result.get("combined_score", 0) >= 0.90
         for result in results
     )
 
-    best_score = max(
-        result.get("combined_score", 0)
+    is_filtered_scope = bool(
+        re.search(
+            r"\b(chapter\s+\d+|bala kanda|ayodhya kanda|aranya kanda|"
+            r"kishkindha kanda|sundara kanda|yuddha kanda|uttara kanda)\b",
+            question.lower()
+        )
+    )
+
+    best_semantic_score = max(
+        result.get("semantic_score", 0)
         for result in results
     )
 
-    if best_score < MIN_RETRIEVAL_SCORE and not exact_reference:
+    if (
+        best_semantic_score < MIN_SEMANTIC_SCORE
+        and not exact_reference
+        and not is_filtered_scope
+    ):
 
         return {
             "question": question,
@@ -350,17 +380,14 @@ def answer_question(question, language=None):
             "sources": [],
             "status": "insufficient_evidence"
         }
+
     # Check whether important question concepts appear in the evidence
     if language == "English" and not exact_reference:
 
-        import re
-
-        # Chapter-summary questions are handled by chapter filtering
         is_chapter_question = bool(
             re.search(r"\bchapter\s+\d+\b", question.lower())
         )
 
-        # Karma Yoga has its own concept-aware retrieval expansion
         is_karma_yoga_question = (
             "karma yoga" in question.lower()
         )
@@ -370,7 +397,8 @@ def answer_question(question, language=None):
             ignored_words = {
                 "what", "does", "this", "that", "with",
                 "from", "about", "according", "bhagavad",
-                "gita", "teach", "teaches", "say", "says",
+                "gita", "ramayana", "valmiki", "shloka",
+                "teach", "teaches", "say", "says",
                 "explain", "describe", "tell", "main",
                 "some", "have", "been", "being", "into",
                 "their", "there", "they", "them", "which",
@@ -403,8 +431,6 @@ def answer_question(question, language=None):
                 )
             }
 
-            # Abstain when none of the question's key concepts
-            # are represented in the retrieved passages
             if question_terms and not matched_terms:
                 return {
                     "question": question,
@@ -412,6 +438,7 @@ def answer_question(question, language=None):
                     "sources": [],
                     "status": "insufficient_evidence"
                 }
+
     prompt = build_prompt(
         question,
         evidence,
@@ -440,6 +467,8 @@ def answer_question(question, language=None):
 
     sources = [
         {
+            "source": item["source"],
+            "reference": item["reference"],
             "chapter": item["chapter"],
             "verse": item["verse"],
             "language": item["language"],
@@ -473,7 +502,7 @@ def answer_question(question, language=None):
 if __name__ == "__main__":
 
     print("=" * 65)
-    print(" BHAGAVAD GITA RETRIEVAL-AUGMENTED GENERATION SYSTEM")
+    print(" GRANTHASETU RAG SYSTEM (BHAGAVAD GITA + VALMIKI RAMAYANA)")
     print("=" * 65)
 
     while True:
@@ -527,10 +556,8 @@ if __name__ == "__main__":
             if result["sources"]:
 
                 for source in result["sources"]:
-
                     print(
-                        f"Bhagavad Gita "
-                        f"{source['chapter']}.{source['verse']} "
+                        f"{source['reference']} "
                         f"| {source['translator']} "
                         f"| {source['language']}"
                     )

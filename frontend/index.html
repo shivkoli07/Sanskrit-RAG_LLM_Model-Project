@@ -175,29 +175,29 @@
       color: var(--coffee-mid);
       text-shadow: 0 2px 10px rgba(216, 169, 72, 0.35);
       user-select: none;
-      opacity: 0;
-      animation: sanskritRoamFade var(--dur, 9s) ease-in-out infinite;
+      opacity: var(--max-op, 0.24);
+      animation: sanskritRoamFade var(--dur, 6.5s) ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
 
     @keyframes sanskritRoamFade {
       0% {
-        opacity: 0;
-        transform: translate(0px, 14px) scale(0.92) rotate(-3deg);
+        opacity: 0.08;
+        transform: translate(0px, 12px) scale(0.95) rotate(-3deg);
       }
-      22% {
-        opacity: var(--max-op, 0.24);
+      18% {
+        opacity: var(--max-op, 0.26);
       }
       50% {
-        opacity: var(--max-op, 0.26);
+        opacity: var(--max-op, 0.28);
         transform: translate(var(--dx, 16px), var(--dy, -18px)) scale(1.04) rotate(3deg);
       }
-      78% {
-        opacity: var(--max-op, 0.22);
+      82% {
+        opacity: var(--max-op, 0.24);
       }
       100% {
-        opacity: 0;
-        transform: translate(calc(var(--dx, 16px) * -0.5), -34px) scale(0.95) rotate(-2deg);
+        opacity: 0.08;
+        transform: translate(calc(var(--dx, 16px) * -0.5), -30px) scale(0.96) rotate(-2deg);
       }
     }
 
@@ -303,7 +303,7 @@
       justify-content: center;
       gap: 14px;
       padding: 10px 6px 4px 6px;
-      max-width: 980px;
+      max-width: 1060px;
       margin: 1.75rem auto 0 auto;
     }
 
@@ -654,15 +654,15 @@
         />
       </div>
 
-    <!-- Concise System Introduction Paragraph -->
+      <!-- Concise System Introduction Paragraph -->
       <p class="hero-intro-text">
-        <strong>Granthasetu</strong> is an evidence-grounded Retrieval-Augmented Generation (RAG) framework engineered for Sanskrit language and classical literature. Utilizing dual 768-dimensional LaBSE semantic embeddings across <strong>5,608 multilingual scripture records</strong>, hybrid semantic-keyword retrieval (85%/15%) with concept query expansion, and a locally hosted <strong>Qwen 2.5 (1.5B)</strong> model via Ollama, the pipeline achieves up to <strong>96.8% top-rank retrieval relevance</strong> and a <strong>100% validation pass rate</strong> with zero execution errors and controlled out-of-domain abstention—unifying citation-verified scripture exploration, an 8-phase MongoDB-synced Sanskrit Tutor, and gamified learning.
+        <strong>Granthasetu</strong> is an evidence-grounded Retrieval-Augmented Generation (RAG) framework engineered for Sanskrit language and classical literature. Utilizing dual 768-dimensional LaBSE semantic embeddings across <strong>28,899 multilingual scripture records</strong> (<strong>5,608 Bhagavad Gita</strong> + <strong>23,291 Valmiki Ramayana</strong>), hybrid retrieval (<strong>80% LaBSE / 20% BM25</strong>) with dynamic Kanda/Chapter filtering, and a locally hosted <strong>Qwen 2.5 (1.5B)</strong> model via Ollama, the pipeline achieves <strong>100% Recall@5 (12/12)</strong>, <strong>0.9583 MRR</strong>, and <strong>100% Abstention Accuracy (3/3)</strong> using a calibrated <code>0.38</code> semantic threshold—unifying citation-verified scripture exploration, an 8-phase MongoDB-synced Sanskrit Tutor, and gamified learning.
         <span class="d-block mt-2 fw-semibold" style="color: var(--maroon-accent);">
           Click any technology Icon below to explore its detailed architecture and implementation.
         </span>
       </p>
 
-     <!-- Row 1: Core AI, Retrieval & Backend Runtime -->
+      <!-- Row 1: Core AI & Retrieval (6 icons) -->
       <div class="tech-strip-wrapper">
         <a href="architecture.html#tech-python" class="tech-mini-card">
           <img src="assets/technologies/python.jpg" alt="Python" onerror="handleTechImgError(this, 'PY')" />
@@ -671,6 +671,10 @@
         <a href="architecture.html#tech-nlp" class="tech-mini-card">
           <img src="assets/technologies/nlp.jpg" alt="NLP" onerror="handleTechImgError(this, 'NLP')" />
           <p class="tech-mini-name">NLP</p>
+        </a>
+        <a href="architecture.html#tech-bm25" class="tech-mini-card">
+          <img src="assets/technologies/bm25.jpg" alt="BM25" onerror="handleTechImgError(this, 'BM25')" />
+          <p class="tech-mini-name">BM25</p>
         </a>
         <a href="architecture.html#tech-rag" class="tech-mini-card">
           <img src="assets/technologies/rag.jpg" alt="RAG" onerror="handleTechImgError(this, 'RAG')" />
@@ -684,6 +688,10 @@
           <img src="assets/technologies/ollama.jpg" alt="Ollama" onerror="handleTechImgError(this, 'OLL')" />
           <p class="tech-mini-name">Ollama</p>
         </a>
+      </div>
+
+      <!-- Row 2: Backend, Vectors & Database (6 icons) -->
+      <div class="tech-strip-wrapper tech-strip-row-two">
         <a href="architecture.html#tech-pydantic" class="tech-mini-card">
           <img src="assets/technologies/pydantic.jpg" alt="Pydantic" onerror="handleTechImgError(this, 'PYD')" />
           <p class="tech-mini-name">Pydantic</p>
@@ -696,10 +704,6 @@
           <img src="assets/technologies/numpy.jpg" alt="NumPy" onerror="handleTechImgError(this, 'NP')" />
           <p class="tech-mini-name">NumPy</p>
         </a>
-      </div>
-
-      <!-- Row 2: Cloud Database, Transformers & Frontend Stack -->
-      <div class="tech-strip-wrapper tech-strip-row-two">
         <a href="architecture.html#tech-mongodb" class="tech-mini-card">
           <img src="assets/technologies/mongodb.jpg" alt="MongoDB Atlas" onerror="handleTechImgError(this, 'MDB')" />
           <p class="tech-mini-name">MongoDB</p>
@@ -712,6 +716,10 @@
           <img src="assets/technologies/git.jpg" alt="Git" onerror="handleTechImgError(this, 'GIT')" />
           <p class="tech-mini-name">Git</p>
         </a>
+      </div>
+
+      <!-- Row 3: Transformers & Frontend Stack (5 icons) -->
+      <div class="tech-strip-wrapper tech-strip-row-two">
         <a href="architecture.html#tech-transformers" class="tech-mini-card">
           <img src="assets/technologies/huggingface.jpg" alt="Transformers" onerror="handleTechImgError(this, 'HF')" />
           <p class="tech-mini-name">Transformers</p>
@@ -742,7 +750,7 @@
             type="text"
             id="heroChatInput"
             class="chat-prompt-input"
-            placeholder="Ask Granthasetu AI about any shloka, Bhagavad Gita teaching, or Sanskrit concept..."
+            placeholder="Ask Granthasetu AI about any shloka, Bhagavad Gita teaching, or Valmiki Ramayana..."
             required
           />
           <button type="submit" class="btn-chat-send">
@@ -773,7 +781,7 @@
               <img src="assets/books/geeta.jpg" alt="Bhagavad Geeta" onerror="handleBookImgError(this, 'श्रीमद्भगवद्गीता')" />
             </div>
             <div class="book-body">
-              <div class="book-sanskrit-sub">श्रीमद्भगवद्गीता</div>
+              <div class="book-sanskrit-sub">श्रीमद्भगवद्गीता &bull; Live in RAG (5,608 Chunks)</div>
               <h3 class="book-title">Bhagavad Geeta</h3>
               <p class="small text-muted mb-3">
                 The timeless dialogue between Shri Krishna and Arjuna on Kurukshetra covering Karma Yoga, Bhakti Yoga, Jnana Yoga, and Dharma.
@@ -792,7 +800,7 @@
               <img src="assets/books/ramayana.jpg" alt="Ramayana" onerror="handleBookImgError(this, 'श्रीमद्वाल्मीकिरामायणम्')" />
             </div>
             <div class="book-body">
-              <div class="book-sanskrit-sub">श्रीमद्वाल्मीकिरामायणम्</div>
+              <div class="book-sanskrit-sub">श्रीमद्वाल्मीकिरामायणम् &bull; Live in RAG (23,291 Shlokas)</div>
               <h3 class="book-title">Ramayana</h3>
               <p class="small text-muted mb-3">
                 Maharshi Valmiki's epic chronicling the life, ideals, exile, and victory of Maryada Purushottam Shri Rama across seven Kandas.
@@ -811,7 +819,7 @@
               <img src="assets/books/mahabharata.jpg" alt="Mahabharata" onerror="handleBookImgError(this, 'महाभारतम्')" />
             </div>
             <div class="book-body">
-              <div class="book-sanskrit-sub">महाभारतम् (वेदव्यास विरचित)</div>
+              <div class="book-sanskrit-sub">महाभारतम् &bull; 11,721 Aligned Pairs (Staged Next)</div>
               <h3 class="book-title">Mahabharata</h3>
               <p class="small text-muted mb-3">
                 Maharshi Vedavyasa's monumental epic of statecraft, ethics, human duty, and the Kurukshetra war across eighteen Parvas.
@@ -895,7 +903,7 @@
       <div class="footer-brand">GRANTHASETU</div>
       <div class="footer-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</div>
       <p class="footer-desc">
-        Bridging ancient Indian knowledge systems with verifiable AI retrieval, interactive scripture reading, and beginner-friendly Sanskrit pedagogy.
+        Bridging ancient Indian knowledge systems with verifiable AI retrieval across 28,899 indexed scripture records, interactive reading, and beginner-friendly Sanskrit pedagogy.
       </p>
     </div>
   </footer>
@@ -956,37 +964,46 @@
       initFloatingSanskrit();
     });
 
-    // Populate continuous floating Sanskrit letters & words from Logo down to Ask AI section
+    // Populate continuous floating Sanskrit letters & words (Gita, Ramayana & Mahabharata)
+    // Negative delays ensure the hero area is populated immediately on load.
     function initFloatingSanskrit() {
       const container = document.getElementById('floatingSanskritField');
       if (!container) return;
 
       const glyphs = [
-        // Upper Zone (Left & Right of Hero Logo: y 6% - 34%)
-        { text: 'ॐ',        x: '6%',  y: '8%',  size: '2.3rem',  dur: '8.5s',  delay: '0s',   dx: '18px',  dy: '-22px', op: 0.27 },
-        { text: 'धर्मः',     x: '20%', y: '6%',  size: '1.35rem', dur: '10s',   delay: '1.8s', dx: '-14px', dy: '-18px', op: 0.23 },
-        { text: 'अ',        x: '12%', y: '22%', size: '1.95rem', dur: '9s',    delay: '3.2s', dx: '20px',  dy: '-15px', op: 0.25 },
-        { text: 'ज्ञानम्',    x: '25%', y: '19%', size: '1.3rem',  dur: '11s',   delay: '0.7s', dx: '-16px', dy: '-24px', op: 0.22 },
-        { text: 'सत्यम्',    x: '73%', y: '7%',  size: '1.35rem', dur: '9.8s',  delay: '1.1s', dx: '16px',  dy: '-20px', op: 0.24 },
-        { text: 'विद्या',     x: '88%', y: '11%', size: '1.5rem',  dur: '10.5s', delay: '2.9s', dx: '-18px', dy: '-22px', op: 0.26 },
-        { text: 'ऋ',        x: '72%', y: '23%', size: '2.0rem',  dur: '8.6s',  delay: '0.4s', dx: '14px',  dy: '-16px', op: 0.23 },
-        { text: 'शान्तिः',   x: '86%', y: '27%', size: '1.35rem', dur: '11.2s', delay: '3.8s', dx: '-15px', dy: '-25px', op: 0.22 },
+        // Upper Zone (Left & Right of Hero Logo: y 4% - 34%)
+        { text: 'ॐ',          x: '5%',  y: '6%',  size: '2.35rem', dur: '6.2s', delay: '-0.8s', dx: '18px',  dy: '-20px', op: 0.28 },
+        { text: 'धर्मः',       x: '17%', y: '5%',  size: '1.35rem', dur: '6.8s', delay: '-2.1s', dx: '-14px', dy: '-16px', op: 0.24 },
+        { text: 'श्रीकृष्णः',  x: '27%', y: '10%', size: '1.25rem', dur: '7.1s', delay: '-3.5s', dx: '14px',  dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'अ',          x: '10%', y: '20%', size: '1.95rem', dur: '5.9s', delay: '-1.4s', dx: '20px',  dy: '-15px', op: 0.25 },
+        { text: 'कर्मयोगः',   x: '22%', y: '23%', size: '1.25rem', dur: '6.6s', delay: '-4.2s', dx: '-16px', dy: '-20px', op: 0.23, desktopOnly: true },
+        { text: 'रामः',       x: '68%', y: '6%',  size: '1.45rem', dur: '6.4s', delay: '-1.1s', dx: '16px',  dy: '-18px', op: 0.25, desktopOnly: true },
+        { text: 'सत्यम्',      x: '78%', y: '11%', size: '1.35rem', dur: '6.9s', delay: '-2.9s', dx: '14px',  dy: '-18px', op: 0.24 },
+        { text: 'विद्या',       x: '89%', y: '8%',  size: '1.5rem',  dur: '6.5s', delay: '-0.5s', dx: '-18px', dy: '-20px', op: 0.26 },
+        { text: 'सीता',       x: '71%', y: '21%', size: '1.35rem', dur: '6.1s', delay: '-3.8s', dx: '14px',  dy: '-16px', op: 0.23 },
+        { text: 'ऋ',          x: '83%', y: '24%', size: '1.95rem', dur: '5.8s', delay: '-2.3s', dx: '-12px', dy: '-16px', op: 0.24 },
+        { text: 'शान्तिः',     x: '91%', y: '30%', size: '1.3rem',  dur: '7.0s', delay: '-1.6s', dx: '-15px', dy: '-22px', op: 0.22, desktopOnly: true },
 
-        // Middle Zone (Flanking Intro Paragraph & Tech Strip: y 38% - 66%)
-        { text: 'श्री',       x: '5%',  y: '41%', size: '1.75rem', dur: '9.5s',  delay: '4.1s', dx: '15px',  dy: '-20px', op: 0.22, desktopOnly: true },
-        { text: 'क',        x: '15%', y: '53%', size: '1.85rem', dur: '8.8s',  delay: '2.5s', dx: '12px',  dy: '-16px', op: 0.20, desktopOnly: true },
-        { text: 'वेदः',      x: '7%',  y: '63%', size: '1.35rem', dur: '10.4s', delay: '1.4s', dx: '16px',  dy: '-18px', op: 0.21, desktopOnly: true },
-        { text: 'प्रज्ञा',    x: '82%', y: '43%', size: '1.4rem',  dur: '9.4s',  delay: '1.9s', dx: '-12px', dy: '-18px', op: 0.21, desktopOnly: true },
-        { text: 'ज्ञ',       x: '91%', y: '52%', size: '1.9rem',  dur: '9.1s',  delay: '4.6s', dx: '-16px', dy: '-20px', op: 0.23, desktopOnly: true },
-        { text: 'योगः',      x: '84%', y: '64%', size: '1.35rem', dur: '10.2s', delay: '2.2s', dx: '-14px', dy: '-18px', op: 0.21, desktopOnly: true },
+        // Middle Zone (Flanking Intro Paragraph & Tech Strip: y 36% - 68%)
+        { text: 'श्रीमद्गीता',  x: '3%',  y: '36%', size: '1.25rem', dur: '6.8s', delay: '-2.6s', dx: '15px',  dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'हनुमान्',     x: '11%', y: '44%', size: '1.3rem',  dur: '6.3s', delay: '-0.9s', dx: '12px',  dy: '-16px', op: 0.21, desktopOnly: true },
+        { text: 'अर्जुनः',     x: '4%',  y: '53%', size: '1.35rem', dur: '6.5s', delay: '-3.4s', dx: '14px',  dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'वेदः',        x: '13%', y: '62%', size: '1.35rem', dur: '6.7s', delay: '-1.7s', dx: '16px',  dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'कुरुक्षेत्रम्', x: '2%',  y: '69%', size: '1.2rem',  dur: '7.2s', delay: '-4.0s', dx: '14px',  dy: '-16px', op: 0.21, desktopOnly: true },
+        { text: 'प्रज्ञा',      x: '85%', y: '39%', size: '1.4rem',  dur: '6.2s', delay: '-1.9s', dx: '-12px', dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'रामायणम्',    x: '90%', y: '47%', size: '1.25rem', dur: '6.9s', delay: '-3.1s', dx: '-14px', dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'ज्ञ',         x: '82%', y: '56%', size: '1.85rem', dur: '5.9s', delay: '-0.6s', dx: '-16px', dy: '-20px', op: 0.23, desktopOnly: true },
+        { text: 'योगः',        x: '91%', y: '63%', size: '1.35rem', dur: '6.4s', delay: '-2.5s', dx: '-14px', dy: '-18px', op: 0.22, desktopOnly: true },
+        { text: 'महाभारतम्',  x: '83%', y: '69%', size: '1.2rem',  dur: '7.1s', delay: '-3.9s', dx: '-12px', dy: '-16px', op: 0.21, desktopOnly: true },
 
-        // Lower Zone (Flanking the Ask AI Prompt Section: y 72% - 92%)
-        { text: 'संस्कृतम्',  x: '6%',  y: '78%', size: '1.35rem', dur: '10.8s', delay: '0.9s', dx: '18px',  dy: '-18px', op: 0.23 },
-        { text: 'म',        x: '17%', y: '86%', size: '1.85rem', dur: '8.9s',  delay: '3.5s', dx: '-12px', dy: '-20px', op: 0.21 },
-        { text: 'तत्त्वम्',   x: '10%', y: '92%', size: '1.25rem', dur: '9.7s',  delay: '2.1s', dx: '14px',  dy: '-16px', op: 0.20, desktopOnly: true },
-        { text: 'गीता',     x: '79%', y: '77%', size: '1.4rem',  dur: '9.6s',  delay: '1.5s', dx: '-15px', dy: '-18px', op: 0.23 },
-        { text: 'ह्रीं',      x: '90%', y: '84%', size: '1.85rem', dur: '8.7s',  delay: '4.2s', dx: '-16px', dy: '-22px', op: 0.22 },
-        { text: 'अमृतम्',   x: '82%', y: '92%', size: '1.25rem', dur: '10.6s', delay: '2.8s', dx: '12px',  dy: '-16px', op: 0.20, desktopOnly: true }
+        // Lower Zone (Flanking the Ask AI Prompt Section: y 75% - 94%)
+        { text: 'संस्कृतम्',    x: '5%',  y: '77%', size: '1.35rem', dur: '6.6s', delay: '-1.3s', dx: '18px',  dy: '-18px', op: 0.24 },
+        { text: 'अयोध्या',     x: '15%', y: '84%', size: '1.25rem', dur: '6.2s', delay: '-3.2s', dx: '-12px', dy: '-18px', op: 0.22 },
+        { text: 'स्थितप्रज्ञः', x: '4%',  y: '91%', size: '1.2rem',  dur: '7.0s', delay: '-2.0s', dx: '14px',  dy: '-16px', op: 0.21, desktopOnly: true },
+        { text: 'पाण्डवाः',    x: '76%', y: '78%', size: '1.25rem', dur: '6.5s', delay: '-1.5s', dx: '-15px', dy: '-18px', op: 0.22 },
+        { text: 'गीता',       x: '87%', y: '76%', size: '1.4rem',  dur: '6.0s', delay: '-0.7s', dx: '-14px', dy: '-18px', op: 0.24 },
+        { text: 'मर्यादा',     x: '89%', y: '85%', size: '1.3rem',  dur: '6.4s', delay: '-2.8s', dx: '-16px', dy: '-20px', op: 0.22 },
+        { text: 'भक्तिः',      x: '80%', y: '92%', size: '1.3rem',  dur: '6.8s', delay: '-3.6s', dx: '12px',  dy: '-16px', op: 0.21, desktopOnly: true }
       ];
 
       glyphs.forEach(item => {
