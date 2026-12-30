@@ -35,7 +35,7 @@
 <img src="https://img.shields.io/badge/Type-Research_%26_Education-138808?style=flat-square" alt="Type"/>
 <img src="https://img.shields.io/badge/Inference-100%25_Local-blueviolet?style=flat-square" alt="Local"/>
 <img src="https://img.shields.io/badge/Languages-Sanskrit_%7C_English_%7C_Hindi-ff69b4?style=flat-square" alt="Languages"/>
-<img src="https://img.shields.io/badge/Records-5%2C608-success?style=flat-square" alt="Records"/>
+<img src="https://img.shields.io/badge/Records-28%2C899-success?style=flat-square" alt="Records"/>
 
 <br/><br/>
 
@@ -98,7 +98,7 @@ The architecture separates data preparation, retrieval, generation, backend serv
                          v
                  HYBRID RETRIEVAL
               /                     \
-      Semantic Similarity       Keyword Matching
+      Semantic Similarity         BM25 (rank-bm25)
               \                     /
                \                   /
                 v                 v
@@ -134,9 +134,9 @@ The architecture separates data preparation, retrieval, generation, backend serv
 | 🖥️ Local inference | Ollama with Qwen 2.5 1.5B |
 | 📖 Corpus grounding | Responses use retrieved scripture evidence |
 | 🌐 Multilingual retrieval | Separate English/Sanskrit and Hindi embedding pipelines |
-| 🔍 Hybrid search | 85% semantic similarity and 15% keyword matching |
-| ✅ Reference validation | Retrieved chapter and verse references are checked |
-| 🚫 Controlled abstention | Unsupported questions are rejected instead of answered speculatively |
+| 🔍 Hybrid search | 80% LaBSE semantic similarity and 20% BM25 (`rank-bm25`) |
+| ✅ Reference validation | Scripture-aware checks for Bhagavad Gita (Chapter/Verse) and Valmiki Ramayana (Kanda/Sarga/Shloka) |
+| 🚫 Controlled abstention | Unsupported questions below `semantic_score < 0.38` are rejected instead of answered speculatively |
 | ⚡ Resource optimization | Lightweight local LLM inference for limited hardware |
 
 > 🔐 **Generative API dependency:** The core RAG retrieval and answer-generation pipeline uses a locally hosted model rather than a commercial third-party generative API. The system is designed to keep scripture-based answers grounded in its available datasets.
@@ -147,30 +147,31 @@ The architecture separates data preparation, retrieval, generation, backend serv
 
 ## 📚 3. Dataset Collection & Preparation
 
-The Bhagavad Gita serves as the primary multilingual corpus for the current RAG implementation.
+The **Bhagavad Gita** and **Valmiki Ramayana** serve as the primary multilingual corpora for the current RAG implementation.
 
 The collected records were standardized into a consistent JSON structure to support multilingual indexing, metadata filtering, retrieval, and evidence extraction.
 
-### 📖 3.1 Bhagavad Gita Dataset
+### 📖 3.1 Indexed Corpus (Bhagavad Gita + Valmiki Ramayana)
 
 The corpus contains original Sanskrit verses and their corresponding translations.
 
-| 📦 Dataset component | 🔢 Records |
 |---|---:|
-| 🕉️ Sanskrit verses | 701 |
-| 🇬🇧 English translations | 3,505 |
-| 🇮🇳 Hindi translations | 1,402 |
-| **🏆 Total searchable records** | **5,608** |
+| --- | --- |
+| 🕉️ Bhagavad Gita — Sanskrit verses | 701 |
+| 🇬🇧 Bhagavad Gita — English translations | 3,505 |
+| 🇮🇳 Bhagavad Gita — Hindi translations | 1,402 |
+| 🏹 Valmiki Ramayana — Bilingual EN/SA shlokas | 23,291 |
+| **🏆 Total searchable records** | **28,899** |
 
-The dataset covers all 18 chapters of the Bhagavad Gita and includes translation records from seven translators.
+The Bhagavad Gita dataset covers all 18 chapters and includes translation records from seven translators. The Valmiki Ramayana dataset covers all seven Kandas with Sanskrit text, English explanations, and narrative context (`comments`).
 
 ### 🧹 3.2 Dataset Standardization
 
 Heterogeneous source records were consolidated into a unified structure containing fields such as:
 
 - 🏷️ `chunk_id`
-- 🏷️ `chapter`
-- 🏷️ `verse`
+- 🏷️ `chapter` / `kanda` & `sarga`
+- 🏷️ `verse` / `shloka`
 - 🏷️ `language`
 - 🏷️ `translator`
 - 🏷️ `content`
@@ -196,15 +197,15 @@ Using `merge_mahabharata.py`, approximately **11,721 parallel Sanskrit–English
 
 This creates a structured foundation for multilingual Mahabharata exploration and future expansion of the retrieval corpus.
 
-The Mahabharata preparation dataset is maintained separately from the primary 5,608-record Bhagavad Gita retrieval index.
+The Mahabharata preparation dataset is maintained separately from the active 28,899-record Bhagavad Gita + Valmiki Ramayana retrieval index.
 
 ### 📜 3.4 Additional Literature
 
 The platform includes dedicated literature sections for:
 
-- 🪔 **Bhagavad Gita (श्रीमद्भगवद्गीता)**
-- 🏹 **Valmiki Ramayana (श्रीमद्वाल्मीकिरामायणम्)**
-- ⚔️ **Mahabharata (महाभारतम्)**
+- 🪔 **Bhagavad Gita (श्रीमद्भगवद्गीता)** — Live in RAG (`5,608` records)
+- 🏹 **Valmiki Ramayana (श्रीमद्वाल्मीकिरामायणम्)** — Live in RAG (`23,291` records)
+- ⚔️ **Mahabharata (महाभारतम्)** — `11,721` aligned pairs staged next
 
 These sections provide a foundation for integrated scripture reading and future expansion of corpus-grounded AI assistance.
 
@@ -224,10 +225,10 @@ To support this, Granthasetu uses two specialized sentence-transformer models.
 
 | 🌍 Language group | 🤖 Model | 📐 Vector dimensions | 🔢 Records |
 |---|---|---:|---:|
-| English and Sanskrit | `Bheri/ithasa-labse-en-sa` | 768 | 4,206 |
-| Hindi | `sentence-transformers/LaBSE` | 768 | 1,402 |
+| English and Sanskrit (Gita + Ramayana) | `Bheri/ithasa-labse-en-sa` | 768 | 27,497 |
+| Hindi (Gita) | `sentence-transformers/LaBSE` | 768 | 1,402 |
 
-The generated embedding matrices are normalized and stored in NumPy `.npz` files.
+The generated embedding matrices are normalized and stored in NumPy `.npz` / `.npy` files (`(27497, 768)` combined EN/SA matrix + `(1402, 768)` Hindi matrix).
 
 ### ❓ 4.2 Why Separate Embedding Pipelines?
 
@@ -258,23 +259,23 @@ This allows the system to retrieve relevant scripture content even when the quer
 
 📂 **Implementation:** `scripts/unified_multilingual_search.py`
 
-The retrieval engine combines dense semantic similarity with lexical keyword matching.
+The retrieval engine combines dense semantic similarity with probabilistic lexical matching using **BM25 (`rank-bm25`)**.
 
 ### 📊 5.1 Hybrid Scoring
 
 The implemented scoring configuration is:
 
 $$
-S(q,d)=0.85S_{\text{semantic}}+0.15S_{\text{keyword}}
+S(q,d)=0.80S_{\text{semantic}}+0.20S_{\text{BM25}}
 $$
 
 Where:
 
 - 🔸 $S(q,d)$ represents the combined relevance score.
 - 🔸 $S_{\text{semantic}}$ represents dense semantic similarity.
-- 🔸 $S_{\text{keyword}}$ represents lexical keyword matching.
+- 🔸 $S_{\text{BM25}}$ represents normalized BM25 lexical scoring (`BM25Okapi`).
 
-The semantic component identifies conceptually related passages, while keyword matching provides additional relevance signals.
+The semantic component identifies conceptually related passages, while BM25 rewards rare, high-signal entities (such as `Narada`, `Valmiki`, or `Hanuman`) while down-weighting common words.
 
 ### 🌱 5.2 Query Expansion
 
@@ -296,7 +297,8 @@ The expansion process enriches the original query with related terminology befor
 The retrieval engine also incorporates:
 
 - ⚡ Exact chapter and verse reference parsing.
-- ⚡ Chapter-specific filtering.
+- ⚡ Dynamic Chapter (Gita) and Kanda (Ramayana) filtering.
+- ⚡ Ramayana narrative `comments` context included in retrieval & generation.
 - ⚡ Language-aware retrieval.
 - ⚡ Duplicate-result removal.
 - ⚡ Top-K result selection.
@@ -324,7 +326,7 @@ Granthasetu uses a locally hosted Large Language Model to generate natural-langu
 | Context window | 4,096 tokens |
 | Maximum output | 750 tokens |
 | Temperature | 0.1 |
-| Retrieval threshold | 0.30 |
+| Semantic abstention threshold | 0.38 |
 | Generation mode | Evidence-grounded |
 
 ### 🔄 6.1 Generation Workflow
@@ -333,7 +335,7 @@ The generation module separates answer preparation into distinct stages.
 
 **1️⃣ Evidence preparation**
 
-`prepare_evidence()` organizes retrieved scripture passages and their associated metadata.
+`prepare_evidence()` organizes retrieved scripture passages and their associated metadata with distinct formatting for Bhagavad Gita and Valmiki Ramayana.
 
 **2️⃣ Prompt construction**
 
@@ -349,11 +351,11 @@ The generated response is checked against the available retrieved references.
 
 **5️⃣ Controlled abstention**
 
-When retrieval confidence is insufficient, the system returns an insufficient-evidence response instead of generating an unsupported answer.
+When retrieval confidence (`semantic_score`) is below `0.38` (and the query is not an exact reference or filtered Chapter/Kanda lookup), the system returns an insufficient-evidence response instead of generating an unsupported answer.
 
 Example abstention:
 
-> ⚠️ I could not find sufficient supporting information in the available Bhagavad Gita dataset.
+> ⚠️ I could not find sufficient supporting information in the available Bhagavad Gita and Valmiki Ramayana datasets.
 
 ### 🏠 6.2 Why Local Generation?
 
@@ -420,14 +422,14 @@ It combines AI-powered literature exploration with an interactive educational ex
 
 ### 💬 8.1 AI Assistant
 
-An AI-powered interface for asking questions about the Bhagavad Gita.
+An AI-powered interface for asking questions about the Bhagavad Gita and Valmiki Ramayana.
 
 Key capabilities:
 
 - ✨ Natural-language questions.
 - ✨ English, Hindi, and Sanskrit retrieval support.
 - ✨ Conceptual scripture search.
-- ✨ Chapter and verse-specific queries.
+- ✨ Chapter, Kanda, and verse-specific queries.
 - ✨ Evidence-grounded explanations.
 - ✨ Retrieved scripture references.
 - ✨ Insufficient-evidence responses.
@@ -501,38 +503,37 @@ Certificate generation is designed to support print-ready PDF output.
 
 ## 📈 9. Experimental Evaluation & Results
 
-The RAG pipeline was evaluated using exact-reference retrieval, conceptual queries, chapter filtering, and out-of-domain questions.
+The unified **28,899-record** RAG pipeline was formally evaluated using `scripts/evaluate_rag.py` (results saved in `data/evaluation_results.json`) across 15 gold-standard test cases covering the Bhagavad Gita, Valmiki Ramayana, Hindi, Sanskrit, and out-of-domain abstention.
 
-### 🧪 9.1 Retrieval Benchmarks
+### 🧪 9.1 Retrieval & Abstention Benchmarks
 
-| 🔬 Evaluation | ❓ Query / Test | ✅ Observed result |
+| 🔬 Evaluation Metric / Test | ❓ Query / Scope | ✅ Observed result |
 |---|---|---|
-| 🎯 Exact verse retrieval | Bhagavad Gita 2.47 | Correct verse ranked first; score 0.9680 |
-| 💡 Conceptual retrieval | Importance of selfless action | BG 18.23 improved from Rank 3 to Rank 1 after query expansion; score 0.5833 |
-| 📑 Chapter filtering | Summarize Chapter 2 | Eight retrieved passages restricted to Chapter 2 |
-| 🧘 Karma Yoga | Explain Karma Yoga | Relevant passages including BG 2.47, 2.48, 3.8, and 3.19 |
-| 🍃 Detachment | Detachment from fruits of action | Relevant passages including BG 5.12, 2.47, and 4.20 |
+| 🎯 **Hit@5 / Recall@5** | 12 in-domain queries (Gita, Ramayana, Hindi, Sanskrit) | **12 / 12 (100.0%)** |
+| 📊 **Mean Reciprocal Rank (MRR)** | Ranking precision across all 12 in-domain queries | **0.9583** (11 at Rank 1, 1 at Rank 2) |
+| 🚫 **Abstention Accuracy** | 3 out-of-domain queries (Geography, Science, Sports) | **3 / 3 (100.0%)** via `semantic_score < 0.38` |
+| 📖 Exact verse lookup (`BG-01`) | Bhagavad Gita 2.47 | Rank 1; combined score **0.9698** |
+| 🏹 Ramayana opening (`VR-01`) | Qualities Valmiki asked Narada about | Bala Kanda 1.1 at Rank 1; score **0.8038** |
+| 🕉️ Sanskrit exact shloka (`SK-01`/`SK-02`) | Opening verses of Gita & Valmiki Ramayana | Both Rank 1 (**0.6638** / **0.4834**) |
 
-### 🤖 9.2 Generation Evaluation
-
-A six-query English evaluation suite was conducted.
+### 🤖 9.2 Evaluation Outcome
 
 | 📏 Metric | 📊 Observed result |
 |---|---:|
-| Total benchmark queries | 6 |
-| In-domain queries | 4 |
-| Out-of-domain queries | 2 |
-| ✅ Grounded answers generated | 4 |
-| 🚫 Unsupported queries correctly abstained | 2 |
-| ❌ Execution errors | 0 |
+| Total indexed records | 28,899 |
+| Total benchmark test cases | 15 |
+| In-domain queries | 12 |
+| Out-of-domain queries | 3 |
+| ✅ Recall@5 | 100.0% (12/12) |
+| 🚫 Unsupported queries correctly abstained | 100.0% (3/3) |
 
-> 🏁 **Evaluation outcome:** All six test cases completed without execution errors, with four grounded answers and two controlled abstentions.
+> 🏁 **Evaluation outcome:** All 15 benchmark test cases passed cleanly with **100% Recall@5**, **0.9583 MRR**, and **100% Abstention Accuracy**.
 
 These results represent the observed outcomes of the tested evaluation suite, not a guarantee of universal factual accuracy.
 
 ### 🔭 9.3 Evaluation Scope
 
-The current evaluation focuses on retrieval relevance, reference handling, chapter filtering, and controlled generation.
+The current evaluation focuses on retrieval relevance, reference handling, chapter/kanda filtering, and controlled abstention.
 
 Further evaluation is required for:
 
@@ -552,11 +553,13 @@ Further evaluation is required for:
 
 | 🚧 Engineering challenge | 💡 Implemented solution |
 |---|---|
-| Inconsistent source structures | Unified multilingual JSON schema and metadata standardization |
+| Inconsistent source structures | Unified multilingual JSON schema and metadata standardization across 28,899 records |
 | Devanagari text integrity | UTF-8 verification and structured text processing |
-| Conceptual queries missing relevant verses | Hybrid retrieval with domain-specific query expansion |
+| 23,291 Ramayana shlokas slow on local CPU | Compressed as `.zip` and encoded on Google Colab T4 GPU in ~6m 24s |
+| Flat keyword scoring diluted rare entities | Upgraded to BM25 (`rank-bm25`) with Ramayana narrative `comments` context |
+| BM25 0–1 normalization bypassed abstention | Switched pre-LLM abstention gate to raw dense `semantic_score < 0.38` |
 | Language-specific embedding requirements | Separate English/Sanskrit and Hindi embedding indexes |
-| Duplicate or irrelevant retrieval results | Metadata filtering, deduplication, and ranking |
+| Duplicate or irrelevant retrieval results | Metadata filtering (Chapter/Kanda), deduplication, and ranking |
 | LLM-generated unsupported explanations | Evidence-based prompting and controlled abstention |
 | Limited hardware resources | Lightweight local model through Ollama |
 | Browser-to-backend communication | FastAPI CORS configuration |
@@ -581,6 +584,7 @@ Further evaluation is required for:
 - Python
 - Natural Language Processing
 - Retrieval-Augmented Generation
+- BM25 (`rank-bm25`)
 - Sentence Transformers
 - `Bheri/ithasa-labse-en-sa`
 - `sentence-transformers/LaBSE`
@@ -652,13 +656,17 @@ Sanskrit-RAG-Project/
 │   │   ├── embeddings/
 │   │   ├── nlp/
 │   │   ├── preprocessing/
-│   │   └── rag/
+│   │   ├── rag/
+│   │   └── ramayana/
+│   ├── evaluation_results.json
+│   ├── ramayana_chunks.json
 │   └── reports/
 │
 ├── frontend/
 │   ├── assets/
 │   ├── data/
 │   ├── index.html
+│   ├── architecture.html
 │   ├── ai_assistant.html
 │   ├── bhagavad_geeta.html
 │   ├── ramayana.html
@@ -671,6 +679,7 @@ Sanskrit-RAG-Project/
 ├── scripts/
 │   ├── unified_multilingual_search.py
 │   ├── rag_generation.py
+│   ├── evaluate_rag.py
 │   ├── verify_merged_dataset.py
 │   └── ...
 │
@@ -690,12 +699,12 @@ Sanskrit-RAG-Project/
 
 The major engineering contributions of Granthasetu include:
 
-1. 📚 **Multilingual scripture corpus:** Preparation of 5,608 searchable Bhagavad Gita records across Sanskrit, English, and Hindi.
+1. 📚 **Multilingual scripture corpus:** Preparation of 28,899 searchable records across the Bhagavad Gita (5,608) and Valmiki Ramayana (23,291).
 2. 🧬 **Dual embedding architecture:** Separate 768-dimensional embedding pipelines for English/Sanskrit and Hindi.
-3. 🔍 **Hybrid retrieval:** Integration of semantic similarity and lexical matching.
+3. 🔍 **Hybrid retrieval:** Integration of LaBSE semantic similarity (80%) and BM25 lexical matching (20%).
 4. 💡 **Concept-aware retrieval:** Domain-specific query expansion for philosophical and thematic queries.
 5. 🛡️ **Evidence-grounded generation:** Local LLM generation constrained by retrieved scripture passages.
-6. 🚫 **Controlled abstention:** Explicit rejection of unsupported questions.
+6. 🚫 **Controlled abstention:** Explicit rejection of unsupported questions via a calibrated `0.38` semantic threshold (100% accuracy on benchmark).
 7. 🔌 **Full-stack integration:** Connection of the RAG pipeline to a FastAPI-based web application.
 8. 🎓 **Digital Sanskrit education:** Integration of scripture reading, structured learning, gamification, and progress tracking.
 
@@ -709,16 +718,16 @@ Granthasetu is an evolving research and development project.
 
 ### ⚠️ Current Limitations
 
-- 🔸 The primary evaluated RAG corpus is currently the Bhagavad Gita.
-- 🔸 Mahabharata data preparation is maintained separately from the primary retrieval index.
-- 🔸 Ramayana and Mahabharata literature modules require continued corpus integration for equivalent evidence-grounded Q&A.
+- 🔸 The evaluated RAG corpus currently covers the Bhagavad Gita and Valmiki Ramayana.
+- 🔸 Mahabharata data preparation (11,721 pairs) is maintained separately from the primary retrieval index.
+- 🔸 Mahabharata requires corpus indexing for equivalent evidence-grounded Q&A.
 - 🔸 Chapter-level answer generation requires further refinement for completeness and consistency.
 - 🔸 Sanskrit grammar and linguistic analysis require broader evaluation.
 - 🔸 Retrieval benchmarks are currently limited in size.
 
 ### 🚀 Future Enhancements
 
-- 🌟 Expand multilingual RAG coverage to the Ramayana and Mahabharata.
+- 🌟 Expand multilingual RAG coverage to the Mahabharata (11,721 aligned pairs).
 - 🌟 Improve Sanskrit morphological and grammatical analysis.
 - 🌟 Introduce more comprehensive cross-scripture semantic retrieval.
 - 🌟 Develop larger human-verified evaluation datasets.
