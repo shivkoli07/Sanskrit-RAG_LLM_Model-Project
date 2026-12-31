@@ -537,7 +537,7 @@
         <i class="bi bi-funnel-fill text-danger"></i> Scripture Corpus View
       </div>
       <p class="small text-muted mb-2" style="font-size: 0.78rem;">
-        Select a Grantha topic for your session:
+        Select a Grantha topic for your session (102,558 indexed chunks live):
       </p>
 
       <div class="corpus-chip-grid" id="corpusFilterGroup">
@@ -556,13 +556,13 @@
         Explain Bhagavad Gita Chapter 2 Verse 47 in simple English.
       </button>
       <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
-        What guidance does the Bhagavad Gita give on Karma Yoga and duty?
+        What qualities of Shri Rama did Sage Valmiki ask Narada about in the Ramayana?
+      </button>
+      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
+        In Bhishma Parva of the Mahabharata, what happened on the battlefield?
       </button>
       <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
         Explain the meaning of "धर्मक्षेत्रे कुरुक्षेत्रे" from Chapter 1 Verse 1.
-      </button>
-      <button type="button" class="sample-prompt-btn" onclick="triggerSampleQuery(this.textContent)">
-        What are the qualities of a steady-minded person (Sthitaprajna)?
       </button>
 
       <div class="backend-status-pill mt-3">
@@ -570,7 +570,7 @@
           <span class="status-dot bg-warning" id="ragStatusDot"></span>
           <span id="ragStatusLabel">Checking Backend...</span>
         </div>
-        <div>Endpoint: 127.0.0.1:8000/ask &bull; Ollama</div>
+        <div>102,558 Chunks &bull; 127.0.0.1:8000/ask</div>
       </div>
     </aside>
 
@@ -616,7 +616,7 @@
             type="text"
             id="chatQuestionInput"
             class="composer-input"
-            placeholder="Ask about any shloka, character, philosophical concept, or Sanskrit grammar..."
+            placeholder="Ask about any shloka from Bhagavad Gita, Valmiki Ramayana, or Mahabharata..."
             autocomplete="off"
             required
           />
@@ -648,7 +648,6 @@
   let currentUser = null;
 
   document.addEventListener("DOMContentLoaded", () => {
-      // Preserve the existing login system.
       const rawUser = localStorage.getItem("granthasetu_user");
 
       if (!rawUser) {
@@ -666,7 +665,6 @@
       renderWelcomeMessage();
       checkBackendConnection();
 
-      // Process a question passed from the dashboard, if present.
       const pendingQuery = localStorage.getItem(
           "granthasetu_pending_query"
       );
@@ -798,11 +796,6 @@
       }
   }
 
-  // Important:
-  // The current FastAPI /ask endpoint does not accept a corpus filter.
-  // Corpus buttons currently update the interface only.
-  // They do not change the documents searched by the RAG pipeline.
-
 
   /* ================= INPUT HELPERS ================= */
 
@@ -874,9 +867,10 @@
                   </p>
 
                   <p class="mb-0">
-                      Ask a question about the Bhagavad Gita or the
-                      Sanskrit literature available in the current
-                      knowledge collection.
+                      Ask a question about the <strong>Bhagavad Gita</strong>,
+                      <strong>Valmiki Ramayana</strong>, or
+                      <strong>Mahabharata</strong> (102,558 indexed shlokas
+                      across English, Sanskrit, and Hindi).
                   </p>
               </div>
           </div>
@@ -1033,7 +1027,7 @@
 
           <div class="msg-bubble ai-bubble">
               <div class="small text-muted mb-1">
-                  Searching your Sanskrit literature collection
+                  Searching 102,558 Sanskrit scripture records
                   and generating an answer...
               </div>
 
@@ -1075,9 +1069,9 @@
                       const label = typeof source === "string"
                           ? source
                           : (
+                              source.reference ||
                               source.source ||
                               source.title ||
-                              source.reference ||
                               source.verse ||
                               JSON.stringify(source)
                           );

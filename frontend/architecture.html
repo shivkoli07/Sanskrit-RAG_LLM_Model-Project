@@ -398,7 +398,7 @@
     <section class="row g-3 mb-4">
       <div class="col-6 col-md-4 col-lg-2">
         <div class="snapshot-metric-card">
-          <div class="snapshot-num">28,899</div>
+          <div class="snapshot-num">102,558</div>
           <div class="snapshot-label">Indexed RAG Chunks</div>
         </div>
       </div>
@@ -417,12 +417,12 @@
       <div class="col-6 col-md-4 col-lg-2">
         <div class="snapshot-metric-card">
           <div class="snapshot-num">100%</div>
-          <div class="snapshot-label">Recall@5 (12/12)</div>
+          <div class="snapshot-label">Recall@5 (15/15)</div>
         </div>
       </div>
       <div class="col-6 col-md-4 col-lg-2">
         <div class="snapshot-metric-card">
-          <div class="snapshot-num">0.9583</div>
+          <div class="snapshot-num">0.9667</div>
           <div class="snapshot-label">MRR Score</div>
         </div>
       </div>
@@ -440,7 +440,7 @@
         <h4 class="mb-0 fw-bold" style="font-family: 'Cinzel', serif; color: #F7D488;">
           <i class="bi bi-diagram-3-fill me-2"></i>End-to-End GranthaSetu Engineering Pipeline
         </h4>
-        <span class="badge bg-warning text-dark fw-bold">100% Local-Data Grounded RAG &bull; Gita + Ramayana Live</span>
+        <span class="badge bg-warning text-dark fw-bold">Local-Data Grounded RAG &bull; Gita + Ramayana + Mahabharata Live</span>
       </div>
 
       <div class="row g-3">
@@ -449,7 +449,7 @@
             <div class="step-badge-num">1</div>
             <div class="fw-bold text-warning small mb-1">Unified Scripture Corpus</div>
             <p class="small mb-0 text-light opacity-75">
-              Indexed <strong>28,899 chunks</strong>: <strong>5,608 Bhagavad Gita</strong> (4,206 En/Sa + 1,402 Hindi) &amp; <strong>23,291 Valmiki Ramayana</strong> bilingual shlokas. (11,721 Mahabharata pairs staged next.)
+              Indexed <strong>102,558 chunks</strong>: <strong>5,608 Bhagavad Gita</strong> (4,206 En/Sa + 1,402 Hindi), <strong>23,291 Valmiki Ramayana</strong>, and <strong>73,659 Mahabharata</strong> bilingual shlokas.
             </p>
           </div>
         </div>
@@ -458,7 +458,7 @@
             <div class="step-badge-num">2</div>
             <div class="fw-bold text-warning small mb-1">Dual 768-D Embeddings</div>
             <p class="small mb-0 text-light opacity-75">
-              Combined <code>(27497, 768)</code> English/Sanskrit matrix via <code>Bheri/ithasa-labse-en-sa</code> (Colab T4 GPU) and <code>(1402, 768)</code> Hindi matrix via <code>LaBSE</code>.
+              Combined <code>(101156, 768)</code> English/Sanskrit matrix via <code>Bheri/ithasa-labse-en-sa</code> (Colab T4 GPU) and <code>(1402, 768)</code> Hindi matrix via <code>LaBSE</code>.
             </p>
           </div>
         </div>
@@ -467,7 +467,7 @@
             <div class="step-badge-num">3</div>
             <div class="fw-bold text-warning small mb-1">Hybrid LaBSE + BM25</div>
             <p class="small mb-0 text-light opacity-75">
-              <strong>80% semantic + 20% BM25</strong> (<code>rank-bm25</code>) scoring in <code>unified_multilingual_search.py</code> with Kanda/Chapter filtering &amp; Ramayana context summaries.
+              <strong>80% semantic + 20% BM25</strong> (<code>rank-bm25</code>) scoring in <code>unified_multilingual_search.py</code> with Chapter, Kanda &amp; Parva alias filtering.
             </p>
           </div>
         </div>
@@ -476,7 +476,7 @@
             <div class="step-badge-num">4</div>
             <div class="fw-bold text-warning small mb-1">Local Qwen 2.5 Grounding</div>
             <p class="small mb-0 text-light opacity-75">
-              <code>rag_generation.py</code> feeds evidence to local <strong>Ollama (qwen2.5:1.5b)</strong> with a <strong>0.38 semantic abstention gate</strong> and scripture-aware citation checks.
+              <code>rag_generation.py</code> feeds evidence to local <strong>Ollama (qwen2.5:1.5b)</strong> with a <strong>0.38 semantic gate</strong>, concept-overlap check, and citation checks.
             </p>
           </div>
         </div>
@@ -517,7 +517,7 @@
             A Retrieval-Augmented Generation Model for Sanskrit Language and Literature using Large Language Models
           </h2>
           <div class="small text-muted">
-            System Name: <strong>GRANTHASETU (श्रीमद्ग्रन्थसेतुः)</strong> &bull; Indexed Corpus: <strong>28,899 Chunks</strong> (Bhagavad Gita + Valmiki Ramayana) &bull; Architecture: Hybrid LaBSE + BM25 Local RAG
+            System Name: <strong>GRANTHASETU (श्रीमद्ग्रन्थसेतुः)</strong> &bull; Indexed Corpus: <strong>102,558 Chunks</strong> (Bhagavad Gita + Valmiki Ramayana + Mahabharata) &bull; Architecture: Hybrid LaBSE + BM25 Local RAG
           </div>
         </div>
         <button type="button" class="btn btn-maroon-solid btn-sm no-print" onclick="window.print()">
@@ -528,24 +528,24 @@
       <!-- 1. EXECUTIVE SUMMARY & ARCHITECTURAL CONSTRAINTS -->
       <h3 class="report-section-heading">1. Executive Summary &amp; Core Architectural Constraints</h3>
       <p style="line-height: 1.75;">
-        <strong>GranthaSetu</strong> solves a core limitation of general-purpose Large Language Models when applied to classical Indian scriptures: ungrounded LLMs frequently misquote Sanskrit verses, fabricate chapter-verse citations, or blend commentaries indiscriminately. To guarantee scholarly fidelity across both the <strong>Bhagavad Gita</strong> and <strong>Valmiki Ramayana</strong> (28,899 indexed records), the system operates under five architectural principles:
+        <strong>GranthaSetu</strong> solves a core limitation of general-purpose Large Language Models when applied to classical Indian scriptures: ungrounded LLMs frequently misquote Sanskrit verses, fabricate chapter-verse citations, or blend commentaries indiscriminately. To maintain scholarly fidelity across the <strong>Bhagavad Gita</strong>, <strong>Valmiki Ramayana</strong>, and <strong>Mahabharata</strong> (102,558 indexed records), the system operates under five architectural principles:
       </p>
       <ul style="line-height: 1.75;">
         <li><strong>Zero External Generative APIs:</strong> All retrieval and natural language generation execute locally without relying on commercial third-party LLM APIs.</li>
-        <li><strong>Strict Multi-Scripture Grounding:</strong> Every response is synthesized exclusively from metadata-verified scripture records with distinct citations for Bhagavad Gita (<code>Chapter/Verse</code>) and Valmiki Ramayana (<code>Kanda/Sarga/Shloka</code>).</li>
-        <li><strong>Calibrated Semantic Abstention:</strong> Out-of-scope queries below the <code>0.38</code> dense semantic similarity threshold are rejected in ~1.6–2.2 seconds without invoking the LLM, achieving <strong>100% Abstention Accuracy (3/3)</strong>.</li>
-        <li><strong>Hardware-Optimized Local Inference:</strong> Runs smoothly on a standard Windows workstation (8 GB RAM) using <code>Ollama</code> and <code>Qwen 2.5 1.5B</code>, while heavy batch embedding of the 23,291 Ramayana shlokas was accelerated on Google Colab T4 GPU.</li>
+        <li><strong>Strict Multi-Scripture Grounding:</strong> Every response is synthesized from metadata-verified scripture records with distinct citations for Bhagavad Gita (<code>Chapter/Verse</code>), Valmiki Ramayana (<code>Kanda/Sarga/Shloka</code>), and Mahabharata (<code>Parva/Ch/Shloka</code>).</li>
+        <li><strong>Calibrated Semantic &amp; Concept Abstention:</strong> Out-of-scope queries below the <code>0.38</code> dense semantic similarity threshold or failing concept-overlap coverage are rejected before invoking the LLM, achieving <strong>100% Abstention Accuracy (3/3)</strong>.</li>
+        <li><strong>Hardware-Optimized Local Inference:</strong> Runs on a standard Windows workstation (8 GB RAM) using <code>Ollama</code> and <code>Qwen 2.5 1.5B</code>, while heavy batch embedding of the 23,291 Ramayana and 73,659 Mahabharata shlokas was accelerated on Google Colab T4 GPU.</li>
         <li><strong>Unified Literature + Language Ecosystem:</strong> Pairs the RAG assistant with interactive scripture readers, an 8-phase Duolingo-style Sanskrit Tutor backed by MongoDB Atlas, and gamified learning exercises.</li>
       </ul>
 
       <!-- 2. CHRONOLOGICAL DEVELOPMENT PROCEDURE -->
-      <h3 class="report-section-heading">2. Step-by-Step Development Procedure (Phases 1 to 14)</h3>
+      <h3 class="report-section-heading">2. Step-by-Step Development Procedure (Phases 1 to 15)</h3>
 
       <div class="mt-3">
         <div class="timeline-phase-item">
-          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 1 &amp; 2 — Bhagavad Gita Corpus &amp; Mahabharata Preparation</h6>
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 1 &amp; 2 — Bhagavad Gita Corpus Preparation</h6>
           <p class="small mb-0" style="line-height: 1.65;">
-            Collected primary Bhagavad Gita records across Sanskrit, English, and Hindi into a unified UTF-8 JSON schema yielding <strong>1,402 Hindi records</strong> and <strong>4,206 English/Sanskrit records</strong> (<strong>5,608 chunks</strong>). Also aligned <strong>11,721 parallel Sanskrit–English verse pairs</strong> across 18 Parvas of the Mahabharata via <code>merge_mahabharata.py</code> for the upcoming expansion phase.
+            Collected primary Bhagavad Gita records across Sanskrit, English, and Hindi into a unified UTF-8 JSON schema yielding <strong>1,402 Hindi records</strong> and <strong>4,206 English/Sanskrit records</strong> (<strong>5,608 chunks</strong>).
           </p>
         </div>
 
@@ -573,20 +573,27 @@
         <div class="timeline-phase-item">
           <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 12 &amp; 13 — Valmiki Ramayana Indexing (23,291 Shlokas) &amp; BM25 Upgrade</h6>
           <p class="small mb-0" style="line-height: 1.65;">
-            Encoded all <strong>23,291 bilingual Valmiki Ramayana chunks</strong> (<code>ramayana_chunks.json</code>) on Google Colab T4 GPU in 6m 24s using <code>Bheri/ithasa-labse-en-sa</code>, producing <code>ramayana_en_sa_embeddings.npy</code> with shape <code>(23291, 768)</code>. Merged it via <code>np.vstack</code> into a unified <code>(27497, 768)</code> English/Sanskrit matrix (<strong>28,899 total records</strong> with Hindi). Upgraded <code>unified_multilingual_search.py</code> from flat keyword overlap to <strong>BM25 (<code>rank-bm25</code>)</strong> with an <strong>80% semantic / 20% BM25</strong> split, dynamic Kanda filtering, and Ramayana narrative <code>comments</code> context.
+            Encoded all <strong>23,291 bilingual Valmiki Ramayana chunks</strong> on Google Colab T4 GPU in 6m 24s using <code>Bheri/ithasa-labse-en-sa</code>, producing <code>ramayana_en_sa_embeddings.npy</code> with shape <code>(23291, 768)</code>. Upgraded <code>unified_multilingual_search.py</code> from flat keyword overlap to <strong>BM25 (<code>rank-bm25</code>)</strong> with an <strong>80% semantic / 20% BM25</strong> split, dynamic Kanda filtering, and Ramayana narrative <code>comments</code> context.
+          </p>
+        </div>
+
+        <div class="timeline-phase-item">
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 14 — Full Mahabharata Integration (73,659 Shlokas)</h6>
+          <p class="small mb-0" style="line-height: 1.65;">
+            Verified all <strong>9 volumes</strong> (2,110 chapters, 148 unique sub-parvas, 0 mismatched chapters) in <code>scripts/verify_mahabharata_dataset.py</code>, generated <code>mahabharata_chunks.json</code>, and encoded all <strong>73,659 aligned Sanskrit–English pairs</strong> on Google Colab T4 GPU in 7.17 minutes (<code>(73659, 768)</code>). Merged via <code>np.vstack</code> into the unified <strong>(101,156, 768)</strong> EN/SA matrix (<strong>102,558 total records</strong> with Hindi) and added major-Parva to sub-parva alias filtering.
           </p>
         </div>
 
         <div class="timeline-phase-item pb-0">
-          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 14 — Formal Evaluation Benchmark &amp; Abstention Calibration</h6>
+          <h6 class="fw-bold mb-1" style="color: var(--coffee-dark);">Phase 15 — 18-Case Evaluation Benchmark &amp; Abstention Calibration</h6>
           <p class="small mb-0" style="line-height: 1.65;">
-            Built <code>scripts/evaluate_rag.py</code> covering 15 gold-standard test cases (Bhagavad Gita, Valmiki Ramayana, Hindi, Sanskrit, and out-of-domain abstention). Identified and resolved BM25 normalization inflating out-of-domain combined scores by switching the pre-LLM abstention gate to dense <code>semantic_score &lt; 0.38</code> with scope protection for explicit Chapter/Kanda lookups—achieving <strong>100% Recall@5 (12/12)</strong>, <strong>0.9583 MRR</strong>, and <strong>100% Abstention Accuracy (3/3)</strong>.
+            Expanded <code>scripts/evaluate_rag.py</code> to 18 gold-standard test cases covering the Bhagavad Gita, Valmiki Ramayana, Mahabharata, Hindi, Sanskrit, and out-of-domain abstention. Added a concept-coverage gate requiring term overlap when dense semantic confidence is below <code>0.50</code>—achieving <strong>100.0% Recall@5 (15/15)</strong>, <strong>0.9667 MRR</strong>, and <strong>100.0% Abstention Accuracy (3/3)</strong>.
           </p>
         </div>
       </div>
 
       <!-- 3. EXPERIMENTAL EVALUATION & BENCHMARKS -->
-      <h3 class="report-section-heading">3. Experimental Evaluation &amp; Verified Benchmarks (28,899 Records)</h3>
+      <h3 class="report-section-heading">3. Experimental Evaluation &amp; Verified Benchmarks (102,558 Records)</h3>
       <div class="table-responsive">
         <table class="table table-bordered table-report align-middle">
           <thead>
@@ -600,38 +607,44 @@
           <tbody>
             <tr>
               <td><strong>Hit@5 / Recall@5</strong></td>
-              <td>12 in-domain queries (Gita, Ramayana, Hindi, Sanskrit)</td>
-              <td><strong>12 / 12 (100.0%)</strong> retrieved within top 5 results</td>
+              <td>15 in-domain queries (Gita, Ramayana, Mahabharata, Hindi, Sanskrit)</td>
+              <td><strong>15 / 15 (100.0%)</strong> retrieved within top 5 results</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
             <tr>
               <td><strong>Mean Reciprocal Rank (MRR)</strong></td>
-              <td>Ranking precision across all 12 in-domain queries</td>
-              <td><strong>0.9583</strong> (11 queries at Rank 1, 1 query at Rank 2)</td>
+              <td>Ranking precision across all 15 in-domain queries</td>
+              <td><strong>0.9667</strong> (14 queries at Rank 1, 1 query at Rank 2)</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
             <tr>
               <td><strong>Abstention Accuracy</strong></td>
               <td>3 out-of-domain queries (Geography, Science, Sports)</td>
-              <td><strong>3 / 3 (100.0%)</strong> rejected via <code>semantic_score &lt; 0.38</code> (~1.6–2.2s, no LLM call)</td>
+              <td><strong>3 / 3 (100.0%)</strong> rejected pre-LLM via <code>0.38</code> semantic + concept-overlap gate</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
             <tr>
               <td><strong>Exact Verse Lookup (BG-01)</strong></td>
               <td><em>"What does Chapter 2 Verse 47 say?"</em></td>
-              <td><strong>BG 2.47</strong> at Rank 1 (Combined Score: <strong>0.9698</strong>, 1.27s)</td>
+              <td><strong>BG 2.47</strong> at Rank 1 (Combined Score: <strong>0.9698</strong>)</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
             <tr>
               <td><strong>Ramayana Opening (VR-01)</strong></td>
               <td><em>"What qualities of Shri Rama did Sage Valmiki ask Narada about?"</em></td>
-              <td><strong>Bala Kanda, Sarga 1, Shloka 1</strong> at Rank 1 (Sem: 0.6048, BM25: 1.0, Comb: <strong>0.8038</strong>)</td>
+              <td><strong>Bala Kanda, Sarga 1, Shloka 1</strong> at Rank 1 (Comb: <strong>0.7998</strong>)</td>
+              <td><span class="badge bg-success">Passed</span></td>
+            </tr>
+            <tr>
+              <td><strong>Mahabharata Parva Alias (MB-02)</strong></td>
+              <td><em>"In Bhishma Parva of the Mahabharata, what happened on the battlefield?"</em></td>
+              <td><strong>Bhishma-Vadha Parva, Ch 116, Shloka 1</strong> at Rank 1 (0.69s, Comb: <strong>0.6236</strong>)</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
             <tr>
               <td><strong>Sanskrit Exact Match (SK-01 / SK-02)</strong></td>
               <td>Devanagari opening shlokas of Gita &amp; Valmiki Ramayana</td>
-              <td>Both hit <strong>Rank 1</strong> (Gita 1.1: <strong>0.6638</strong>; Ramayana 1.1.1: <strong>0.4834</strong>)</td>
+              <td>Both hit <strong>Rank 1</strong> (Gita 1.1: <strong>0.6554</strong>; Ramayana 1.1.1: <strong>0.4834</strong>)</td>
               <td><span class="badge bg-success">Passed</span></td>
             </tr>
           </tbody>
@@ -652,23 +665,23 @@
           <tbody>
             <tr>
               <td>1</td>
-              <td>Heterogeneous structure &amp; Devanagari encoding across Gita &amp; Ramayana datasets</td>
-              <td>Standardized all 28,899 records into a unified UTF-8 JSON schema with scripture-aware <code>source</code>, <code>kanda/chapter</code>, and <code>shloka/verse</code> metadata.</td>
+              <td>Heterogeneous structure &amp; Devanagari encoding across Gita, Ramayana &amp; Mahabharata datasets</td>
+              <td>Standardized all 102,558 records into a unified UTF-8 JSON schema with scripture-aware <code>source</code>, <code>parva/kanda/chapter</code>, and <code>shloka/verse</code> metadata.</td>
             </tr>
             <tr>
               <td>2</td>
-              <td>23,291 Ramayana shlokas too slow to embed on local CPU; Colab sidebar upload truncated JSON</td>
-              <td>Compressed dataset as <code>.zip</code> and encoded all 23,291 chunks on Google Colab T4 GPU in 6m 24s, generating <code>(23291, 768)</code> vectors.</td>
+              <td>96,950 epic shlokas too slow to embed on local CPU</td>
+              <td>Compressed datasets as <code>.zip</code> and encoded on Google Colab T4 GPU (Ramayana: 6m 24s; Mahabharata: 7.17 min) producing normalized 768-D matrices.</td>
             </tr>
             <tr>
               <td>3</td>
-              <td>Flat keyword scoring treated common words (<em>"Rama"</em>) equal to rare entities (<em>"Narada"</em>)</td>
-              <td>Replaced keyword overlap with <strong>BM25 (<code>rank-bm25</code>)</strong> and included Ramayana <code>comments</code> context—boosting Bala Kanda 1.1 to Rank 1 with zero hardcoded query rules.</td>
+              <td>Mahabharata uses 148 sub-parva names instead of the 18 major Parva titles</td>
+              <td>Built <code>MAHABHARATA_PARVA_ALIASES</code> in <code>unified_multilingual_search.py</code>, routing queries directly to the right sub-parva and cutting Bhishma Parva latency from 4.09s to 0.69s.</td>
             </tr>
             <tr>
               <td>4</td>
-              <td>BM25 0–1 normalization inflated combined scores on out-of-domain queries, bypassing abstention</td>
-              <td>Decoupled the abstention gate to check raw dense <code>semantic_score &lt; 0.38</code> with explicit scope protection, raising abstention accuracy from 0% to <strong>100% (3/3)</strong>.</td>
+              <td>Scaling to 102,558 records raised max cosine similarity on off-domain sports queries (0.4521)</td>
+              <td>Added alphanumeric term extraction (<code>[a-zA-Z0-9]{4,}</code>) and a 50% concept-coverage requirement below <code>0.50</code> semantic score, restoring <strong>3/3 (100%)</strong> abstention.</td>
             </tr>
             <tr>
               <td>5</td>
@@ -686,7 +699,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="fw-bold fs-5" style="font-family: 'Cinzel', serif; color: #F6D383;">GRANTHASETU</div>
-      <div class="small text-warning">A Retrieval-Augmented Generation Framework for Sanskrit Literature &bull; 28,899 Indexed Records</div>
+      <div class="small text-warning">A Retrieval-Augmented Generation Framework for Sanskrit Literature &bull; 102,558 Indexed Records</div>
     </div>
   </footer>
 
@@ -700,8 +713,8 @@
         icon: "assets/technologies/python.jpg",
         shortCode: "PY",
         meaning: "The primary programming language used for NLP preprocessing, dense vector retrieval, local LLM orchestration, benchmarking, and asynchronous web APIs.",
-        whereUsed: "Used across scripts/unified_multilingual_search.py, scripts/rag_generation.py, scripts/evaluate_rag.py, backend/main.py, backend/tutor_routes.py, and merge_mahabharata.py.",
-        howUsed: "Runs inside .venv311 to normalize UTF-8 Devanagari records, merge 28,899 embeddings, evaluate Recall@5/MRR/Abstention, and serve FastAPI endpoints."
+        whereUsed: "Used across scripts/unified_multilingual_search.py, scripts/rag_generation.py, scripts/evaluate_rag.py, scripts/verify_mahabharata_dataset.py, scripts/prepare_mahabharata_chunks.py, backend/main.py, and backend/tutor_routes.py.",
+        howUsed: "Runs inside .venv311 to normalize UTF-8 Devanagari records, merge 102,558 embeddings, evaluate Recall@5/MRR/Abstention, and serve FastAPI endpoints."
       },
       {
         id: "tech-nlp",
@@ -711,19 +724,19 @@
         icon: "assets/technologies/nlp.jpg",
         shortCode: "NLP",
         meaning: "Computational linguistics techniques enabling tokenization, cross-lingual semantic matching, concept query expansion, and Sanskrit morphological study.",
-        whereUsed: "Implemented in scripts/unified_multilingual_search.py (concept expansion, Kanda/Chapter extraction, tokenization) and the 8-phase Sanskrit Tutor syllabus.",
-        howUsed: "Combines concept-expanded English queries with Devanagari tokenization across Bhagavad Gita and Valmiki Ramayana records."
+        whereUsed: "Implemented in scripts/unified_multilingual_search.py (concept expansion, Parva/Kanda/Chapter extraction, tokenization) and the 8-phase Sanskrit Tutor syllabus.",
+        howUsed: "Combines concept-expanded English queries with Devanagari tokenization across Bhagavad Gita, Valmiki Ramayana, and Mahabharata records."
       },
       {
         id: "tech-bm25",
         category: "ai",
         name: "BM25 (rank-bm25)",
         badge: "Sparse Lexical Retrieval",
-        icon: "assets/technologies/nlp.jpg",
+        icon: "assets/technologies/bm25.jpg",
         shortCode: "BM25",
         meaning: "A probabilistic term-frequency / inverse-document-frequency (TF-IDF) ranking function that rewards rare, high-signal entities while down-weighting common words.",
         whereUsed: "Integrated into scripts/unified_multilingual_search.py using BM25Okapi over all selected English, Sanskrit, and Hindi records.",
-        howUsed: "Accounts for 20% of the hybrid retrieval score alongside 80% LaBSE dense similarity—elevating rare character queries like 'Valmiki' and 'Narada' without hardcoded per-query boosts."
+        howUsed: "Accounts for 20% of the hybrid retrieval score alongside 80% LaBSE dense similarity—elevating rare character and place queries like 'Valmiki', 'Narada', and 'Naimisharanya'."
       },
       {
         id: "tech-rag",
@@ -734,7 +747,7 @@
         shortCode: "RAG",
         meaning: "An AI architecture that retrieves verified domain passages from a curated knowledge base and supplies them as grounding evidence before generating an answer.",
         whereUsed: "Engineered in scripts/rag_generation.py (prepare_evidence, build_prompt, validate_references, answer_question) and exposed via POST /ask.",
-        howUsed: "Searches 28,899 chunks (Gita + Ramayana), applies a calibrated 0.38 semantic abstention gate, formats scripture-specific citations, and achieved 100% Recall@5 & 100% Abstention Accuracy."
+        howUsed: "Searches 102,558 chunks (Gita + Ramayana + Mahabharata), applies a calibrated 0.38 semantic gate with concept-overlap coverage, formats scripture-specific citations, and achieved 100% Recall@5 & 100% Abstention Accuracy."
       },
       {
         id: "tech-llm",
@@ -745,7 +758,7 @@
         shortCode: "LLM",
         meaning: "A transformer-based generative language model capable of synthesizing readable explanations and translations from retrieved scripture passages.",
         whereUsed: "Integrated in scripts/rag_generation.py using Qwen 2.5 1.5B with a 4,096-token context window and 750-token max generation limit.",
-        howUsed: "Operates at low temperature (0.1) under strict evidence-grounding rules so every answer cites exact Gita or Ramayana references."
+        howUsed: "Operates at low temperature (0.1) under strict evidence-grounding rules so every answer cites exact Gita, Ramayana, or Mahabharata references."
       },
       {
         id: "tech-ollama",
@@ -767,7 +780,7 @@
         shortCode: "HF",
         meaning: "Pretrained multilingual transformer encoders that map sentences across languages into a shared 768-dimensional semantic vector space.",
         whereUsed: "Loaded in scripts/unified_multilingual_search.py using Bheri/ithasa-labse-en-sa (English/Sanskrit) and sentence-transformers/LaBSE (Hindi).",
-        howUsed: "Encodes 27,497 English/Sanskrit chunks (4,206 Gita + 23,291 Ramayana) and 1,402 Hindi chunks (28,899 total) into normalized 768-D vectors."
+        howUsed: "Encodes 101,156 English/Sanskrit chunks (4,206 Gita + 23,291 Ramayana + 73,659 Mahabharata) and 1,402 Hindi chunks (102,558 total) into normalized 768-D vectors."
       },
       {
         id: "tech-numpy",
@@ -777,8 +790,8 @@
         icon: "assets/technologies/numpy.jpg",
         shortCode: "NP",
         meaning: "High-performance numerical array library used for storing dense embedding matrices and executing fast vector similarity calculations.",
-        whereUsed: "Used in scripts/unified_multilingual_search.py to merge and query (27497, 768) and (1402, 768) float32 embedding arrays in memory.",
-        howUsed: "Stacks Gita and Ramayana embeddings via np.vstack and computes cosine similarity via dot products in milliseconds."
+        whereUsed: "Used in scripts/unified_multilingual_search.py to merge and query (101156, 768) and (1402, 768) float32 embedding arrays in memory.",
+        howUsed: "Stacks Gita, Ramayana, and Mahabharata embeddings via np.vstack and computes cosine similarity via dot products in milliseconds."
       },
       {
         id: "tech-fastapi",
@@ -789,7 +802,7 @@
         shortCode: "API",
         meaning: "A modern Python web framework for building fast, type-safe REST APIs with built-in Swagger UI testing.",
         whereUsed: "Implemented in backend/main.py (/, /health, /ask) and backend/tutor_routes.py (/tutor/progress, /tutor/complete-phase, /tutor/verify-certificate).",
-        howUsed: "Bridges the frontend UI with both the 28,899-record RAG generation pipeline and MongoDB Atlas, complete with CORSMiddleware."
+        howUsed: "Bridges the frontend UI with both the 102,558-record RAG generation pipeline and MongoDB Atlas, complete with CORSMiddleware."
       },
       {
         id: "tech-uvicorn",
@@ -800,7 +813,7 @@
         shortCode: "ASGI",
         meaning: "A high-speed ASGI server for running asynchronous Python web services.",
         whereUsed: "Runs the FastAPI service via python -m uvicorn backend.main:app --reload on http://127.0.0.1:8000.",
-        howUsed: "Keeps both 768-D Sentence-Transformer models and the merged (27497, 768) matrix warm in RAM across requests."
+        howUsed: "Keeps both 768-D Sentence-Transformer models and the merged (101156, 768) matrix warm in RAM across requests."
       },
       {
         id: "tech-pydantic",
@@ -873,11 +886,11 @@
         category: "frontend",
         name: "Git & GitHub",
         badge: "Version Control & Repository Tracking",
-        icon: "assets/technologies/git.jpg",
+        icon: "assets/technologies/git&github.jpg",
         shortCode: "GIT",
         meaning: "Distributed version control system managing incremental code milestones across backend, scripts, and frontend modules.",
         whereUsed: "Tracks the Sanskrit-RAG-Project workspace across all development phases.",
-        howUsed: "Maintains clean commit history from initial RAG retrieval experiments to 28,899-record hybrid RAG integration while keeping .env secrets private."
+        howUsed: "Maintains clean commit history from initial RAG retrieval experiments to 102,558-record hybrid RAG integration while keeping .env secrets and large .npy indexes private."
       }
     ];
 
