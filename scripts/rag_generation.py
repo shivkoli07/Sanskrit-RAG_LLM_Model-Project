@@ -1,7 +1,7 @@
 import re
 import requests
 
-from unified_multilingual_search import retrieve
+from unified_multilingual_search import get_adjacent_context, retrieve
 
 
 # ============================================================
@@ -92,6 +92,18 @@ def prepare_evidence(results):
         if not text:
             continue
 
+        adjacent = {}
+        if index <= 2 and record:
+            try:
+                adjacent = get_adjacent_context(
+                    record,
+                    language=language,
+                    window=1
+                )
+            except Exception as err:
+                print(f"[WARN] Adjacent lookup failed for {reference}: {err}")
+                adjacent = {}
+
         evidence.append({
             "source_id": index,
             "source": source,
@@ -100,7 +112,8 @@ def prepare_evidence(results):
             "verse": verse,
             "language": language,
             "translator": translator,
-            "text": text
+            "text": text,
+            "adjacent": adjacent
         })
 
     return evidence
@@ -126,13 +139,23 @@ def build_prompt(question, evidence, answer_language):
                 f"Verse: {item['verse']}\n"
             )
 
+        adj = item.get("adjacent") or {}
+        combined_text = item["text"]
+        if "prev" in adj:
+            combined_text = (
+                f"[Shloka {adj['prev']['verse']}]: {adj['prev']['text']}\n"
+                f"[Shloka {item['verse']}]: {combined_text}"
+            )
+        if "next" in adj:
+            combined_text += f"\n[Shloka {adj['next']['verse']}]: {adj['next']['text']}"
+
         evidence_text += (
             f"\nSource {item['source_id']}\n"
             f"Book: {item['source']}\n"
             f"{ref_line}"
             f"Language: {item['language']}\n"
             f"Translator: {item['translator']}\n"
-            f"Text: {item['text']}\n"
+            f"Text:\n{combined_text}\n"
         )
 
     english_instructions = ""
@@ -149,6 +172,7 @@ ENGLISH ANSWER INSTRUCTIONS:
 5. Do not invent interpretations or unsupported details.
 6. Do not use unnecessary Sanskrit terminology.
 7. Distinguish paraphrasing from direct quotations.
+8. Do not compress multi-source answers into a single summary sentence; cover each relevant retrieved source briefly.
 
 FOR CHAPTER SUMMARY QUESTIONS:
 
@@ -190,13 +214,19 @@ STRICT RULES:
 If evidence is insufficient, respond:
 "{INSUFFICIENT_EVIDENCE}"
 
+IMPORTANT: Give highest priority to Source 1 (including its surrounding shlokas). If another source describes an unrelated scene, do not mix it into the direct answer.
+
 USER QUESTION:
 {question}
 
 RETRIEVED SOURCE EVIDENCE:
 {evidence_text}
 
-Write a complete, concise and evidence-supported answer.
+Write a detailed, well-structured answer (about 150-250 words) using ONLY the supplied evidence:
+1. Direct Answer: Name the speaker/answer clearly and note if any detail is missing from the retrieved shlokas.
+2. Passage Breakdown: Summarize what Sources 1-5 and any neighboring shlokas say.
+3. Context & Lineage: Note the narrative setting or speakers mentioned in the text.
+4. Citations: List the exact Book, Parva/Kanda/Chapter, and Shloka/Verse references.
 """
     return prompt
 

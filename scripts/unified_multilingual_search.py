@@ -548,6 +548,70 @@ def extract_display_text(record, language):
 
 
 # ============================================================
+# ADJACENT-VERSE CONTEXT WINDOWING
+# ============================================================
+
+_ADJACENT_INDEX = None
+
+
+def _build_adjacent_index():
+    global _ADJACENT_INDEX
+    if _ADJACENT_INDEX is not None:
+        return _ADJACENT_INDEX
+
+    index = {}
+    all_records = list(english_sanskrit_records) + list(hindi_records)
+
+    for rec in all_records:
+        src = get_source(rec).lower()
+        lang = get_language(rec)
+        ref_chapter, ref_verse = get_reference(rec)
+
+        if ref_verse is None or not str(ref_verse).isdigit():
+            continue
+
+        verse_num = int(ref_verse)
+        key = (src, str(ref_chapter).lower(), lang)
+        bucket = index.setdefault(key, {})
+
+        display_lang = "Hindi" if lang == "hindi" else "English"
+        text = extract_display_text(rec, display_lang)
+        if text and verse_num not in bucket:
+            bucket[verse_num] = text.strip()
+
+    _ADJACENT_INDEX = index
+    return _ADJACENT_INDEX
+
+
+def get_adjacent_context(record, language="English", window=1):
+    """Return previous/next verse snippets from the same scripture & section."""
+    src = get_source(record).lower()
+    lang = "hindi" if str(language).lower() == "hindi" else get_language(record)
+    ref_chapter, ref_verse = get_reference(record)
+
+    if ref_verse is None or not str(ref_verse).isdigit():
+        return {}
+
+    verse_num = int(ref_verse)
+    index = _build_adjacent_index()
+    bucket = index.get((src, str(ref_chapter).lower(), lang), {})
+
+    neighbors = {}
+    for offset in range(-window, window + 1):
+        if offset == 0:
+            continue
+        neighbor_verse = verse_num + offset
+        if neighbor_verse in bucket:
+            label = "prev" if offset < 0 else "next"
+            neighbors[label] = {
+                "verse": neighbor_verse,
+                "text": bucket[neighbor_verse][:600],
+            }
+
+    return neighbors
+
+
+# ============================================================
 # RETRIEVAL FUNCTION
 # ============================================================
 
