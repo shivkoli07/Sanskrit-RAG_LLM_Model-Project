@@ -46,6 +46,9 @@ HINDI_METADATA = (
 RAMAYANA_CHUNKS_FILE = ROOT / "data" / "ramayana_chunks.json"
 RAMAYANA_EMBEDDINGS_FILE = ROOT / "data" / "ramayana_en_sa_embeddings.npy"
 
+MAHABHARATA_CHUNKS_FILE = ROOT / "data" / "mahabharata_chunks.json"
+MAHABHARATA_EMBEDDINGS_FILE = ROOT / "data" / "mahabharata_en_sa_embeddings.npy"
+
 BHERI_MODEL = "Bheri/ithasa-labse-en-sa"
 HINDI_MODEL = "sentence-transformers/LaBSE"
 
@@ -64,13 +67,56 @@ RAMAYANA_KANDAS = [
     "uttara kanda"
 ]
 
+MAHABHARATA_PARVA_ALIASES = {
+    "anukramanika parva": ["anukramanika"],
+    "parva sangraha parva": ["parva sangraha"],
+    "adi parva": [
+        "adi", "anukramanika", "parva sangraha", "paushya", "pauloma",
+        "astika", "sambhava", "jatugriha", "hidimba", "bakavadha",
+        "chaitraratha", "svayamvara", "vaivahika", "viduragamana",
+        "rajyalambha", "arjunavanavasa", "subhadraharana", "khandavadaha"
+    ],
+    "sabha parva": [
+        "sabha", "lokapala", "rajasuya", "jarasandha",
+        "digvijaya", "shishupala", "dyuta", "anudyuta"
+    ],
+    "vana parva": [
+        "vana", "aranyaka", "kirmira", "kairata", "indraloka",
+        "nalopakhyana", "tirthayatra", "yaksha", "markandeya",
+        "ghoshayatra", "draupadiharana", "pativrata",
+        "kundalaharana", "araneya"
+    ],
+    "aranyaka parva": ["aranyaka", "vana"],
+    "virata parva": ["virata", "pandava pravesha", "kichaka", "gograhana", "vaivahika"],
+    "udyoga parva": [
+        "udyoga", "sanjayayana", "prajagara", "sanatsujata",
+        "yanasandhi", "bhagavadyana", "ambopakhyana"
+    ],
+    "bhishma parva": ["bhishma", "jambukhanda", "bhumi parva", "bhagavadgita"],
+    "drona parva": [
+        "drona", "samsaptaka", "abhimanyu", "pratijna",
+        "jayadratha", "ghatotkacha", "narayanastra"
+    ],
+    "karna parva": ["karna"],
+    "shalya parva": ["shalya", "hradapravesha", "gadayuddha", "sarasvata"],
+    "sauptika parva": ["sauptika", "aishika"],
+    "stri parva": ["stri", "jalapradanika", "shraddha"],
+    "shanti parva": ["shanti", "rajadharmanushasana", "apaddharma", "mokshadharma"],
+    "anushasana parva": ["anushasana", "danadharma"],
+    "ashvamedhika parva": ["ashvamedhika", "anugita"],
+    "ashramavasika parva": ["ashramavasika", "putradarshana", "naradagamana"],
+    "mausala parva": ["mausala"],
+    "mahaprasthanika parva": ["mahaprasthanika"],
+    "svargarohanika parva": ["svargarohanika"],
+}
+
 
 # ============================================================
 # LOAD SOURCE CHUNKS
 # ============================================================
 
 print("=" * 70)
-print(" UNIFIED SANSKRIT RAG MULTILINGUAL RETRIEVAL (GITA + RAMAYANA)")
+print(" UNIFIED SANSKRIT RAG RETRIEVAL (GITA + RAMAYANA + MAHABHARATA)")
 print("=" * 70)
 
 with open(CHUNKS_FILE, "r", encoding="utf-8") as file:
@@ -148,15 +194,50 @@ if RAMAYANA_CHUNKS_FILE.exists() and RAMAYANA_EMBEDDINGS_FILE.exists():
     )
 
     print("Ramayana chunks merged:", len(ramayana_chunks))
-    print(
-        "Total combined English/Sanskrit embeddings:",
-        english_sanskrit_embeddings.shape
-    )
 else:
     print(
         "\n[INFO] Ramayana files not found in data/. "
-        "Running with Bhagavad Gita only."
+        "Skipping Ramayana."
     )
+
+
+# ============================================================
+# LOAD & MERGE MAHABHARATA INDEX
+# ============================================================
+
+if MAHABHARATA_CHUNKS_FILE.exists() and MAHABHARATA_EMBEDDINGS_FILE.exists():
+    with open(MAHABHARATA_CHUNKS_FILE, "r", encoding="utf-8") as file:
+        mahabharata_chunks = json.load(file)
+
+    mahabharata_embeddings = np.load(
+        MAHABHARATA_EMBEDDINGS_FILE
+    ).astype("float32")
+
+    if len(mahabharata_embeddings) != len(mahabharata_chunks):
+        raise ValueError(
+            f"Mahabharata mismatch: {len(mahabharata_embeddings)} embeddings vs "
+            f"{len(mahabharata_chunks)} chunks."
+        )
+
+    for m_chunk in mahabharata_chunks:
+        chunk_lookup[m_chunk["chunk_id"]] = m_chunk
+
+    english_sanskrit_records = english_sanskrit_records + mahabharata_chunks
+    english_sanskrit_embeddings = np.vstack(
+        [english_sanskrit_embeddings, mahabharata_embeddings]
+    )
+
+    print("Mahabharata chunks merged:", len(mahabharata_chunks))
+else:
+    print(
+        "\n[INFO] Mahabharata files not found in data/. "
+        "Skipping Mahabharata."
+    )
+
+print(
+    "Total combined English/Sanskrit embeddings:",
+    english_sanskrit_embeddings.shape
+)
 
 
 # ============================================================
@@ -249,12 +330,18 @@ def get_reference(record):
 
     metadata = get_metadata(record)
     source = get_source(record)
+    source_lower = source.lower()
 
-    if "ramayana" in source.lower():
+    if "ramayana" in source_lower:
         kanda = record.get("kanda") or metadata.get("kanda") or "Unknown Kanda"
         sarga = record.get("sarga") or metadata.get("sarga")
         verse = record.get("verse") or metadata.get("shloka")
         return f"{kanda}, Sarga {sarga}", verse
+
+    if "mahabharata" in source_lower:
+        chapter_label = record.get("chapter") or metadata.get("parva") or "Mahabharata"
+        verse = record.get("verse") or metadata.get("verse_number")
+        return chapter_label, verse
 
     chapter = (
         metadata.get("chapter_number")
@@ -328,7 +415,7 @@ def keyword_score(query, document):
 
 
 # ============================================================
-# VERSE, CHAPTER & KANDA DETECTION
+# VERSE, CHAPTER, KANDA & PARVA DETECTION
 # ============================================================
 
 def extract_reference(query):
@@ -389,6 +476,15 @@ def extract_kanda(query):
     return None
 
 
+def extract_parva(query):
+
+    q = query.lower()
+    for parva in MAHABHARATA_PARVA_ALIASES:
+        if parva in q:
+            return parva
+    return None
+
+
 # ============================================================
 # EXTRACT DISPLAY CONTENT
 # ============================================================
@@ -397,10 +493,11 @@ def extract_display_text(record, language):
 
     chunk_id = get_chunk_id(record)
     source = get_source(record)
+    source_lower = source.lower()
     metadata = get_metadata(record)
     chunk = chunk_lookup.get(chunk_id, {})
 
-    if "ramayana" in source.lower():
+    if "ramayana" in source_lower:
         if language == "Sanskrit":
             return metadata.get("sanskrit") or chunk.get("content", "")
         explanation = (metadata.get("translation") or "").strip()
@@ -408,6 +505,17 @@ def extract_display_text(record, language):
         if explanation and comments:
             return f"{explanation}\nContext: {comments}"
         return explanation or comments or chunk.get("content", "")
+
+    if "mahabharata" in source_lower:
+        raw_content = chunk.get("content") or record.get("content", "")
+        if language == "Sanskrit":
+            match = re.search(r"Sanskrit:\s*(.*?)(?:\nContext:|$)", raw_content, re.DOTALL)
+            return match.group(1).strip() if match else raw_content
+        en_part = re.split(r"\nSanskrit:", raw_content, maxsplit=1)[0].strip()
+        ctx_match = re.search(r"\n(Context:.*)$", raw_content, re.DOTALL)
+        if ctx_match:
+            return f"{en_part}\n{ctx_match.group(1).strip()}"
+        return en_part or raw_content
 
     if language == "Hindi":
         return record.get("translation", "")
@@ -465,7 +573,7 @@ def retrieve(query, language):
         embeddings = english_sanskrit_embeddings
         records = english_sanskrit_records
 
-    # Select records matching requested language (or bilingual "en-sa" Ramayana)
+    # Select records matching requested language (or bilingual EN/SA epics)
     selected_indices = []
     target_lang = language.lower()
 
@@ -475,7 +583,7 @@ def retrieve(query, language):
 
         if record_language == target_lang or (
             target_lang in ("english", "sanskrit")
-            and record_language == "en-sa"
+            and record_language in ("en-sa", "english/sanskrit")
         ):
             selected_indices.append(index)
 
@@ -500,7 +608,8 @@ def retrieve(query, language):
 
         for position, record in enumerate(selected_records):
 
-            if "ramayana" in get_source(record).lower():
+            src = get_source(record).lower()
+            if "ramayana" in src or "mahabharata" in src:
                 continue
 
             chapter, verse = get_reference(record)
@@ -546,6 +655,36 @@ def retrieve(query, language):
             selected_records = [
                 selected_records[position]
                 for position in kanda_positions
+            ]
+
+    # Restrict retrieval when a specific Mahabharata Parva is requested
+    requested_parva = extract_parva(query)
+
+    if (
+        requested_parva is not None
+        and requested_chapter is None
+        and requested_kanda is None
+    ):
+
+        aliases = MAHABHARATA_PARVA_ALIASES[requested_parva]
+        parva_positions = []
+
+        for position, record in enumerate(selected_records):
+
+            if "mahabharata" not in get_source(record).lower():
+                continue
+
+            chapter_str, _ = get_reference(record)
+            chapter_lower = str(chapter_str).lower()
+
+            if any(alias in chapter_lower for alias in aliases):
+                parva_positions.append(position)
+
+        if parva_positions:
+            selected_embeddings = selected_embeddings[parva_positions]
+            selected_records = [
+                selected_records[position]
+                for position in parva_positions
             ]
 
     # ========================================================
@@ -700,6 +839,16 @@ def retrieve(query, language):
             if "ramayana" in get_source(record).lower():
                 combined_scores[index] += 0.12
 
+    # Gentle scripture-name boosting when user explicitly names Mahabharata
+    if any(w in normalized_query for w in (
+        "mahabharata", "vyasa", "pandava", "pandavas", "kaurava", "kauravas",
+        "yudhishthira", "bhima", "bhishma", "drona", "karna", "draupadi",
+        "duryodhana", "shakuni", "sauti", "janamejaya", "parva"
+    )):
+        for index, record in enumerate(selected_records):
+            if "mahabharata" in get_source(record).lower():
+                combined_scores[index] += 0.12
+
     # ========================================================
     # CORE KARMA YOGA REFERENCES
     # ========================================================
@@ -719,7 +868,8 @@ def retrieve(query, language):
 
         for index, record in enumerate(selected_records):
 
-            if "ramayana" in get_source(record).lower():
+            src = get_source(record).lower()
+            if "ramayana" in src or "mahabharata" in src:
                 continue
 
             chapter, verse = get_reference(record)
@@ -750,7 +900,8 @@ def retrieve(query, language):
 
         for index, record in enumerate(selected_records):
 
-            if "ramayana" in get_source(record).lower():
+            src = get_source(record).lower()
+            if "ramayana" in src or "mahabharata" in src:
                 continue
 
             chapter, verse = get_reference(record)
@@ -841,16 +992,21 @@ def search(query, language):
         record = result["record"]
         metadata = get_metadata(record)
         source = result["source"]
+        source_lower = source.lower()
 
         translator = (
             metadata.get("translator")
             or metadata.get("author")
-            or ("Valmiki Ramayana Dataset" if "ramayana" in source.lower() else "Original Sanskrit")
+            or (
+                "Valmiki Ramayana Dataset" if "ramayana" in source_lower
+                else "K. M. Ganguli (Itihasa Dataset)" if "mahabharata" in source_lower
+                else "Original Sanskrit"
+            )
         )
 
         print(f"\nRANK {rank} [{source}]")
 
-        if "ramayana" in source.lower():
+        if "ramayana" in source_lower or "mahabharata" in source_lower:
             print(f"Reference: {result['chapter']}, Shloka {result['verse']}")
         else:
             print(
@@ -880,7 +1036,7 @@ def search(query, language):
 
 
 # ============================================================
-# TEST ALL THREE LANGUAGES (GITA + RAMAYANA)
+# TEST ALL THREE LANGUAGES (GITA + RAMAYANA + MAHABHARATA)
 # ============================================================
 
 test_queries = [
@@ -893,6 +1049,11 @@ test_queries = [
     (
         "English",
         "What qualities of Shri Rama did Sage Valmiki ask Narada about in the Ramayana?"
+    ),
+
+    (
+        "English",
+        "In the Mahabharata, who narrated the story to the sages at Naimisharanya?"
     ),
 
     (

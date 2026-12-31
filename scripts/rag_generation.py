@@ -22,7 +22,7 @@ SUPPORTED_LANGUAGES = {
 
 INSUFFICIENT_EVIDENCE = (
     "I could not find sufficient supporting information "
-    "in the available Bhagavad Gita and Valmiki Ramayana datasets."
+    "in the available Bhagavad Gita, Valmiki Ramayana, and Mahabharata datasets."
 )
 
 
@@ -57,6 +57,7 @@ def prepare_evidence(results):
             or metadata.get("text_name")
             or "Bhagavad Gita"
         )
+        source_lower = source.lower()
 
         text = result.get("content", "").strip()
 
@@ -73,9 +74,12 @@ def prepare_evidence(results):
             metadata.get("verse_number") or metadata.get("shloka")
         )
 
-        if "ramayana" in source.lower():
+        if "ramayana" in source_lower:
             reference = f"Valmiki Ramayana | {chapter}, Shloka {verse}"
             translator = metadata.get("translator") or "Valmiki Ramayana Dataset"
+        elif "mahabharata" in source_lower:
+            reference = f"Mahabharata | {chapter}, Shloka {verse}"
+            translator = metadata.get("translator") or "K. M. Ganguli (Itihasa Dataset)"
         else:
             reference = f"Bhagavad Gita | Chapter {chapter}, Verse {verse}"
             translator = metadata.get("translator") or "Original source"
@@ -111,7 +115,8 @@ def build_prompt(question, evidence, answer_language):
     evidence_text = ""
 
     for item in evidence:
-        if "ramayana" in item["source"].lower():
+        src_lower = item["source"].lower()
+        if "ramayana" in src_lower or "mahabharata" in src_lower:
             ref_line = (
                 f"Location: {item['chapter']}, Shloka {item['verse']}\n"
             )
@@ -139,7 +144,7 @@ ENGLISH ANSWER INSTRUCTIONS:
 
 1. Answer directly in simple, understandable English.
 2. Explain the meaning of the evidence accurately.
-3. Support important claims with the exact scripture reference (e.g., Bhagavad Gita Chapter X, Verse Y or Valmiki Ramayana Kanda, Sarga X, Shloka Y).
+3. Support important claims with the exact scripture reference (e.g., Bhagavad Gita Chapter X, Verse Y; Valmiki Ramayana Kanda, Sarga X, Shloka Y; or Mahabharata Parva, Ch X, Shloka Y).
 4. Do not repeat the same idea.
 5. Do not invent interpretations or unsupported details.
 6. Do not use unnecessary Sanskrit terminology.
@@ -158,7 +163,7 @@ FOR CHAPTER SUMMARY QUESTIONS:
 """
 
     prompt = f"""
-You are a careful Sanskrit literature educational assistant for GranthaSetu (covering the Bhagavad Gita and Valmiki Ramayana).
+You are a careful Sanskrit literature educational assistant for GranthaSetu (covering the Bhagavad Gita, Valmiki Ramayana, and Mahabharata).
 
 Answer the user's question using ONLY the supplied source evidence.
 
@@ -170,7 +175,7 @@ STRICT RULES:
 4. If the evidence does not answer the question, acknowledge this.
 5. Distinguish original Sanskrit verses from translations.
 6. Never attribute one translator's translation to another.
-7. Include exact book, chapter/kanda, and verse/shloka references for supported claims.
+7. Include exact book, chapter/kanda/parva, and verse/shloka references for supported claims.
 8. Do not claim an interpretation is the only possible interpretation.
 9. Answer in {answer_language}.
 10. Do not invent Sanskrit verses or translations.
@@ -272,6 +277,7 @@ def validate_references(answer, evidence):
         (str(item["chapter"]), str(item["verse"]))
         for item in evidence
         if "ramayana" not in item["source"].lower()
+        and "mahabharata" not in item["source"].lower()
         and item["chapter"] is not None
         and item["verse"] is not None
     }
@@ -326,7 +332,7 @@ def answer_question(question, language=None):
             "Supported languages: English, Hindi, Sanskrit."
         )
 
-    print("\nRetrieving relevant Bhagavad Gita / Ramayana passages...")
+    print("\nRetrieving relevant Bhagavad Gita / Ramayana / Mahabharata passages...")
 
     results = retrieve(question, language)
 
@@ -358,7 +364,13 @@ def answer_question(question, language=None):
     is_filtered_scope = bool(
         re.search(
             r"\b(chapter\s+\d+|bala kanda|ayodhya kanda|aranya kanda|"
-            r"kishkindha kanda|sundara kanda|yuddha kanda|uttara kanda)\b",
+            r"kishkindha kanda|sundara kanda|yuddha kanda|uttara kanda|"
+            r"anukramanika parva|parva sangraha parva|adi parva|sabha parva|"
+            r"vana parva|aranyaka parva|virata parva|udyoga parva|"
+            r"bhishma parva|drona parva|karna parva|shalya parva|"
+            r"sauptika parva|stri parva|shanti parva|anushasana parva|"
+            r"ashvamedhika parva|ashramavasika parva|mausala parva|"
+            r"mahaprasthanika parva|svargarohanika parva)\b",
             question.lower()
         )
     )
@@ -392,14 +404,18 @@ def answer_question(question, language=None):
             "karma yoga" in question.lower()
         )
 
-        if not is_chapter_question and not is_karma_yoga_question:
+        if (
+            not is_chapter_question
+            and not is_karma_yoga_question
+            and not is_filtered_scope
+        ):
 
             ignored_words = {
                 "what", "does", "this", "that", "with",
                 "from", "about", "according", "bhagavad",
-                "gita", "ramayana", "valmiki", "shloka",
-                "teach", "teaches", "say", "says",
-                "explain", "describe", "tell", "main",
+                "gita", "ramayana", "valmiki", "mahabharata",
+                "parva", "shloka", "teach", "teaches", "say",
+                "says", "explain", "describe", "tell", "main",
                 "some", "have", "been", "being", "into",
                 "their", "there", "they", "them", "which",
                 "when", "where", "would", "could", "should",
@@ -408,7 +424,7 @@ def answer_question(question, language=None):
 
             question_terms = {
                 word
-                for word in re.findall(r"[a-zA-Z]{4,}", question.lower())
+                for word in re.findall(r"[a-zA-Z0-9]{4,}", question.lower())
                 if word not in ignored_words
             }
 
@@ -418,7 +434,7 @@ def answer_question(question, language=None):
             )
 
             evidence_terms = set(
-                re.findall(r"[a-zA-Z]{4,}", evidence_text)
+                re.findall(r"[a-zA-Z0-9]{4,}", evidence_text)
             )
 
             matched_terms = {
@@ -431,7 +447,15 @@ def answer_question(question, language=None):
                 )
             }
 
-            if question_terms and not matched_terms:
+            coverage = (
+                len(matched_terms) / len(question_terms)
+                if question_terms else 1.0
+            )
+
+            if question_terms and (
+                not matched_terms
+                or (best_semantic_score < 0.50 and coverage < 0.50)
+            ):
                 return {
                     "question": question,
                     "answer": INSUFFICIENT_EVIDENCE,
@@ -502,7 +526,7 @@ def answer_question(question, language=None):
 if __name__ == "__main__":
 
     print("=" * 65)
-    print(" GRANTHASETU RAG SYSTEM (BHAGAVAD GITA + VALMIKI RAMAYANA)")
+    print(" GRANTHASETU RAG SYSTEM (GITA + RAMAYANA + MAHABHARATA)")
     print("=" * 65)
 
     while True:

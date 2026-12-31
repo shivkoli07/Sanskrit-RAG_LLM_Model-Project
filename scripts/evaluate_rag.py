@@ -5,7 +5,7 @@ from unified_multilingual_search import retrieve
 from rag_generation import answer_question
 
 # ============================================================
-# GOLD-STANDARD BENCHMARK SUITE (15 TEST CASES)
+# GOLD-STANDARD BENCHMARK SUITE (18 TEST CASES)
 # ============================================================
 
 EVAL_CASES = [
@@ -25,7 +25,7 @@ EVAL_CASES = [
         "language": "English",
         "query": "What does the Bhagavad Gita teach about action without attachment to results?",
         "expected_source": "Bhagavad Gita",
-        "expected_ref_contains": ["2", "47"],  # or 4.20 / 5.12 / 3.19
+        "expected_ref_contains": ["2", "47"],
         "must_abstain": False,
     },
     {
@@ -103,6 +103,35 @@ EVAL_CASES = [
         "must_abstain": False,
     },
 
+    # --- MAHABHARATA (Retrieval + Generation) ---
+    {
+        "id": "MB-01",
+        "category": "Mahabharata Opening",
+        "language": "English",
+        "query": "In Anukramanika Parva of the Mahabharata, who narrated the story to the sages at Naimisharanya?",
+        "expected_source": "Mahabharata",
+        "expected_ref_contains": ["Anukramanika Parva"],
+        "must_abstain": False,
+    },
+    {
+        "id": "MB-02",
+        "category": "Parva Filtering (Bhishma)",
+        "language": "English",
+        "query": "In Bhishma Parva of the Mahabharata, what happened on the battlefield?",
+        "expected_source": "Mahabharata",
+        "expected_ref_contains": ["Bhishma"],
+        "must_abstain": False,
+    },
+    {
+        "id": "MB-03",
+        "category": "Parva Filtering (Karna)",
+        "language": "English",
+        "query": "In Karna Parva of the Mahabharata, how did Karna fight Arjuna?",
+        "expected_source": "Mahabharata",
+        "expected_ref_contains": ["Karna Parva"],
+        "must_abstain": False,
+    },
+
     # --- SANSKRIT EXACT SHLOKA ---
     {
         "id": "SK-01",
@@ -171,7 +200,7 @@ def check_hit(results, expected_source, expected_ref_contains):
 
 def run_evaluation(run_llm=False):
     print("=" * 72)
-    print(" GRANTHASETU EVALUATION BENCHMARK (GITA + RAMAYANA | 28,899 RECORDS)")
+    print(" GRANTHASETU EVALUATION BENCHMARK (GITA + RAMAYANA + MAHABHARATA | 102,558 RECORDS)")
     print("=" * 72)
     print(f"Mode: {'Full RAG (Retrieval + Ollama LLM)' if run_llm else 'Fast Retrieval + Abstention Audit'}\n")
 
@@ -279,7 +308,7 @@ def run_evaluation(run_llm=False):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
-            "total_records": 28899,
+            "total_records": 102558,
             "recall_at_5_pct": round(recall_at_5, 2),
             "mrr": round(mrr, 4),
             "abstention_rate_pct": round(abstention_rate, 2),
@@ -289,5 +318,5 @@ def run_evaluation(run_llm=False):
 
 
 if __name__ == "__main__":
-    # Set run_llm=True if you also want Ollama to generate & validate all 12 answers (takes ~2-4 mins)
+    # Set run_llm=True if you also want Ollama to generate & validate all 15 answers
     run_evaluation(run_llm=False)
