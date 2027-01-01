@@ -127,7 +127,8 @@ def build_prompt(question, evidence, answer_language):
 
     evidence_text = ""
 
-    for item in evidence:
+    # Use only the top 3 sources in the LLM prompt to reduce noise for qwen2.5:1.5b
+    for item in evidence[:3]:
         src_lower = item["source"].lower()
         if "ramayana" in src_lower or "mahabharata" in src_lower:
             ref_line = (
@@ -158,11 +159,11 @@ def build_prompt(question, evidence, answer_language):
             f"Text:\n{combined_text}\n"
         )
 
-    english_instructions = ""
+    language_instructions = ""
 
     if answer_language == "English":
 
-        english_instructions = """
+        language_instructions = """
 ENGLISH ANSWER INSTRUCTIONS:
 
 1. Answer directly in simple, understandable English.
@@ -184,6 +185,18 @@ FOR CHAPTER SUMMARY QUESTIONS:
 6. Do not claim that the retrieved passages cover the entire chapter.
 7. Do not force every retrieved verse into the summary.
 8. Finish with a short conclusion.
+"""
+    elif answer_language == "Hindi":
+
+        language_instructions = """
+HINDI ANSWER INSTRUCTIONS (CRITICAL):
+
+1. Write the ENTIRE answer in clear, natural Hindi using Devanagari script (हिंदी).
+2. Do NOT answer in English (except exact book/chapter/translator names if needed).
+3. Explain the meaning of the retrieved verses accurately in simple Hindi.
+4. Include exact scripture references (e.g., Bhagavad Gita Chapter X, Verse Y).
+5. Do not repeat the same sentence or idea.
+6. Do not invent verses, quotations, or unsupported details.
 """
 
     prompt = f"""
@@ -209,12 +222,12 @@ STRICT RULES:
 14. Do not confuse the meaning of one verse with another.
 15. Do not describe a verse as teaching something unless its supplied text supports that explanation.
 
-{english_instructions}
+{language_instructions}
 
 If evidence is insufficient, respond:
 "{INSUFFICIENT_EVIDENCE}"
 
-CRITICAL: If Source 1 includes [Shloka X-1] and [Shloka X], answer the question using Source 1 FIRST. Do NOT copy names from unrelated passages in Sources 2-5.
+CRITICAL: If Source 1 includes [Shloka X-1] and [Shloka X], answer the question using Source 1 FIRST. Do NOT copy names from unrelated passages in Sources 2-3.
 
 USER QUESTION:
 {question}
@@ -222,9 +235,9 @@ USER QUESTION:
 RETRIEVED SOURCE EVIDENCE:
 {evidence_text}
 
-Write a detailed, well-structured answer (about 150-250 words) using ONLY the supplied evidence:
+Write a clear, well-structured answer (about 150-250 words) in {answer_language} using ONLY the supplied evidence:
 1. Direct Answer: Name the speaker/answer clearly and note if any detail is missing from the retrieved shlokas.
-2. Passage Breakdown: Summarize what Sources 1-5 and any neighboring shlokas say.
+2. Passage Breakdown: Summarize what Sources 1-3 and any neighboring shlokas say.
 3. Context & Lineage: Note the narrative setting or speakers mentioned in the text.
 4. Citations: List the exact Book, Parva/Kanda/Chapter, and Shloka/Verse references.
 """
@@ -244,7 +257,9 @@ def generate_with_ollama(prompt):
         "options": {
             "temperature": 0.1,
             "num_ctx": 4096,
-            "num_predict": 750
+            "num_predict": 750,
+            "repeat_penalty": 1.15,
+            "repeat_last_n": 128
         }
     }
 
