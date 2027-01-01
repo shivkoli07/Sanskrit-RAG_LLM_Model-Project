@@ -346,6 +346,18 @@ def answer_question(question, language=None):
 
     search_query = clean_search_query(question)
 
+    # Guard against out-of-range Bhagavad Gita chapter requests (Gita has 18 chapters)
+    ch_match = re.search(r"\b(?:chapter|adhyaya)\s+(\d+)\b|अध्याय\s*(\d+)", search_query.lower())
+    if ("gita" in search_query.lower() or "गीता" in search_query) and ch_match:
+        requested_ch = int(ch_match.group(1) or ch_match.group(2))
+        if requested_ch < 1 or requested_ch > 18:
+            return {
+                "question": question,
+                "answer": INSUFFICIENT_EVIDENCE,
+                "sources": [],
+                "status": "insufficient_evidence"
+            }
+
     print("\nRetrieving relevant Bhagavad Gita / Ramayana / Mahabharata passages...")
 
     results = retrieve(search_query, language)
