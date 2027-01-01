@@ -214,7 +214,7 @@ STRICT RULES:
 If evidence is insufficient, respond:
 "{INSUFFICIENT_EVIDENCE}"
 
-IMPORTANT: Give highest priority to Source 1 (including its surrounding shlokas). If another source describes an unrelated scene, do not mix it into the direct answer.
+CRITICAL: If Source 1 includes [Shloka X-1] and [Shloka X], answer the question using Source 1 FIRST. Do NOT copy names from unrelated passages in Sources 2-5.
 
 USER QUESTION:
 {question}
