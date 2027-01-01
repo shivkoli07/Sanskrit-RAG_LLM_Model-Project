@@ -261,7 +261,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* 1.24x matches the exact outer golden border of the circular seal */
       transform: scale(1.24);
       border-radius: 50%;
       display: block;
@@ -608,7 +607,7 @@
       </button>
 
       <div class="collapse navbar-collapse" id="granthasetuNav">
-        <!-- Navigation Modules (Clean without lock badges) -->
+        <!-- Navigation Modules -->
         <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center gap-1 gap-lg-2 my-2 my-lg-0">
           <li class="nav-item">
             <a class="nav-link nav-pill-custom" href="#books-section">
@@ -638,9 +637,8 @@
     </div>
   </nav>
 
-  <!-- ==================== HERO SECTION (FULL-WIDTH FLOATING SANSKRIT UP TO ASK AI) ==================== -->
+  <!-- ==================== HERO SECTION ==================== -->
   <section class="hero-section">
-    <!-- Ambient Floating Sanskrit Aksharas & Words spanning down to the Ask AI section -->
     <div class="floating-sanskrit-field" id="floatingSanskritField" aria-hidden="true"></div>
 
     <div class="container hero-foreground">
@@ -654,9 +652,9 @@
         />
       </div>
 
-      <!-- Concise System Introduction Paragraph -->
+      <!-- Updated System Introduction Paragraph -->
       <p class="hero-intro-text">
-        <strong>Granthasetu</strong> is an evidence-grounded Retrieval-Augmented Generation (RAG) framework engineered for Sanskrit language and classical literature. Utilizing dual 768-dimensional LaBSE semantic embeddings across <strong>28,899 multilingual scripture records</strong> (<strong>5,608 Bhagavad Gita</strong> + <strong>23,291 Valmiki Ramayana</strong>), hybrid retrieval (<strong>80% LaBSE / 20% BM25</strong>) with dynamic Kanda/Chapter filtering, and a locally hosted <strong>Qwen 2.5 (1.5B)</strong> model via Ollama, the pipeline achieves <strong>100% Recall@5 (12/12)</strong>, <strong>0.9583 MRR</strong>, and <strong>100% Abstention Accuracy (3/3)</strong> using a calibrated <code>0.38</code> semantic threshold—unifying citation-verified scripture exploration, an 8-phase MongoDB-synced Sanskrit Tutor, and gamified learning.
+        <strong>Granthasetu</strong> is an evidence-grounded Retrieval-Augmented Generation (RAG) framework engineered for Sanskrit language and classical literature. Utilizing dual 768-dimensional LaBSE semantic embeddings across <strong>102,558 multilingual scripture records</strong> (<strong>5,608 Bhagavad Gita</strong> + <strong>23,291 Valmiki Ramayana</strong> + <strong>73,659 Mahabharata</strong>), hybrid retrieval (<strong>80% LaBSE / 20% BM25</strong>) with dynamic Kanda/Parva/Chapter scoping and chapter-keyed adjacent-verse context, and a locally hosted <strong>Qwen 2.5 (3B)</strong> model via Ollama, the pipeline uses a calibrated <code>0.38</code> semantic threshold with an out-of-range Bhagavad Gita chapter guard—unifying citation-verified scripture exploration, an 8-phase MongoDB-synced Sanskrit Tutor, and gamified learning.
         <span class="d-block mt-2 fw-semibold" style="color: var(--maroon-accent);">
           Click any technology Icon below to explore its detailed architecture and implementation.
         </span>
@@ -742,7 +740,7 @@
         </a>
       </div>
 
-      <!-- Interactive Chat Box Prompt (Press Enter -> Checks Login -> Redirects to Chatbot Page) -->
+      <!-- Interactive Chat Box Prompt -->
       <div class="chat-launch-container">
         <form class="chat-prompt-box" onsubmit="handleHeroChatSubmit(event)">
           <i class="bi bi-sparkles text-warning fs-5"></i>
@@ -750,7 +748,7 @@
             type="text"
             id="heroChatInput"
             class="chat-prompt-input"
-            placeholder="Ask Granthasetu AI about any shloka, Bhagavad Gita teaching, or Valmiki Ramayana..."
+            placeholder="Ask Granthasetu AI about Bhagavad Gita, Valmiki Ramayana, or Mahabharata..."
             required
           />
           <button type="submit" class="btn-chat-send">
@@ -766,7 +764,7 @@
 
     <hr class="section-divider mt-2" />
 
-    <!-- 2. BOOKS SECTION (NO OUTER BOX, FULL UNCROPPED IMAGES) -->
+    <!-- 2. BOOKS SECTION -->
     <section id="books-section" class="py-2">
       <div class="text-center mb-4">
         <h2 class="section-heading">Sacred Sanskrit Literature</h2>
@@ -774,7 +772,7 @@
       </div>
 
       <div class="row g-4">
-        <!-- Bhagavad Geeta -->
+        <!-- Row 1: Bhagavad Geeta, Ramayana, Mahabharata -->
         <div class="col-md-4">
           <a href="bhagavad_geeta.html" class="book-card">
             <div class="book-cover-wrap">
@@ -793,7 +791,6 @@
           </a>
         </div>
 
-        <!-- Ramayana -->
         <div class="col-md-4">
           <a href="ramayana.html" class="book-card">
             <div class="book-cover-wrap">
@@ -812,14 +809,13 @@
           </a>
         </div>
 
-        <!-- Mahabharata -->
         <div class="col-md-4">
           <a href="mahabharata.html" class="book-card">
             <div class="book-cover-wrap">
               <img src="assets/books/mahabharata.jpg" alt="Mahabharata" onerror="handleBookImgError(this, 'महाभारतम्')" />
             </div>
             <div class="book-body">
-              <div class="book-sanskrit-sub">महाभारतम् &bull; 11,721 Aligned Pairs (Staged Next)</div>
+              <div class="book-sanskrit-sub">महाभारतम् &bull; Live in RAG (73,659 Shlokas)</div>
               <h3 class="book-title">Mahabharata</h3>
               <p class="small text-muted mb-3">
                 Maharshi Vedavyasa's monumental epic of statecraft, ethics, human duty, and the Kurukshetra war across eighteen Parvas.
@@ -830,12 +826,232 @@
             </div>
           </a>
         </div>
+
+        <!-- Row 2: Rig Veda, Yajur Veda, Sama Veda -->
+        <div class="col-md-4">
+          <a href="rig_veda.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/rig_veda.jpg" alt="Rig Veda" onerror="handleBookImgError(this, 'ऋग्वेदः')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">ऋग्वेदः</div>
+              <h3 class="book-title">Rig Veda</h3>
+              <p class="small text-muted mb-3">
+                The oldest surviving Vedic collection of sacred hymns (suktas) praising cosmic order, nature, and deities across ten Mandalas.
+              </p>
+              <span class="btn-read-maroon">
+                Read Rig Veda <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="yajur_veda.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/yajur_veda.jpg" alt="Yajur Veda" onerror="handleBookImgError(this, 'यजुर्वेदः')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">यजुर्वेदः</div>
+              <h3 class="book-title">Yajur Veda</h3>
+              <p class="small text-muted mb-3">
+                The Veda of sacred prose formulas and ritual chants guiding Vedic ceremonies and offerings in the Shukla and Krishna traditions.
+              </p>
+              <span class="btn-read-maroon">
+                Read Yajur Veda <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="sama_veda.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/sama_veda.jpg" alt="Sama Veda" onerror="handleBookImgError(this, 'सामवेदः')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">सामवेदः</div>
+              <h3 class="book-title">Sama Veda</h3>
+              <p class="small text-muted mb-3">
+                The Veda of melodies and chants, setting Rigvedic verses to musical notation and forming the roots of Indian classical music.
+              </p>
+              <span class="btn-read-maroon">
+                Read Sama Veda <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Row 3: Atharva Veda, Sanskrit Dictionary, Bhagavata Purana -->
+        <div class="col-md-4">
+          <a href="atharva_veda.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/atharva_veda.jpg" alt="Atharva Veda" onerror="handleBookImgError(this, 'अथर्ववेदः')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">अथर्ववेदः</div>
+              <h3 class="book-title">Atharva Veda</h3>
+              <p class="small text-muted mb-3">
+                A rich treasury of hymns covering everyday life, healing traditions, philosophy, household harmony, and peace prayers.
+              </p>
+              <span class="btn-read-maroon">
+                Read Atharva Veda <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="sanskrit_dictionary.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/sanskrit_dictionary.jpg" alt="Sanskrit Dictionary" onerror="handleBookImgError(this, 'संस्कृत शब्दकोशः')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">संस्कृत शब्दकोशः</div>
+              <h3 class="book-title">Sanskrit Dictionary</h3>
+              <p class="small text-muted mb-3">
+                A searchable reference lexicon of Sanskrit words, meanings, roots, and usages to support reading classical texts and verses.
+              </p>
+              <span class="btn-read-maroon">
+                Open Dictionary <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="bhagavata_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/bhagavata_purana.jpg" alt="Bhagavata Purana" onerror="handleBookImgError(this, 'श्रीमद्भागवतपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">श्रीमद्भागवतपुराणम्</div>
+              <h3 class="book-title">Bhagavata Purana</h3>
+              <p class="small text-muted mb-3">
+                The celebrated Mahapurana devoted to bhakti, cosmic creation, and the stories and teachings of Vishnu and Krishna across twelve Skandhas.
+              </p>
+              <span class="btn-read-maroon">
+                Read Bhagavata Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Row 4: Vishnu Purana, Shiva Purana, Markandeya Purana -->
+        <div class="col-md-4">
+          <a href="vishnu_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/vishnu_purana.jpg" alt="Vishnu Purana" onerror="handleBookImgError(this, 'विष्णुपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">विष्णुपुराणम्</div>
+              <h3 class="book-title">Vishnu Purana</h3>
+              <p class="small text-muted mb-3">
+                A foundational Mahapurana exploring creation, cosmic cycles, sacred geography, dynasties, and the preservation of Dharma.
+              </p>
+              <span class="btn-read-maroon">
+                Read Vishnu Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="shiva_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/shiva_purana.jpg" alt="Shiva Purana" onerror="handleBookImgError(this, 'शिवपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">शिवपुराणम्</div>
+              <h3 class="book-title">Shiva Purana</h3>
+              <p class="small text-muted mb-3">
+                A major Shaiva scripture chronicling the cosmology, legends, philosophical teachings, and worship of Lord Shiva.
+              </p>
+              <span class="btn-read-maroon">
+                Read Shiva Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="markandeya_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/markandeya_purana.jpg" alt="Markandeya Purana" onerror="handleBookImgError(this, 'मार्कण्डेयपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">मार्कण्डेयपुराणम्</div>
+              <h3 class="book-title">Markandeya Purana</h3>
+              <p class="small text-muted mb-3">
+                An ancient Purana narrated as a dialogue between Jaimini and Markandeya, renowned for its moral tales and the Devi Mahatmya.
+              </p>
+              <span class="btn-read-maroon">
+                Read Markandeya Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Row 5: Garuda Purana, Padma Purana, Skanda Purana -->
+        <div class="col-md-4">
+          <a href="garuda_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/garuda_purana.jpg" alt="Garuda Purana" onerror="handleBookImgError(this, 'गरुडपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">गरुडपुराणम्</div>
+              <h3 class="book-title">Garuda Purana</h3>
+              <p class="small text-muted mb-3">
+                A dialogue between Vishnu and Garuda covering ethics, dharma, karma, astronomy, medicine, and traditional funerary philosophy.
+              </p>
+              <span class="btn-read-maroon">
+                Read Garuda Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="padma_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/padma_purana.jpg" alt="Padma Purana" onerror="handleBookImgError(this, 'पद्मपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">पद्मपुराणम्</div>
+              <h3 class="book-title">Padma Purana</h3>
+              <p class="small text-muted mb-3">
+                An expansive encyclopedic Purana structured into Khandas covering cosmology, pilgrimage sites, mythology, and devotional traditions.
+              </p>
+              <span class="btn-read-maroon">
+                Read Padma Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-4">
+          <a href="skanda_purana.html" class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/books/skanda_purana.jpg" alt="Skanda Purana" onerror="handleBookImgError(this, 'स्कन्दपुराणम्')" />
+            </div>
+            <div class="book-body">
+              <div class="book-sanskrit-sub">स्कन्दपुराणम्</div>
+              <h3 class="book-title">Skanda Purana</h3>
+              <p class="small text-muted mb-3">
+                The largest of the eighteen Mahapuranas, preserving regional legends, sacred geography, temples, and pilgrimage traditions.
+              </p>
+              <span class="btn-read-maroon">
+                Read Skanda Purana <i class="bi bi-arrow-right"></i>
+              </span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- 3. SANSKRIT TUTOR SECTION (LEFT: TEXT & BUTTON | RIGHT: GURU-SHISHYA IMAGE) -->
+    <!-- 3. SANSKRIT TUTOR SECTION -->
     <section id="tutor-section" class="py-2">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
@@ -866,7 +1082,7 @@
 
     <hr class="section-divider" />
 
-    <!-- 4. GAMES SECTION (LEFT: GAMES & SANSKRIT IMAGE | RIGHT: TEXT & BUTTON) -->
+    <!-- 4. GAMES SECTION -->
     <section id="games-section" class="py-2">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6 order-2 order-lg-1">
@@ -903,7 +1119,7 @@
       <div class="footer-brand">GRANTHASETU</div>
       <div class="footer-tagline">A Retrieval-Augmented Generation Framework for Sanskrit Literature.</div>
       <p class="footer-desc">
-        Bridging ancient Indian knowledge systems with verifiable AI retrieval across 28,899 indexed scripture records, interactive reading, and beginner-friendly Sanskrit pedagogy.
+        Bridging ancient Indian knowledge systems with verifiable AI retrieval across 102,558 indexed scripture records, interactive reading, and beginner-friendly Sanskrit pedagogy.
       </p>
     </div>
   </footer>
@@ -964,14 +1180,11 @@
       initFloatingSanskrit();
     });
 
-    // Populate continuous floating Sanskrit letters & words (Gita, Ramayana & Mahabharata)
-    // Negative delays ensure the hero area is populated immediately on load.
     function initFloatingSanskrit() {
       const container = document.getElementById('floatingSanskritField');
       if (!container) return;
 
       const glyphs = [
-        // Upper Zone (Left & Right of Hero Logo: y 4% - 34%)
         { text: 'ॐ',          x: '5%',  y: '6%',  size: '2.35rem', dur: '6.2s', delay: '-0.8s', dx: '18px',  dy: '-20px', op: 0.28 },
         { text: 'धर्मः',       x: '17%', y: '5%',  size: '1.35rem', dur: '6.8s', delay: '-2.1s', dx: '-14px', dy: '-16px', op: 0.24 },
         { text: 'श्रीकृष्णः',  x: '27%', y: '10%', size: '1.25rem', dur: '7.1s', delay: '-3.5s', dx: '14px',  dy: '-18px', op: 0.22, desktopOnly: true },
@@ -984,7 +1197,6 @@
         { text: 'ऋ',          x: '83%', y: '24%', size: '1.95rem', dur: '5.8s', delay: '-2.3s', dx: '-12px', dy: '-16px', op: 0.24 },
         { text: 'शान्तिः',     x: '91%', y: '30%', size: '1.3rem',  dur: '7.0s', delay: '-1.6s', dx: '-15px', dy: '-22px', op: 0.22, desktopOnly: true },
 
-        // Middle Zone (Flanking Intro Paragraph & Tech Strip: y 36% - 68%)
         { text: 'श्रीमद्गीता',  x: '3%',  y: '36%', size: '1.25rem', dur: '6.8s', delay: '-2.6s', dx: '15px',  dy: '-18px', op: 0.22, desktopOnly: true },
         { text: 'हनुमान्',     x: '11%', y: '44%', size: '1.3rem',  dur: '6.3s', delay: '-0.9s', dx: '12px',  dy: '-16px', op: 0.21, desktopOnly: true },
         { text: 'अर्जुनः',     x: '4%',  y: '53%', size: '1.35rem', dur: '6.5s', delay: '-3.4s', dx: '14px',  dy: '-18px', op: 0.22, desktopOnly: true },
@@ -996,7 +1208,6 @@
         { text: 'योगः',        x: '91%', y: '63%', size: '1.35rem', dur: '6.4s', delay: '-2.5s', dx: '-14px', dy: '-18px', op: 0.22, desktopOnly: true },
         { text: 'महाभारतम्',  x: '83%', y: '69%', size: '1.2rem',  dur: '7.1s', delay: '-3.9s', dx: '-12px', dy: '-16px', op: 0.21, desktopOnly: true },
 
-        // Lower Zone (Flanking the Ask AI Prompt Section: y 75% - 94%)
         { text: 'संस्कृतम्',    x: '5%',  y: '77%', size: '1.35rem', dur: '6.6s', delay: '-1.3s', dx: '18px',  dy: '-18px', op: 0.24 },
         { text: 'अयोध्या',     x: '15%', y: '84%', size: '1.25rem', dur: '6.2s', delay: '-3.2s', dx: '-12px', dy: '-18px', op: 0.22 },
         { text: 'स्थितप्रज्ञः', x: '4%',  y: '91%', size: '1.2rem',  dur: '7.0s', delay: '-2.0s', dx: '14px',  dy: '-16px', op: 0.21, desktopOnly: true },
@@ -1058,14 +1269,12 @@
       }
     }
 
-    // Handle Hero Chat Box Submit (Enter key or Ask AI button)
     function handleHeroChatSubmit(event) {
       event.preventDefault();
       const queryInput = document.getElementById('heroChatInput');
       const userQuery = queryInput.value.trim();
       if (!userQuery) return;
 
-      // Save the typed prompt so ai_assistant.html can auto-load and answer it immediately
       localStorage.setItem('granthasetu_pending_query', userQuery);
 
       const user = getLoggedInUser();
@@ -1079,7 +1288,6 @@
       }
     }
 
-    // Handle clicking protected modules (AI Assistant, Sanskrit Tutor, Games)
     function handleProtectedNavigation(targetUrl, moduleLabel) {
       const user = getLoggedInUser();
       if (user) {
@@ -1128,7 +1336,6 @@
       renderAuthState();
     }
 
-    // Asset Fallbacks
     function handleLogoFallback(imgEl) {
       if (!imgEl.dataset.triedJpg) {
         imgEl.dataset.triedJpg = 'true';
