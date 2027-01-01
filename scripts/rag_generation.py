@@ -5,10 +5,10 @@ from unified_multilingual_search import get_adjacent_context, retrieve
 
 
 # ============================================================
-# CONFIGURATION
+# CONFIGURATION (100% LOCAL OLLAMA)
 # ============================================================
 
-MODEL_NAME = "qwen2.5:1.5b"
+MODEL_NAME = "qwen2.5:3b"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
 TOP_K = 5
@@ -27,7 +27,7 @@ INSUFFICIENT_EVIDENCE = (
 
 
 # ============================================================
-# LANGUAGE DETECTION
+# LANGUAGE DETECTION & QUERY CLEANING
 # ============================================================
 
 def detect_language(text):
@@ -36,6 +36,17 @@ def detect_language(text):
         return "Hindi"
 
     return "English"
+
+
+def clean_search_query(text):
+    """Strip trailing language/meta instructions before semantic retrieval."""
+    cleaned = re.sub(
+        r"(?i)\b(answer in hindi|in hindi|answer in english|in english|explain in hindi|explain in english)\b",
+        "",
+        text
+    )
+    cleaned = re.sub(r"(हिंदी में बताएं|हिंदी में उत्तर दें)", "", cleaned)
+    return cleaned.strip() or text.strip()
 
 
 # ============================================================
@@ -123,12 +134,11 @@ def prepare_evidence(results):
 # BUILD GROUNDED PROMPT
 # ============================================================
 
-def build_prompt(question, evidence, answer_language):
+def build_prompt(question, evidence, answer_language="English"):
 
     evidence_text = ""
 
-    # Use only the top 3 sources in the LLM prompt to reduce noise for qwen2.5:1.5b
-    for item in evidence[:3]:
+    for item in evidence[:5]:
         src_lower = item["source"].lower()
         if "ramayana" in src_lower or "mahabharata" in src_lower:
             ref_line = (
@@ -159,96 +169,32 @@ def build_prompt(question, evidence, answer_language):
             f"Text:\n{combined_text}\n"
         )
 
-    language_instructions = ""
-
-    if answer_language == "English":
-
-        language_instructions = """
-ENGLISH ANSWER INSTRUCTIONS:
-
-1. Answer directly in simple, understandable English.
-2. Explain the meaning of the evidence accurately.
-3. Support important claims with the exact scripture reference (e.g., Bhagavad Gita Chapter X, Verse Y; Valmiki Ramayana Kanda, Sarga X, Shloka Y; or Mahabharata Parva, Ch X, Shloka Y).
-4. Do not repeat the same idea.
-5. Do not invent interpretations or unsupported details.
-6. Do not use unnecessary Sanskrit terminology.
-7. Distinguish paraphrasing from direct quotations.
-8. Do not compress multi-source answers into a single summary sentence; cover each relevant retrieved source briefly.
-
-FOR CHAPTER SUMMARY QUESTIONS:
-
-1. Give an overall summary instead of explaining every verse separately.
-2. Identify the main teachings supported by the retrieved passages.
-3. Organize related teachings into clear themes.
-4. Explain each theme briefly in your own simple words.
-5. Include relevant chapter and verse references.
-6. Do not claim that the retrieved passages cover the entire chapter.
-7. Do not force every retrieved verse into the summary.
-8. Finish with a short conclusion.
-"""
-    elif answer_language == "Hindi":
-
-        language_instructions = """
-HINDI ANSWER INSTRUCTIONS (CRITICAL):
-
-1. Write the ENTIRE answer in clear, natural Hindi using Devanagari script (हिंदी).
-2. Do NOT answer in English (except exact book/chapter/translator names if needed).
-3. Explain the meaning of the retrieved verses accurately in simple Hindi.
-4. Include exact scripture references (e.g., Bhagavad Gita Chapter X, Verse Y).
-5. Do not repeat the same sentence or idea.
-6. Do not invent verses, quotations, or unsupported details.
-"""
-
-    prompt_header = f"""
+    prompt = f"""
 You are a careful Sanskrit literature educational assistant for GranthaSetu (covering the Bhagavad Gita, Valmiki Ramayana, and Mahabharata).
 
-Answer the user's question using ONLY the supplied source evidence.
+Answer the user's question in clear, detailed English using ONLY the supplied source evidence.
 
 STRICT RULES:
 
-1. Do not invent verses, quotations or references.
+1. Do not invent verses, quotations, character relationships, or references.
 2. Do not use unsupported information from pretrained knowledge.
-3. Explain retrieved passages accurately and simply.
-4. If the evidence does not answer the question, acknowledge this.
+3. Explain retrieved passages accurately, thoroughly, and clearly.
+4. If the evidence does not answer the question, acknowledge this honestly.
 5. Distinguish original Sanskrit verses from translations.
 6. Never attribute one translator's translation to another.
-7. Include exact book, chapter/kanda/parva, and verse/shloka references for supported claims.
+7. Include exact book, chapter/kanda/parva, and verse/shloka references for every supported claim.
 8. Do not claim an interpretation is the only possible interpretation.
 9. Answer in {answer_language}.
 10. Do not invent Sanskrit verses or translations.
-11. Only use quotation marks for exact text copied from evidence.
+11. Only use quotation marks for exact text copied verbatim from evidence.
 12. Clearly distinguish paraphrasing from direct quotations.
-13. Do not invent information to make an answer longer.
-14. Do not confuse the meaning of one verse with another.
-15. Do not describe a verse as teaching something unless its supplied text supports that explanation.
-
-{language_instructions}
+13. Do not confuse the meaning of one verse with another.
+14. Do not describe a verse as teaching something unless its supplied text supports that explanation.
+15. Never confuse character names or relationships across verses (e.g., do not mix up speakers, spouses, parents, or relatives).
+16. If Source 1 includes [Shloka X-1] and [Shloka X], prioritize Source 1 FIRST for direct answers and speaker attribution.
 
 If evidence is insufficient, respond:
 "{INSUFFICIENT_EVIDENCE}"
-"""
-
-    if answer_language == "Hindi":
-        closing_block = f"""
-महत्वपूर्ण निर्देश: पूरा उत्तर केवल हिंदी (देवनागरी लिपि) में लिखें। अंग्रेजी में बिल्कुल न लिखें (केवल अध्याय/श्लोक संख्या को छोड़कर)।
-
-प्रश्न:
-{question}
-
-स्रोत साक्ष्य:
-{evidence_text}
-
-केवल दिए गए स्रोत साक्ष्य के आधार पर हिंदी में स्पष्ट और संरचित उत्तर लिखें:
-1. सीधा उत्तर: प्रश्न का मुख्य उत्तर स्पष्ट रूप से लिखें।
-2. श्लोक/स्रोत विवरण: स्रोत 1-3 और आस-पास के श्लोकों में क्या कहा गया है, संक्षेप में बताएं।
-3. संदर्भ: वक्ता और प्रसंग का उल्लेख करें।
-4. उद्धरण (Citations): सटीक ग्रंथ, अध्याय/कांड/पर्व और श्लोक संख्या लिखें।
-
-उत्तर (हिंदी में):
-"""
-    else:
-        closing_block = f"""
-CRITICAL: If Source 1 includes [Shloka X-1] and [Shloka X], answer the question using Source 1 FIRST. Do NOT copy names from unrelated passages in Sources 2-3.
 
 USER QUESTION:
 {question}
@@ -256,19 +202,17 @@ USER QUESTION:
 RETRIEVED SOURCE EVIDENCE:
 {evidence_text}
 
-Write a clear, well-structured answer (about 150-250 words) in {answer_language} using ONLY the supplied evidence:
-1. Direct Answer: Name the speaker/answer clearly and note if any detail is missing from the retrieved shlokas.
-2. Passage Breakdown: Summarize what Sources 1-3 and any neighboring shlokas say.
-3. Context & Lineage: Note the narrative setting or speakers mentioned in the text.
+Write a detailed, well-structured answer (about 250-350 words) in {answer_language} using ONLY the supplied evidence:
+1. Direct Answer: State the answer/speaker clearly and note honestly if any detail is missing from the retrieved shlokas.
+2. Passage Breakdown: Summarize what Sources 1-{min(len(evidence), 5)} and any neighboring shlokas say, quoting key lines verbatim where helpful.
+3. Context & Lineage: Explain the narrative setting, speakers, or philosophical context mentioned in the supplied text.
 4. Citations: List the exact Book, Parva/Kanda/Chapter, and Shloka/Verse references.
 """
-
-    prompt = prompt_header + closing_block
     return prompt
 
 
 # ============================================================
-# GENERATE ANSWER USING OLLAMA
+# GENERATE ANSWER USING LOCAL OLLAMA
 # ============================================================
 
 def generate_with_ollama(prompt):
@@ -280,7 +224,7 @@ def generate_with_ollama(prompt):
         "options": {
             "temperature": 0.1,
             "num_ctx": 4096,
-            "num_predict": 750,
+            "num_predict": 900,
             "repeat_penalty": 1.15,
             "repeat_last_n": 128
         }
@@ -400,9 +344,11 @@ def answer_question(question, language=None):
             "Supported languages: English, Hindi, Sanskrit."
         )
 
+    search_query = clean_search_query(question)
+
     print("\nRetrieving relevant Bhagavad Gita / Ramayana / Mahabharata passages...")
 
-    results = retrieve(question, language)
+    results = retrieve(search_query, language)
 
     if not results:
 
@@ -439,7 +385,7 @@ def answer_question(question, language=None):
             r"sauptika parva|stri parva|shanti parva|anushasana parva|"
             r"ashvamedhika parva|ashramavasika parva|mausala parva|"
             r"mahaprasthanika parva|svargarohanika parva)\b",
-            question.lower()
+            search_query.lower()
         )
     )
 
@@ -465,11 +411,11 @@ def answer_question(question, language=None):
     if language == "English" and not exact_reference:
 
         is_chapter_question = bool(
-            re.search(r"\bchapter\s+\d+\b", question.lower())
+            re.search(r"\bchapter\s+\d+\b", search_query.lower())
         )
 
         is_karma_yoga_question = (
-            "karma yoga" in question.lower()
+            "karma yoga" in search_query.lower()
         )
 
         if (
@@ -492,7 +438,7 @@ def answer_question(question, language=None):
 
             question_terms = {
                 word
-                for word in re.findall(r"[a-zA-Z0-9]{4,}", question.lower())
+                for word in re.findall(r"[a-zA-Z0-9]{4,}", search_query.lower())
                 if word not in ignored_words
             }
 
@@ -531,13 +477,14 @@ def answer_question(question, language=None):
                     "status": "insufficient_evidence"
                 }
 
+    # Generate answers in English for highest factual accuracy & quality
     prompt = build_prompt(
         question,
         evidence,
-        language
+        "English"
     )
 
-    print("Generating grounded answer using local Qwen model...")
+    print(f"Generating grounded answer using local Ollama ({MODEL_NAME})...")
 
     generation = generate_with_ollama(prompt)
 

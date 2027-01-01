@@ -67,6 +67,69 @@ RAMAYANA_KANDAS = [
     "uttara kanda"
 ]
 
+HINDI_RAMAYANA_KANDA_MAP = {
+    "बाल कांड": "bala kanda",
+    "बालकांड": "bala kanda",
+    "अयोध्या कांड": "ayodhya kanda",
+    "अयोध्याकांड": "ayodhya kanda",
+    "अरण्य कांड": "aranya kanda",
+    "अरण्यकांड": "aranya kanda",
+    "किष्किंधा कांड": "kishkindha kanda",
+    "किष्किंधाकांड": "kishkindha kanda",
+    "सुंदर कांड": "sundara kanda",
+    "सुंदरकांड": "sundara kanda",
+    "युद्ध कांड": "yuddha kanda",
+    "युद्धकांड": "yuddha kanda",
+    "लंका कांड": "yuddha kanda",
+    "उत्तर कांड": "uttara kanda",
+    "उत्तरकांड": "uttara kanda",
+}
+
+HINDI_MAHABHARATA_PARVA_MAP = {
+    "अनुक्रमणिका पर्व": "anukramanika parva",
+    "पर्व संग्रह पर्व": "parva sangraha parva",
+    "आदि पर्व": "adi parva",
+    "आदिपर्व": "adi parva",
+    "सभा पर्व": "sabha parva",
+    "सभापर्व": "sabha parva",
+    "वन पर्व": "vana parva",
+    "वनपर्व": "vana parva",
+    "आरण्यक पर्व": "aranyaka parva",
+    "विराट पर्व": "virata parva",
+    "विराटपर्व": "virata parva",
+    "उद्योग पर्व": "udyoga parva",
+    "उद्योगपर्व": "udyoga parva",
+    "भीष्म पर्व": "bhishma parva",
+    "भीष्मपर्व": "bhishma parva",
+    "द्रोण पर्व": "drona parva",
+    "द्रोणपर्व": "drona parva",
+    "कर्ण पर्व": "karna parva",
+    "कर्णपर्व": "karna parva",
+    "शल्य पर्व": "shalya parva",
+    "शल्यपर्व": "shalya parva",
+    "सौप्तिक पर्व": "sauptika parva",
+    "स्त्री पर्व": "stri parva",
+    "शांति पर्व": "shanti parva",
+    "शांतिपर्व": "shanti parva",
+    "अनुशासन पर्व": "anushasana parva",
+    "आश्वमेधिक पर्व": "ashvamedhika parva",
+    "अश्वमेध पर्व": "ashvamedhika parva",
+    "आश्रमवासिक पर्व": "ashramavasika parva",
+    "मौसल पर्व": "mausala parva",
+    "महाप्रस्थानिक पर्व": "mahaprasthanika parva",
+    "स्वर्गारोहण पर्व": "svargarohanika parva",
+    "स्वर्गारोहणिक पर्व": "svargarohanika parva",
+}
+
+HINDI_RAMAYANA_TERMS = (
+    "रामायण", "वाल्मीकि", "राम", "श्री राम", "सीता", "हनुमान", "रावण", "लक्ष्मण", "कांड"
+)
+
+HINDI_MAHABHARATA_TERMS = (
+    "महाभारत", "व्यास", "पांडव", "कौरव", "युधिष्ठिर", "भीम", "भीष्म",
+    "द्रोण", "कर्ण", "द्रौपदी", "दुर्योधन", "शकुनि", "सौति", "जनमेजय", "पर्व"
+)
+
 MAHABHARATA_PARVA_ALIASES = {
     "anukramanika parva": ["anukramanika"],
     "parva sangraha parva": ["parva sangraha"],
@@ -473,6 +536,9 @@ def extract_kanda(query):
     for kanda in RAMAYANA_KANDAS:
         if kanda in q:
             return kanda
+    for hi_kanda, en_kanda in HINDI_RAMAYANA_KANDA_MAP.items():
+        if hi_kanda in query:
+            return en_kanda
     return None
 
 
@@ -482,6 +548,9 @@ def extract_parva(query):
     for parva in MAHABHARATA_PARVA_ALIASES:
         if parva in q:
             return parva
+    for hi_parva, en_parva in HINDI_MAHABHARATA_PARVA_MAP.items():
+        if hi_parva in query:
+            return en_parva
     return None
 
 
@@ -507,7 +576,8 @@ def extract_display_text(record, language):
         return explanation or comments or chunk.get("content", "")
 
     if "mahabharata" in source_lower:
-        raw_content = chunk.get("content") or record.get("content", "")
+        # Read directly from record first to bypass duplicate chunk_id overwrites in chunk_lookup
+        raw_content = record.get("content") or chunk.get("content", "")
         if language == "Sanskrit":
             match = re.search(r"Sanskrit:\s*(.*?)(?:\nContext:|$)", raw_content, re.DOTALL)
             return match.group(1).strip() if match else raw_content
@@ -548,7 +618,7 @@ def extract_display_text(record, language):
 
 
 # ============================================================
-# ADJACENT-VERSE CONTEXT WINDOWING
+# ADJACENT-VERSE CONTEXT WINDOWING (CHAPTER-KEYED, COLLISION-SAFE)
 # ============================================================
 
 _ADJACENT_INDEX = None
@@ -571,7 +641,9 @@ def _build_adjacent_index():
             continue
 
         verse_num = int(ref_verse)
-        key = (src, str(ref_chapter).lower(), lang)
+        # Key by chapter label (unique per parva/kanda) instead of colliding chunk_id prefixes
+        section_key = str(ref_chapter).lower()
+        key = (src, section_key, lang)
         bucket = index.setdefault(key, {})
 
         display_lang = "Hindi" if lang == "hindi" else "English"
@@ -593,8 +665,10 @@ def get_adjacent_context(record, language="English", window=1):
         return {}
 
     verse_num = int(ref_verse)
+    section_key = str(ref_chapter).lower()
+
     index = _build_adjacent_index()
-    bucket = index.get((src, str(ref_chapter).lower(), lang), {})
+    bucket = index.get((src, section_key, lang), {})
 
     neighbors = {}
     for offset in range(-window, window + 1):
@@ -897,18 +971,24 @@ def retrieve(query, language):
         + KEYWORD_WEIGHT * keyword_scores
     )
 
-    # Gentle scripture-name boosting when user explicitly names Ramayana
-    if any(w in normalized_query for w in ("ramayana", "valmiki", "rama", "sita", "hanuman", "ravana", "kanda")):
+    # Gentle scripture-name boosting when user explicitly names Ramayana (EN or HI)
+    if (
+        any(w in normalized_query for w in ("ramayana", "valmiki", "rama", "sita", "hanuman", "ravana", "kanda"))
+        or any(w in query for w in HINDI_RAMAYANA_TERMS)
+    ):
         for index, record in enumerate(selected_records):
             if "ramayana" in get_source(record).lower():
                 combined_scores[index] += 0.12
 
-    # Gentle scripture-name boosting when user explicitly names Mahabharata
-    if any(w in normalized_query for w in (
-        "mahabharata", "vyasa", "pandava", "pandavas", "kaurava", "kauravas",
-        "yudhishthira", "bhima", "bhishma", "drona", "karna", "draupadi",
-        "duryodhana", "shakuni", "sauti", "janamejaya", "parva"
-    )):
+    # Gentle scripture-name boosting when user explicitly names Mahabharata (EN or HI)
+    if (
+        any(w in normalized_query for w in (
+            "mahabharata", "vyasa", "pandava", "pandavas", "kaurava", "kauravas",
+            "yudhishthira", "bhima", "bhishma", "drona", "karna", "draupadi",
+            "duryodhana", "shakuni", "sauti", "janamejaya", "parva"
+        ))
+        or any(w in query for w in HINDI_MAHABHARATA_TERMS)
+    ):
         for index, record in enumerate(selected_records):
             if "mahabharata" in get_source(record).lower():
                 combined_scores[index] += 0.12
