@@ -199,7 +199,7 @@ HINDI ANSWER INSTRUCTIONS (CRITICAL):
 6. Do not invent verses, quotations, or unsupported details.
 """
 
-    prompt = f"""
+    prompt_header = f"""
 You are a careful Sanskrit literature educational assistant for GranthaSetu (covering the Bhagavad Gita, Valmiki Ramayana, and Mahabharata).
 
 Answer the user's question using ONLY the supplied source evidence.
@@ -226,7 +226,28 @@ STRICT RULES:
 
 If evidence is insufficient, respond:
 "{INSUFFICIENT_EVIDENCE}"
+"""
 
+    if answer_language == "Hindi":
+        closing_block = f"""
+महत्वपूर्ण निर्देश: पूरा उत्तर केवल हिंदी (देवनागरी लिपि) में लिखें। अंग्रेजी में बिल्कुल न लिखें (केवल अध्याय/श्लोक संख्या को छोड़कर)।
+
+प्रश्न:
+{question}
+
+स्रोत साक्ष्य:
+{evidence_text}
+
+केवल दिए गए स्रोत साक्ष्य के आधार पर हिंदी में स्पष्ट और संरचित उत्तर लिखें:
+1. सीधा उत्तर: प्रश्न का मुख्य उत्तर स्पष्ट रूप से लिखें।
+2. श्लोक/स्रोत विवरण: स्रोत 1-3 और आस-पास के श्लोकों में क्या कहा गया है, संक्षेप में बताएं।
+3. संदर्भ: वक्ता और प्रसंग का उल्लेख करें।
+4. उद्धरण (Citations): सटीक ग्रंथ, अध्याय/कांड/पर्व और श्लोक संख्या लिखें।
+
+उत्तर (हिंदी में):
+"""
+    else:
+        closing_block = f"""
 CRITICAL: If Source 1 includes [Shloka X-1] and [Shloka X], answer the question using Source 1 FIRST. Do NOT copy names from unrelated passages in Sources 2-3.
 
 USER QUESTION:
@@ -241,6 +262,8 @@ Write a clear, well-structured answer (about 150-250 words) in {answer_language}
 3. Context & Lineage: Note the narrative setting or speakers mentioned in the text.
 4. Citations: List the exact Book, Parva/Kanda/Chapter, and Shloka/Verse references.
 """
+
+    prompt = prompt_header + closing_block
     return prompt
 
 
